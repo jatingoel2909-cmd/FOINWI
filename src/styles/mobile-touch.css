@@ -76,7 +76,8 @@ label,
 .shrix-nav-toggle,
 .fi-search-command__close,
 .fi-search-input__clear,
-.shrix-footer__links a {
+.shrix-footer__links a,
+.shrix-footer__links .shrix-footer__privacy {
   min-width: var(--fw-touch-min, 44px);
   min-height: var(--fw-touch-min, 44px);
 }

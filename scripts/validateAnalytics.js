@@ -11,6 +11,8 @@ import {
   CONSENT_UNKNOWN,
   readStoredConsent,
   writeStoredConsent,
+  readBannerDismissed,
+  writeBannerDismissed,
 } from "../src/analytics/consentStore.js";
 import { shouldLoadGa4, shouldSendPageView } from "../src/analytics/collectionPolicy.js";
 import {
@@ -135,7 +137,15 @@ assert(writeStoredConsent(stored, CONSENT_GRANTED) === CONSENT_GRANTED, "Accepta
 assert(readStoredConsent(stored) === CONSENT_GRANTED, "Stored acceptance round-trips");
 assert(writeStoredConsent(stored, CONSENT_DENIED) === CONSENT_DENIED, "Rejection can be stored");
 assert(writeStoredConsent(stored, "yes") === CONSENT_UNKNOWN, "Invalid writes are ignored");
+assert(writeStoredConsent({ setItem() { throw new Error("blocked"); } }, CONSENT_GRANTED) === CONSENT_UNKNOWN, "Storage write failures stay unknown");
 assert(readStoredConsent(stored) === CONSENT_DENIED, "Invalid writes do not replace a rejection");
+const bannerStore = memoryStorage();
+assert(readBannerDismissed(bannerStore) === false, "A new browser has not dismissed the banner");
+assert(writeBannerDismissed(bannerStore) === true, "Banner dismissal can be saved");
+assert(readBannerDismissed(bannerStore) === true, "Saved banner dismissal is remembered");
+assert(readStoredConsent(bannerStore) === CONSENT_UNKNOWN, "Dismissing the banner does not grant analytics consent");
+assert(bannerStore.getItem(CONSENT_STORAGE_KEY) == null, "Banner dismissal does not write the consent record");
+assert(writeBannerDismissed({ setItem() { throw new Error("blocked"); } }) === false, "A failed banner dismissal is not treated as saved");
 
 assert(isApprovedProductionEnvironment(production), "Production https foinwi.com with a measurement ID can collect");
 assert(isApprovedProductionEnvironment({ ...production, hostname: "www.foinwi.com" }), "www.foinwi.com can collect");
@@ -338,6 +348,29 @@ assert(consentUi.includes("Accept"), "Accept is an explicit choice");
 assert(consentUi.includes("Reject"), "Reject is an explicit choice");
 assert(!/analytics-consent__(accept|reject)/u.test(`${consentUi}\n${consentCss}`), "Accept and Reject do not get unequal modifiers");
 assert(read("src/components/Footer.jsx").includes("Privacy settings"), "Footer exposes persistent privacy settings");
+assert(read("src/components/Footer.jsx").includes('aria-haspopup="dialog"'), "Footer privacy control opens the settings dialog");
+assert(read("src/guide-trial/GuideTrialPage.jsx").includes("<Footer"), "Guide Trial keeps a footer privacy control");
+assert(consentUi.includes('className="analytics-consent__dismiss"'), "Banner has its own dismiss control");
+assert(consentUi.includes('aria-label="Dismiss privacy notice"'), "Banner dismiss control has an accessible name");
+assert(consentUi.includes("writeBannerDismissed"), "Banner dismissal is stored separately from consent");
+assert(consentUi.includes("We use optional analytics to understand how visitors use FOINWI. Accept or reject analytics. You can change your choice anytime."), "Compact banner explains the optional choice");
+assert(consentUi.includes('className="analytics-consent__launcher"'), "Shield privacy control is available");
+assert(consentUi.includes('aria-label="Privacy settings"'), "Shield control has an accessible name");
+assert(consentUi.includes('title="Privacy settings"'), "Shield control has a desktop tooltip");
+const launcherOpen = consentUi.indexOf('className="analytics-consent__launcher"');
+const launcherInner = consentUi.slice(consentUi.indexOf(">", launcherOpen) + 1, consentUi.indexOf("</button>", launcherOpen));
+assert(launcherInner.includes("<svg"), "Shield control uses an icon");
+assert(!launcherInner.includes("Privacy settings"), "Shield control has no visible text label");
+const launcherRule = consentCss.slice(consentCss.indexOf(".analytics-consent__launcher {"), consentCss.indexOf("}", consentCss.indexOf(".analytics-consent__launcher {")));
+assert(launcherRule.includes("width: 44px") && launcherRule.includes("height: 44px"), "Shield touch target is 44 by 44");
+assert(consentCss.includes(".analytics-consent__shield") && consentCss.includes("width: 18px") && consentCss.includes("height: 18px"), "Shield icon is 18px");
+assert(consentCss.includes("max-width: 480px"), "Privacy dialog is at most 480px wide");
+assert(consentUi.includes('aria-label="Close privacy settings"'), "Privacy dialog has an accessible close control");
+assert(consentUi.includes("×"), "Privacy dialog close control shows a times mark");
+assert(consentCss.includes(".analytics-consent__dialog h2") && consentCss.includes("font-size: 18px"), "Privacy dialog heading is 18px");
+assert(consentCss.includes("font-size: 14px") && consentCss.includes("line-height: 1.5"), "Privacy dialog body text is 14px with 1.5 line height");
+assert(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\.0)?\b/iu.test(read("index.html")), "Viewport does not disable or cap user zoom");
+assert((consentUi.match(/setSettingsOpen\(true\)/g) || []).length === 1, "Privacy settings open only from the explicit control");
 assert(loader.includes("send_page_view: false"), "Loader disables automatic page views");
 assert(loader.includes("isAnalyticsDocumentEligible"), "Loader blocks decorated documents before loading the tag");
 assert(loader.includes("navigationIsIneligible"), "Loader stops authoring before a decorated history change");

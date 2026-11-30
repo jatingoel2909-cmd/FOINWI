@@ -16,6 +16,8 @@ function Footer() {
           type="button"
           className="shrix-footer__privacy"
           aria-haspopup="dialog"
+          aria-expanded={analytics?.settingsOpen ? "true" : "false"}
+          aria-controls="analytics-settings-dialog"
           onClick={(event) => analytics?.openSettings(event.currentTarget)}
         >
           Privacy settings

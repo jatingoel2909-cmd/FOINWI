@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { getFallbackOptions, getGuideFollowUps, getGuideTopicLabel, getGuideResponseForIntent, matchGuideQuery } from "./guideEngine";
 import { getGuideResources } from "./guideResources";
+import Footer from "../components/Footer";
 import "./guide-trial.css";
 
 const STARTER_PROMPTS = [
@@ -189,6 +190,7 @@ function GuideTrialPage() {
   }
 
   return (
+    <>
     <main className="guide-trial">
       <div className="guide-trial__shell">
         <header className="guide-trial__header">
@@ -241,6 +243,8 @@ function GuideTrialPage() {
         </details>
       </div>
     </main>
+    <Footer />
+    </>
   );
 }
 
