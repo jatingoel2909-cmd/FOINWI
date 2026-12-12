@@ -1,4 +1,4 @@
-import { listPublicSitemapPaths } from "../seo/publicSeoMap.js";
+import { listPublicSitemapPaths, resolvePublicSeo } from "../seo/publicSeoMap.js";
 
 const APPROVED_ORIGINS = new Set(["https://foinwi.com", "https://www.foinwi.com"]);
 const PUBLIC_PATH_PATTERN = /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/u;
@@ -45,17 +45,20 @@ export function toAnalyticsPageView(pathname, origin, allowlist = publicAnalytic
   if (!pagePath) return null;
   const pageLocation = `${origin}${pagePath}`;
   if (pageLocation.includes("?") || pageLocation.includes("#")) return null;
+  const pageTitle = resolvePublicSeo(pagePath).title;
+  if (typeof pageTitle !== "string" || !pageTitle.trim()) return null;
   return {
     page_path: pagePath,
     page_location: pageLocation,
+    page_title: pageTitle,
   };
 }
 
 export function cleanPageView(page, allowlist = publicAnalyticsAllowlist()) {
   if (!page || typeof page !== "object") return null;
   const keys = Object.keys(page);
-  if (keys.some((key) => key !== "page_path" && key !== "page_location")) return null;
-  if (typeof page.page_location !== "string" || typeof page.page_path !== "string") return null;
+  if (keys.some((key) => key !== "page_path" && key !== "page_location" && key !== "page_title")) return null;
+  if (typeof page.page_location !== "string" || typeof page.page_path !== "string" || typeof page.page_title !== "string") return null;
 
   let origin;
   try {
@@ -69,6 +72,10 @@ export function cleanPageView(page, allowlist = publicAnalyticsAllowlist()) {
 
   const rebuilt = toAnalyticsPageView(page.page_path, origin, allowlist);
   if (!rebuilt) return null;
-  if (rebuilt.page_path !== page.page_path || rebuilt.page_location !== page.page_location) return null;
+  if (
+    rebuilt.page_path !== page.page_path
+    || rebuilt.page_location !== page.page_location
+    || rebuilt.page_title !== page.page_title
+  ) return null;
   return rebuilt;
 }

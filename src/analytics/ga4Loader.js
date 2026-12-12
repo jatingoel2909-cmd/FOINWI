@@ -49,6 +49,7 @@ function pageViewParams(page) {
   return {
     page_path: page.page_path,
     page_location: page.page_location,
+    page_title: page.page_title,
   };
 }
 
@@ -57,6 +58,7 @@ function pageConfig(page, hostname) {
     ...configParameters({ hostname }),
     page_path: page.page_path,
     page_location: page.page_location,
+    page_title: page.page_title,
   };
 }
 
@@ -188,7 +190,8 @@ export function createAnalyticsController({
       if (command === "event" && name === "page_view") {
         const location = params?.page_location;
         const path = params?.page_path;
-        if (typeof location !== "string" || typeof path !== "string") return;
+        const title = params?.page_title;
+        if (typeof location !== "string" || typeof path !== "string" || typeof title !== "string" || !title) return;
       }
       win.dataLayer.push(arguments);
     };

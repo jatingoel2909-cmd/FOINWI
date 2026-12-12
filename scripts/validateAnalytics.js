@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LEARNING_PATHS } from "../src/data/learnAcademy.js";
-import { listPublicSitemapPaths } from "../src/seo/publicSeoMap.js";
+import { listPublicSitemapPaths, resolvePublicSeo } from "../src/seo/publicSeoMap.js";
 import {
   CONSENT_DENIED,
   CONSENT_GRANTED,
@@ -26,7 +26,7 @@ import {
   createAnalyticsController,
   gtagScriptUrl,
 } from "../src/analytics/ga4Loader.js";
-import { isAnalyticsDocumentEligible, toAnalyticsPageView } from "../src/analytics/pageView.js";
+import { cleanPageView, isAnalyticsDocumentEligible, toAnalyticsPageView } from "../src/analytics/pageView.js";
 import {
   isApprovedProductionEnvironment,
   isValidMeasurementId,
@@ -174,8 +174,14 @@ assert(!shouldSendPageView({ consent: CONSENT_GRANTED, production: true, page: n
 
 assert(calculators.page_path === "/calculators", "Calculator route keeps its public path");
 assert(calculators.page_location === "https://foinwi.com/calculators", "Page location is the public path only");
+assert(calculators.page_title === resolvePublicSeo("/calculators").title, "Calculator page view uses the SEO map title");
 assert(home.page_location === "https://foinwi.com/", "Homepage location keeps the trailing slash");
-assert(JSON.stringify(Object.keys(calculators)) === JSON.stringify(["page_path", "page_location"]), "Page view payload has only path fields");
+assert(home.page_title === resolvePublicSeo("/").title, "Homepage page view uses the SEO map title");
+assert(JSON.stringify(Object.keys(calculators)) === JSON.stringify(["page_path", "page_location", "page_title"]), "Page view payload has only path, location, and title fields");
+assert(calculators.page_title !== home.page_title, "A path change also changes the authored page title");
+assert(cleanPageView(calculators)?.page_title === calculators.page_title, "A matching title is kept");
+assert(cleanPageView({ ...calculators, page_title: home.page_title }) === null, "A stale title from another path is rejected");
+assert(cleanPageView({ page_path: calculators.page_path, page_location: calculators.page_location }) === null, "A page view without a title is rejected");
 
 const dirty = toAnalyticsPageView("/income-tax-calculator?income=2500000&search=aadhaar#answers", "https://foinwi.com");
 const dirtyJson = JSON.stringify(dirty);
@@ -201,8 +207,9 @@ assert(!isAnalyticsDocumentEligible({ href: "https://foinwi.com/calculators", re
 listPublicSitemapPaths().forEach((publicPath) => {
   const page = toAnalyticsPageView(publicPath, "https://foinwi.com");
   assert(page?.page_path === publicPath, `Public SEO path ${publicPath} is allowlisted`);
-  assert(!JSON.stringify(page).includes("?"), `Public SEO path ${publicPath} has no query`);
-  assert(!JSON.stringify(page).includes("#"), `Public SEO path ${publicPath} has no hash`);
+  assert(page?.page_title === resolvePublicSeo(publicPath).title, `Public SEO path ${publicPath} keeps the matching page title`);
+  assert(!page.page_path.includes("?") && !page.page_location.includes("?"), `Public SEO path ${publicPath} has no query`);
+  assert(!page.page_path.includes("#") && !page.page_location.includes("#"), `Public SEO path ${publicPath} has no hash`);
 });
 assert(!listPublicSitemapPaths().includes("/guide-trial"), "Public sitemap still excludes Guide Trial");
 
@@ -252,7 +259,8 @@ granted.controller.sync({ collect: true, clearCookies: false, page: calculators 
 assert(pageViews(granted.win).length === 1, "The same path sends one page view");
 assert(pageViews(granted.win)[0][2].page_path === "/calculators", "Manual page view uses the public path");
 assert(pageViews(granted.win)[0][2].page_location === "https://foinwi.com/calculators", "Manual page view omits query and hash");
-assert(Object.keys(pageViews(granted.win)[0][2]).sort().join(",") === "page_location,page_path", "Manual page view has no extra parameters");
+assert(pageViews(granted.win)[0][2].page_title === resolvePublicSeo("/calculators").title, "Manual page view uses the current SEO title");
+assert(Object.keys(pageViews(granted.win)[0][2]).sort().join(",") === "page_location,page_path,page_title", "Manual page view has no extra parameters");
 const config = queuedCommands(granted.win).find((command) => command[0] === "config");
 assert(config[1] === measurementId, "Config targets the env measurement ID");
 assert(config[2].send_page_view === false, "Automatic page views are disabled");
@@ -260,6 +268,7 @@ assert(config[2].allow_google_signals === false, "Google signals stay off");
 assert(config[2].allow_ad_personalization_signals === false, "Ad personalization signals stay off");
 assert(config[2].page_path === "/calculators", "Config pins the allowlisted page path");
 assert(config[2].page_location === "https://foinwi.com/calculators", "Config pins the sanitized page location");
+assert(config[2].page_title === resolvePublicSeo("/calculators").title, "Config pins the matching page title");
 assert(!String(config[2].page_location).includes("?") && !String(config[2].page_location).includes("#"), "Config page location has no query or hash");
 assert(!queuedCommands(granted.win).some((command) => command[0] === "consent"), "Consent mode is not used");
 assert(granted.elements.length === 1, "GA4 script is inserted once");
@@ -285,6 +294,9 @@ const locationUpdates = queuedCommands(granted.win).filter((command) => command[
 assert(locationUpdates.length === 1, "A later public page updates the sanitized location once");
 assert(locationUpdates[0][1].page_path === "/", "The location update uses the public homepage path");
 assert(locationUpdates[0][1].page_location === "https://foinwi.com/", "The location update has no query or hash");
+assert(locationUpdates[0][1].page_title === resolvePublicSeo("/").title, "The location update uses the homepage title");
+assert(pageViews(granted.win)[1][2].page_title === resolvePublicSeo("/").title, "The later page view uses the homepage title");
+assert(pageViews(granted.win)[1][2].page_path === "/", "The later page view uses the homepage path");
 
 granted.win.gtag("event", "page_view", {
   page_path: "/calculators",
@@ -380,6 +392,9 @@ assert(!/\bfetch\s*=/u.test(loader), "Loader does not replace fetch");
 assert(!loader.includes("XMLHttpRequest"), "Loader does not replace XMLHttpRequest");
 assert(!loader.includes("sendBeacon"), "Loader does not replace sendBeacon");
 assert(consentUi.includes("useLayoutEffect"), "Excluded routes stop authoring during route commit");
+assert(consentUi.includes("resolvePublicSeo"), "Consent UI reads the public SEO title before sending a page view");
+assert(consentUi.includes("document.title = seo.title"), "Consent UI aligns the document title with the current path before analytics sync");
+assert(consentUi.indexOf("document.title = seo.title") < consentUi.indexOf("analytics.controller.sync"), "Document title is aligned before the page view is authored");
 assert(!/googletagmanager\.com/u.test(consentUi), "The consent UI does not embed the Google script");
 
 const analyticsDir = path.join(root, "src", "analytics");
@@ -564,6 +579,7 @@ route.controller.sync({ collect: true, page: home });
 assert(route.win[`ga-disable-${measurementId}`] === false, "An eligible route can author again");
 assert(pageViews(route.win).at(-1)[2].page_path === "/", "Returning to an eligible route sends that public path");
 assert(pageViews(route.win).at(-1)[2].page_location === "https://foinwi.com/", "The reopened page view has no query or hash");
+assert(pageViews(route.win).at(-1)[2].page_title === resolvePublicSeo("/").title, "The reopened page view uses the homepage title");
 assert(!JSON.stringify(queuedCommands(route.win)).includes("guide-trial"), "Reopened tracking does not include Guide Trial");
 
 route.controller.sync({ collect: false, clearCookies: true, page: null });

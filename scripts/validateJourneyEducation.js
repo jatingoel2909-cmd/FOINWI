@@ -13,6 +13,7 @@ import { JOURNEY_EDUCATION } from "../src/data/journeyEducation.js";
 import { getLessonByRoute } from "../src/data/learnAcademy.js";
 import { formatCurrency } from "../src/utils/calculatorFormat.js";
 import { calculateEmi } from "../src/utils/emiFormula.js";
+import { estimateSameEmiPrepayment } from "../src/utils/prepaymentEngine.js";
 import { calculateLoanEligibility } from "../src/utils/loanEligibilityEngine.js";
 import { calculateIncomeTaxEstimate } from "../src/utils/incomeTax/incomeTaxEngine.js";
 import { INCOME_TAX_REGIMES } from "../src/utils/incomeTax/incomeTaxRules.js";
@@ -63,24 +64,16 @@ function compoundValue(principal, annualRate, years, periodsPerYear) {
 }
 
 function calculatePagePrepayment() {
-  const outstanding = 3000000;
-  const annualRate = 9;
-  const years = 15;
-  const prepayment = 200000;
-  const months = years * 12;
-  const monthlyRate = annualRate / 12 / 100;
-  const factor = (1 + monthlyRate) ** months;
-  const emi = (outstanding * monthlyRate * factor) / (factor - 1);
-  const originalInterest = emi * months - outstanding;
-  const newOutstanding = outstanding - prepayment;
-  const newMonths = Math.ceil(
-    Math.log(emi / (emi - newOutstanding * monthlyRate)) / Math.log(1 + monthlyRate),
-  );
-  const newInterest = emi * newMonths - newOutstanding;
+  const estimate = estimateSameEmiPrepayment({
+    outstanding: 3000000,
+    annualRate: 9,
+    years: 15,
+    prepayment: 200000,
+  });
   return {
-    emi,
-    interestSaved: Math.max(0, originalInterest - newInterest),
-    revisedImpact: `${Math.round(((months - newMonths) / 12) * 10) / 10} years saved`,
+    emi: estimate.monthlyEmi,
+    interestSaved: estimate.interestSaved,
+    revisedImpact: estimate.revisedImpact,
   };
 }
 

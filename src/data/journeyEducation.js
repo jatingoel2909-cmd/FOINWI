@@ -294,7 +294,7 @@ export const JOURNEY_EDUCATION = {
       "Adding two loans into this single outstanding amount and treating the answer as exact.",
     ],
     scenario: [
-      "Illustrative scenario from the Loan Prepayment Calculator's starting inputs. EMI on the original schedule ₹30,428. New outstanding amount ₹28,00,000. Interest saved ₹4,99,844. Revised loan impact: 1.9 years saved. This is a constant-rate illustration of one loan.",
+      "Illustrative scenario from the Loan Prepayment Calculator's starting inputs. EMI on the original schedule ₹30,428. New outstanding amount ₹28,00,000. Interest saved ₹5,05,637. Revised loan impact: 1.9 years saved. This is a constant-rate illustration of one loan.",
     ],
     nextLesson: {
       path: "/learn/loans-emi/prepayment-basics",

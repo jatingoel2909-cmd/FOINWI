@@ -18,6 +18,7 @@ import { getCalculatorInsights } from "../src/data/calculatorInsights.js";
 import { getLessonByRoute } from "../src/data/learnAcademy.js";
 import { formatCurrency } from "../src/utils/calculatorFormat.js";
 import { calculateEmi } from "../src/utils/emiFormula.js";
+import { estimateSameEmiPrepayment } from "../src/utils/prepaymentEngine.js";
 import { calculateLoanEligibility } from "../src/utils/loanEligibilityEngine.js";
 import { calculateIncomeTaxEstimate } from "../src/utils/incomeTax/incomeTaxEngine.js";
 import { INCOME_TAX_REGIMES } from "../src/utils/incomeTax/incomeTaxRules.js";
@@ -91,26 +92,18 @@ function calculateSwp(corpus, monthlyWithdrawal, annualRate, years) {
 }
 
 function calculatePagePrepayment() {
-  const outstanding = 3000000;
-  const annualRate = 9;
-  const years = 15;
-  const prepayment = 200000;
-  const months = years * 12;
-  const monthlyRate = annualRate / 12 / 100;
-  const factor = (1 + monthlyRate) ** months;
-  const emi = (outstanding * monthlyRate * factor) / (factor - 1);
-  const originalInterest = emi * months - outstanding;
-  const newOutstanding = outstanding - prepayment;
-  const newMonths = Math.ceil(
-    Math.log(emi / (emi - newOutstanding * monthlyRate)) / Math.log(1 + monthlyRate),
-  );
-  const newInterest = emi * newMonths - newOutstanding;
-  const interestSaved = Math.max(0, originalInterest - newInterest);
-  const monthsSaved = months - newMonths;
-  const revisedImpact = monthsSaved >= 12
-    ? `${Math.round((monthsSaved / 12) * 10) / 10} years saved`
-    : `${monthsSaved} months saved`;
-  return { emi, interestSaved, newOutstanding, revisedImpact };
+  const estimate = estimateSameEmiPrepayment({
+    outstanding: 3000000,
+    annualRate: 9,
+    years: 15,
+    prepayment: 200000,
+  });
+  return {
+    emi: estimate.monthlyEmi,
+    interestSaved: estimate.interestSaved,
+    newOutstanding: estimate.newOutstanding,
+    revisedImpact: estimate.revisedImpact,
+  };
 }
 
 const sipFuture = futureValueOfMonthlyDeposits(10000, 12, 15);

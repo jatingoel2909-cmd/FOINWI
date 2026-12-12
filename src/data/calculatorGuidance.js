@@ -223,7 +223,7 @@ export const CALCULATOR_GUIDANCE = {
       "Prepayment amount: ₹2,00,000",
     ],
     outcome:
-      "EMI on the original schedule ₹30,428. New outstanding amount ₹28,00,000. Interest saved ₹4,99,844. Revised loan impact: 1.9 years saved.",
+      "EMI on the original schedule ₹30,428. New outstanding amount ₹28,00,000. Interest saved ₹5,05,637. Revised loan impact: 1.9 years saved.",
     lesson: {
       path: "/learn/loans-emi/prepayment-basics",
       title: "Prepayment Basics",

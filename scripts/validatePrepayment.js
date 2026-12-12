@@ -8,6 +8,7 @@ import {
   analyzeLumpSumPrepayment,
   analyzeMonthlyPrepayment,
   buildPrepaymentTimeline,
+  estimateSameEmiPrepayment,
   getBaselineEmi,
   monthsToPayOff,
   simulateAmortization,
@@ -178,5 +179,192 @@ const zeroRateSim = simulateAmortization({
   monthlyPayment: 10000,
 });
 assert(zeroRateSim?.paidOff && zeroRateSim.monthsPaid === 12, "Zero-rate sim should pay off in 12");
+
+console.log("\n=== Same-EMI outstanding prepayment ===");
+
+function independentAmortize(principal, annualRate, monthlyPayment, maxMonths = 1200) {
+  const monthlyRate = annualRate / 12 / 100;
+  let balance = principal;
+  let totalInterest = 0;
+  let monthsPaid = 0;
+  let lastPayment = 0;
+
+  while (balance > 0.5 && monthsPaid < maxMonths) {
+    const interest = monthlyRate === 0 ? 0 : balance * monthlyRate;
+    if (monthlyPayment <= interest + 1e-9 && balance > 0.5) {
+      return null;
+    }
+    const principalPart = Math.min(balance, monthlyPayment - interest);
+    lastPayment = principalPart + interest;
+    balance = Math.max(0, balance - principalPart);
+    totalInterest += interest;
+    monthsPaid += 1;
+  }
+
+  if (balance > 0 && balance <= 0.5) {
+    lastPayment += balance;
+    balance = 0;
+  }
+
+  return { monthsPaid, totalInterest, lastPayment, paidOff: balance <= 0.5 };
+}
+
+function independentSameEmi(outstanding, annualRate, years, prepayment) {
+  const tenureMonths = years * 12;
+  const monthlyEmi = calculateEmiFromMonths(outstanding, annualRate, tenureMonths);
+  const original = independentAmortize(outstanding, annualRate, monthlyEmi, tenureMonths + 2);
+  const newOutstanding = Math.max(0, outstanding - prepayment);
+  if (newOutstanding <= 0.5) {
+    return {
+      monthlyEmi,
+      originalInterest: original.totalInterest,
+      newInterest: 0,
+      newMonths: 0,
+      monthsSaved: original.monthsPaid,
+      interestSaved: original.totalInterest,
+      lastPayment: 0,
+    };
+  }
+  const next = independentAmortize(newOutstanding, annualRate, monthlyEmi, tenureMonths + 2);
+  return {
+    monthlyEmi,
+    originalInterest: original.totalInterest,
+    newInterest: next.totalInterest,
+    newMonths: next.monthsPaid,
+    monthsSaved: original.monthsPaid - next.monthsPaid,
+    interestSaved: original.totalInterest - next.totalInterest,
+    lastPayment: next.lastPayment,
+  };
+}
+
+function closedFormNewInterest(result) {
+  if (result.newMonths === 0) return 0;
+  return result.monthlyEmi * result.newMonths - result.newOutstanding;
+}
+
+const cases = [
+  { name: "zero-interest", outstanding: 3000000, annualRate: 0, years: 15, prepayment: 200000 },
+  { name: "no-prepayment", outstanding: 3000000, annualRate: 9, years: 15, prepayment: 0 },
+  { name: "partial-small", outstanding: 1000000, annualRate: 8, years: 10, prepayment: 10000 },
+  { name: "partial-default", outstanding: 3000000, annualRate: 9, years: 15, prepayment: 200000 },
+  { name: "full-repayment", outstanding: 3000000, annualRate: 9, years: 15, prepayment: 3000000 },
+  { name: "over-repayment", outstanding: 3000000, annualRate: 9, years: 15, prepayment: 3500000 },
+  { name: "partial-final", outstanding: 100000, annualRate: 12, years: 1, prepayment: 50000 },
+];
+
+for (const sample of cases) {
+  const result = estimateSameEmiPrepayment(sample);
+  const independent = independentSameEmi(sample.outstanding, sample.annualRate, sample.years, sample.prepayment);
+  assert(result.valid, `${sample.name} should be valid`);
+  assert(nearlyEqual(result.interestSaved, independent.interestSaved, 0.01), `${sample.name} interest saved must match independent amortization`);
+  assert(result.monthsSaved === independent.monthsSaved, `${sample.name} months saved must match independent amortization`);
+  assert(result.newMonths === independent.newMonths, `${sample.name} remaining months must match independent amortization`);
+  assert(result.interestSaved >= 0, `${sample.name} interest saved must not be negative`);
+  assert(result.monthsSaved >= 0, `${sample.name} months saved must not be negative`);
+  if (result.newMonths > 0) {
+    assert(independent.lastPayment <= result.monthlyEmi + 0.01, `${sample.name} final installment must not exceed EMI`);
+    assert(
+      result.newInterest < closedFormNewInterest(result) - 0.01 || nearlyEqual(independent.lastPayment, result.monthlyEmi, 0.05),
+      `${sample.name} must not charge a full final EMI unless the last installment is a full EMI`,
+    );
+  }
+}
+
+const zeroInterest = estimateSameEmiPrepayment({
+  outstanding: 3000000,
+  annualRate: 0,
+  years: 15,
+  prepayment: 200000,
+});
+assert(zeroInterest.interestSaved === 0, "Zero interest cannot save interest");
+assert(zeroInterest.monthsSaved === 12, "Zero-interest ₹2,00,000 prepayment should remove 12 EMIs");
+assert(zeroInterest.revisedImpact === "1 year saved", "12 months saved should use the singular year");
+assert(zeroInterest.newOutstanding === 2800000, "Zero-interest balance should fall by the prepayment");
+
+const zeroPrepayment = estimateSameEmiPrepayment({
+  outstanding: 3000000,
+  annualRate: 9,
+  years: 15,
+  prepayment: 0,
+});
+assert(zeroPrepayment.interestSaved === 0, "Zero prepayment should not save interest");
+assert(zeroPrepayment.monthsSaved === 0, "Zero prepayment should not change tenure");
+assert(zeroPrepayment.revisedImpact === "0 months saved", "Zero prepayment should not report a negative month count");
+assert(zeroPrepayment.newMonths === 180, "Zero prepayment should keep the original 180 months");
+
+const smallPrepayment = estimateSameEmiPrepayment({
+  outstanding: 1000000,
+  annualRate: 8,
+  years: 10,
+  prepayment: 10000,
+});
+assert(nearlyEqual(smallPrepayment.interestSaved, 12129.755703659728, 0.01), "₹10,000 prepayment on ₹10,00,000 should save about ₹12,130");
+assert(smallPrepayment.monthsSaved === 1, "Small prepayment should save 1 month");
+assert(smallPrepayment.revisedImpact === "1 month saved", "One month saved should be singular");
+assert(smallPrepayment.newInterest < closedFormNewInterest(smallPrepayment) - 1, "Partial final EMI must be below a full final EMI");
+
+const secondSmall = estimateSameEmiPrepayment({
+  outstanding: 3000000,
+  annualRate: 9,
+  years: 15,
+  prepayment: 10000,
+});
+assert(nearlyEqual(secondSmall.interestSaved, 28321.233405690175, 0.01), "₹10,000 prepayment on ₹30,00,000 should save about ₹28,321");
+assert(secondSmall.revisedImpact === "1 month saved", "Second small prepayment should say 1 month saved");
+
+const largePrepayment = estimateSameEmiPrepayment({
+  outstanding: 3000000,
+  annualRate: 9,
+  years: 15,
+  prepayment: 200000,
+});
+assert(nearlyEqual(largePrepayment.interestSaved, 505637.0886611219, 0.01), "₹2,00,000 prepayment should save about ₹5,05,637");
+assert(largePrepayment.monthsSaved === 23, "Default prepayment should save 23 months");
+assert(largePrepayment.revisedImpact === "1.9 years saved", "23 months saved should stay 1.9 years");
+assert(largePrepayment.newInterest < closedFormNewInterest(largePrepayment) - 1, "Large prepayment must not charge a full final EMI");
+
+const partialFinal = estimateSameEmiPrepayment({
+  outstanding: 100000,
+  annualRate: 12,
+  years: 1,
+  prepayment: 50000,
+});
+assert(partialFinal.newMonths === 6, "₹50,000 prepayment on a 12-month loan should leave 6 months");
+assert(nearlyEqual(partialFinal.interestSaved, 4893.174279035082, 0.01), "Partial-final one-year case should save about ₹4,893");
+assert(partialFinal.monthlyEmi * partialFinal.newMonths - partialFinal.newOutstanding - partialFinal.newInterest > 1000, "The unused part of the final EMI should be material");
+
+const oldClosedFormSaved = (() => {
+  const months = 180;
+  const emi = calculateEmiFromMonths(3000000, 9, months);
+  const originalInterest = emi * months - 3000000;
+  const newOutstanding = 2800000;
+  const newMonths = Math.ceil(
+    Math.log(emi / (emi - newOutstanding * (9 / 12 / 100))) / Math.log(1 + 9 / 12 / 100),
+  );
+  const newInterest = emi * newMonths - newOutstanding;
+  return Math.max(0, originalInterest - newInterest);
+})();
+assert(largePrepayment.interestSaved > oldClosedFormSaved + 1, "Amortized savings must exceed the old full-final-EMI estimate");
+
+const earlyPayoff = estimateSameEmiPrepayment({
+  outstanding: 3000000,
+  annualRate: 9,
+  years: 15,
+  prepayment: 3500000,
+});
+assert(earlyPayoff.fullyClosed, "Prepayment above outstanding should close the loan");
+assert(earlyPayoff.newOutstanding === 0, "Closed loan should show no outstanding balance");
+assert(earlyPayoff.newInterest === 0, "Closed loan should charge no further interest");
+assert(earlyPayoff.revisedImpact === "Loan fully closed", "Closed loan should use the existing label");
+assert(nearlyEqual(earlyPayoff.interestSaved, 2477039.5544736674, 0.01), "Closing the loan should save the interest on the original schedule");
+
+assert(!estimateSameEmiPrepayment({ outstanding: -1, annualRate: 9, years: 15, prepayment: 200000 }).valid, "Negative outstanding should be invalid");
+assert(!estimateSameEmiPrepayment({ outstanding: 3000000, annualRate: -1, years: 15, prepayment: 200000 }).valid, "Negative rate should be invalid");
+assert(!estimateSameEmiPrepayment({ outstanding: 3000000, annualRate: 9, years: 0, prepayment: 200000 }).valid, "Zero tenure should be invalid");
+assert(!estimateSameEmiPrepayment({ outstanding: 3000000, annualRate: 9, years: 15, prepayment: -1 }).valid, "Negative prepayment should be invalid");
+assert(!estimateSameEmiPrepayment({ outstanding: Number.NaN, annualRate: 9, years: 15, prepayment: 200000 }).valid, "Non-finite outstanding should be invalid");
+
+const roundedDisplay = Math.round(largePrepayment.interestSaved);
+assert(roundedDisplay === 505637, "Displayed rupee rounding of the default case should stay ₹5,05,637");
 
 console.log("\nAll prepayment validations passed.");

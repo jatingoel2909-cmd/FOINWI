@@ -5,6 +5,7 @@ import { shouldLoadGa4, shouldSendPageView } from "../analytics/collectionPolicy
 import { createAnalyticsController } from "../analytics/ga4Loader.js";
 import { isAnalyticsDocumentEligible, toAnalyticsPageView } from "../analytics/pageView.js";
 import { isApprovedProductionEnvironment, readMeasurementId } from "../analytics/productionGate.js";
+import { resolvePublicSeo } from "../seo/publicSeoMap.js";
 import { AnalyticsConsentContext } from "./analyticsConsentContext.js";
 import "./AnalyticsConsent.css";
 
@@ -131,6 +132,10 @@ function AnalyticsConsentProvider({ children }) {
   }), [consent, settingsOpen, openSettings]);
 
   useLayoutEffect(() => {
+    const seo = resolvePublicSeo(location.pathname);
+    if (typeof seo?.title === "string" && seo.title) {
+      document.title = seo.title;
+    }
     const documentEligible = isAnalyticsDocumentEligible({
       href: window.location.href,
       referrer: document.referrer,

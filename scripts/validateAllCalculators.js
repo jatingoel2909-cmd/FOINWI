@@ -15,7 +15,7 @@ import {
   calculateEmiFromMonths,
 } from "../src/utils/emiFormula.js";
 import { calculateLoanEligibility } from "../src/utils/loanEligibilityEngine.js";
-import { monthsToPayOff } from "../src/utils/prepaymentEngine.js";
+import { estimateSameEmiPrepayment } from "../src/utils/prepaymentEngine.js";
 import {
   formatCurrency,
   parseDecimalInput,
@@ -129,24 +129,12 @@ function calculateSwp(corpus, monthlyWithdrawal, annualRate, years) {
 
 
 function calculateLoanPrepayment(outstanding, annualRate, years, prepayment) {
-  const months = years * 12;
-  const emi = calculateEmi(outstanding, annualRate, years);
-  const originalInterest = emi * months - outstanding;
-  const newOutstanding = Math.max(0, outstanding - prepayment);
-
-  if (prepayment >= outstanding) {
-    return { interestSaved: originalInterest, newOutstanding, revisedImpact: "Loan fully closed" };
-  }
-
-  const newMonths = monthsToPayOff(newOutstanding, annualRate, emi);
-  const newInterest = emi * newMonths - newOutstanding;
-  const interestSaved = Math.max(0, originalInterest - newInterest);
-  const monthsSaved = months - newMonths;
-  const revisedImpact = monthsSaved >= 12
-    ? `${Math.round((monthsSaved / 12) * 10) / 10} years saved`
-    : `${monthsSaved} months saved`;
-
-  return { interestSaved, newOutstanding, revisedImpact };
+  return estimateSameEmiPrepayment({
+    outstanding,
+    annualRate,
+    years,
+    prepayment,
+  });
 }
 
 runValidation("SIP", () => {
@@ -462,9 +450,13 @@ runValidation("Home Loan Eligibility", () => {
 
 runValidation("Loan Prepayment", () => {
   const result = calculateLoanPrepayment(3000000, 9, 15, 200000);
+  assert(result.valid, "Loan Prepayment standard case must be valid");
   assertFields(result, ["interestSaved", "newOutstanding", "revisedImpact"], "Loan Prepayment");
   assertNonNegative(result.interestSaved, "Loan Prepayment interest saved");
-  assert(calculateLoanPrepayment(3000000, 0, 15, 3000000).newOutstanding === 0, "Loan Prepayment full-payment handling");
+  assert(nearlyEqual(result.interestSaved, 505637.0886611219), "Loan Prepayment standard interest saved");
+  assert(result.revisedImpact === "1.9 years saved", "Loan Prepayment standard impact");
+  assert(calculateLoanPrepayment(3000000, 9, 15, 3000000).newOutstanding === 0, "Loan Prepayment full-payment handling");
+  assert(calculateLoanPrepayment(3000000, 9, 15, 3000000).revisedImpact === "Loan fully closed", "Loan Prepayment full close label");
 });
 
 runValidation("GST", () => {

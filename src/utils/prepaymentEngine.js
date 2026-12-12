@@ -167,6 +167,126 @@ export function monthsToPayOff(principal, annualRate, monthlyPayment) {
   return Math.ceil(months - 1e-9);
 }
 
+const FULLY_CLOSED_LABEL = "Loan fully closed";
+const INTEREST_NOISE_RUPEES = 0.005;
+
+function formatPrepaymentImpact(monthsSaved) {
+  const months = Math.max(0, Math.round(Number(monthsSaved) || 0));
+
+  if (months >= 12) {
+    const years = Math.round((months / 12) * 10) / 10;
+    const unit = years === 1 ? "year" : "years";
+    return `${years} ${unit} saved`;
+  }
+
+  const unit = months === 1 ? "month" : "months";
+  return `${months} ${unit} saved`;
+}
+
+/**
+ * Immediate lump-sum prepayment of the current outstanding balance.
+ * EMI stays the same and tenure shortens.
+ *
+ * Both interest totals come from simulateAmortization. After a prepayment
+ * the final installment is only the leftover principal plus that month's
+ * interest. EMI × months − balance charges a full final EMI and understates
+ * the estimated interest saved.
+ */
+export function estimateSameEmiPrepayment({
+  outstanding,
+  annualRate,
+  years,
+  prepayment,
+} = {}) {
+  const principal = Number(outstanding);
+  const rate = Number(annualRate);
+  const yearCount = Number(years);
+  const lump = Number(prepayment);
+  const tenureMonths = yearCount * 12;
+
+  const invalid = {
+    valid: false,
+    interestSaved: 0,
+    newOutstanding: 0,
+    revisedImpact: "",
+    monthsSaved: 0,
+    monthlyEmi: null,
+    originalInterest: 0,
+    newInterest: 0,
+    newMonths: 0,
+    originalMonths: 0,
+    fullyClosed: false,
+  };
+
+  if (
+    !Number.isFinite(principal) ||
+    principal <= 0 ||
+    !Number.isFinite(rate) ||
+    rate < 0 ||
+    !Number.isFinite(yearCount) ||
+    yearCount <= 0 ||
+    !Number.isInteger(tenureMonths) ||
+    !Number.isFinite(lump) ||
+    lump < 0
+  ) {
+    return invalid;
+  }
+
+  const monthlyEmi = calculateEmiFromMonths(principal, rate, tenureMonths);
+  if (monthlyEmi == null) return invalid;
+
+  const original = simulateAmortization({
+    principal,
+    annualRate: rate,
+    monthlyPayment: monthlyEmi,
+    maxMonths: tenureMonths + 2,
+  });
+  if (!original?.paidOff) return invalid;
+
+  const newOutstanding = Math.max(0, principal - lump);
+  if (newOutstanding <= 0.5) {
+    return {
+      valid: true,
+      interestSaved: original.totalInterest,
+      newOutstanding: 0,
+      revisedImpact: FULLY_CLOSED_LABEL,
+      monthsSaved: original.monthsPaid,
+      monthlyEmi,
+      originalInterest: original.totalInterest,
+      newInterest: 0,
+      newMonths: 0,
+      originalMonths: original.monthsPaid,
+      fullyClosed: true,
+    };
+  }
+
+  const next = simulateAmortization({
+    principal: newOutstanding,
+    annualRate: rate,
+    monthlyPayment: monthlyEmi,
+    maxMonths: tenureMonths + 2,
+  });
+  if (!next?.paidOff) return invalid;
+
+  const monthsSaved = Math.max(0, original.monthsPaid - next.monthsPaid);
+  const rawSaved = original.totalInterest - next.totalInterest;
+  const interestSaved = rawSaved > INTEREST_NOISE_RUPEES ? rawSaved : 0;
+
+  return {
+    valid: true,
+    interestSaved,
+    newOutstanding,
+    revisedImpact: formatPrepaymentImpact(monthsSaved),
+    monthsSaved,
+    monthlyEmi,
+    originalInterest: original.totalInterest,
+    newInterest: next.totalInterest,
+    newMonths: next.monthsPaid,
+    originalMonths: original.monthsPaid,
+    fullyClosed: false,
+  };
+}
+
 function buildEducationalSummary({ interestSaved, monthsSaved, mode }) {
   const statements = [];
 

@@ -4,6 +4,7 @@ import CalculatorResults from "./ui/CalculatorResults";
 import CurrencyInput from "./ui/CurrencyInput";
 import InputField from "./ui/InputField";
 import { formatCurrency } from "../utils/calculatorFormat";
+import { estimateSameEmiPrepayment } from "../utils/prepaymentEngine";
 
 const LIMITS = {
   outstanding: { min: 100000, max: 10000000, step: 50000 },
@@ -11,32 +12,6 @@ const LIMITS = {
   years: { min: 1, max: 30, step: 1 },
   prepayment: { min: 10000, max: 5000000, step: 10000 },
 };
-
-function calculateEmi(principal, annualRate, years) {
-  const months = years * 12;
-  const monthlyRate = annualRate / 12 / 100;
-
-  if (monthlyRate === 0) {
-    return principal / months;
-  }
-
-  const factor = Math.pow(1 + monthlyRate, months);
-  return (principal * monthlyRate * factor) / (factor - 1);
-}
-
-function monthsToRepay(principal, emi, annualRate) {
-  const monthlyRate = annualRate / 12 / 100;
-
-  if (principal <= 0) return 0;
-  if (monthlyRate === 0) return Math.ceil(principal / emi);
-
-  const minEmi = principal * monthlyRate;
-  if (emi <= minEmi) return Infinity;
-
-  return Math.ceil(
-    Math.log(emi / (emi - principal * monthlyRate)) / Math.log(1 + monthlyRate)
-  );
-}
 
 function LoanPrepaymentCalculator({
   defaultOutstanding = 3000000,
@@ -51,29 +26,15 @@ function LoanPrepaymentCalculator({
   const [years, setYears] = useState(defaultYears);
   const [prepayment, setPrepayment] = useState(defaultPrepayment);
 
-  const months = years * 12;
-  const emi = calculateEmi(outstanding, rate, years);
-  const originalInterest = emi * months - outstanding;
-  const newOutstanding = Math.max(0, outstanding - prepayment);
-
-  let interestSaved = originalInterest;
-  let revisedImpact = "Loan fully closed";
-
-  if (newOutstanding > 0 && prepayment < outstanding) {
-    const newMonths = monthsToRepay(newOutstanding, emi, rate);
-    if (Number.isFinite(newMonths)) {
-      const newInterest = emi * newMonths - newOutstanding;
-      interestSaved = Math.max(0, originalInterest - newInterest);
-      const monthsSaved = months - newMonths;
-      revisedImpact =
-        monthsSaved >= 12
-          ? `${Math.round((monthsSaved / 12) * 10) / 10} years saved`
-          : `${monthsSaved} months saved`;
-    }
-  } else if (prepayment >= outstanding) {
-    interestSaved = originalInterest;
-    revisedImpact = "Loan fully closed";
-  }
+  const estimate = estimateSameEmiPrepayment({
+    outstanding,
+    annualRate: rate,
+    years,
+    prepayment,
+  });
+  const interestSaved = estimate.interestSaved;
+  const newOutstanding = estimate.newOutstanding;
+  const revisedImpact = estimate.revisedImpact;
 
   return (
     <CalculatorLayout

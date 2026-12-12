@@ -27,6 +27,7 @@ import {
   listPublicSitemapPaths,
   resolvePublicSeo,
 } from "../src/seo/publicSeoMap.js";
+import { onRequestGet, onRequestHead } from "../functions/guide-trial.js";
 
 const failures = [];
 let checks = 0;
@@ -96,6 +97,8 @@ jsonLdBodies.forEach((body) => {
   assert(source.headers.includes(`'sha256-${digest}'`), `CSP must allow the JSON-LD script hash sha256-${digest}`);
 });
 assert(source.robots.includes("Sitemap: https://foinwi.com/sitemap.xml"), "robots.txt must list the sitemap");
+assert(source.robots.includes("Allow: /"), "robots.txt must keep public crawling allowed");
+assert(source.robots.includes("Disallow: /cdn-cgi/"), "robots.txt must block Cloudflare internal cdn-cgi paths");
 assert(source.robots.includes("Disallow: /api/"), "robots.txt must block API paths");
 assert(!/^Disallow: \/$/m.test(source.robots), "robots.txt must not disallow the whole site");
 assert(source.headers.includes("Content-Security-Policy:"), "CSP header must remain");
@@ -160,6 +163,42 @@ assert(PILOT_ROUTES.length === publicPaths.length, "Initial HTML must cover ever
 assert(PILOT_ROUTES.length === 85, "Initial HTML must cover 85 public routes");
 assert(!PILOT_ROUTES.includes("/guide-trial"), "Guide Trial must stay outside initial HTML");
 assert(LEARN_LESSON_ROUTES.every((routePath) => publicPaths.includes(routePath)), "Every prerendered lesson must stay on the public sitemap");
+publicPaths.forEach((publicPath) => {
+  assert(!publicPath.startsWith("/cdn-cgi"), `Public sitemap path ${publicPath} must stay outside /cdn-cgi/`);
+  assert(!publicPath.startsWith("/api"), `Public sitemap path ${publicPath} must stay outside /api/`);
+});
+assert(publicPaths.length === 85, "Public sitemap path list must stay at 85 URLs");
+
+function robotsAllowsPublicPath(robotsText, urlPath) {
+  const rules = [];
+  let applies = false;
+  for (const rawLine of robotsText.split(/\r?\n/u)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const separator = line.indexOf(":");
+    if (separator === -1) continue;
+    const directive = line.slice(0, separator).trim().toLowerCase();
+    const value = line.slice(separator + 1).trim();
+    if (directive === "user-agent") {
+      applies = value === "*";
+      continue;
+    }
+    if (!applies) continue;
+    if (directive === "allow") rules.push({ type: "allow", prefix: value });
+    if (directive === "disallow" && value) rules.push({ type: "disallow", prefix: value });
+  }
+  const matches = rules.filter((rule) => urlPath === rule.prefix || urlPath.startsWith(rule.prefix));
+  if (!matches.length) return true;
+  matches.sort((left, right) => right.prefix.length - left.prefix.length || (left.type === "allow" ? -1 : 1));
+  return matches[0].type === "allow";
+}
+
+publicPaths.forEach((publicPath) => {
+  assert(robotsAllowsPublicPath(source.robots, publicPath), `Public sitemap path ${publicPath} must remain crawlable under site-owned robots rules`);
+});
+assert(!robotsAllowsPublicPath(source.robots, "/cdn-cgi/trace"), "robots.txt must disallow Cloudflare internal /cdn-cgi/ paths");
+assert(!robotsAllowsPublicPath(source.robots, "/api/health"), "robots.txt must keep API paths disallowed");
+assert(robotsAllowsPublicPath(source.robots, "/"), "robots.txt must keep the homepage crawlable");
 assert(publicPaths.includes("/"), "Sitemap path list must include the homepage");
 assert(publicPaths.includes("/calculators"), "Sitemap path list must include the calculator hub");
 assert(publicPaths.includes("/learn"), "Sitemap path list must include Learn");
@@ -375,7 +414,49 @@ if (await exists(builtHomePath)) {
   if (await exists(guideFunctionPath)) {
     const guideFunction = await readFile(guideFunctionPath, "utf8");
     assert(/export\s+async\s+function\s+onRequestGet\b/.test(guideFunction), "Guide Trial Function must export onRequestGet");
+    assert(/export\s+async\s+function\s+onRequestHead\b/.test(guideFunction), "Guide Trial Function must export onRequestHead");
     assert(!/export\s+(?:async\s+)?function\s+onRequest\b/.test(guideFunction), "Guide Trial Function must not export onRequest");
+    assert(guideFunction.includes("includeBody ? assetResponse.body : null"), "Guide Trial HEAD must omit the response body");
+
+    const shellHeaders = {
+      "content-type": "text/html; charset=utf-8",
+      "content-security-policy": "default-src 'self'",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "camera=()",
+      "x-frame-options": "DENY",
+      "cross-origin-opener-policy": "same-origin",
+      "cache-control": "public, max-age=0, must-revalidate",
+    };
+    const assets = {
+      fetch: async (request) => {
+        const url = new URL(request.url);
+        if (url.pathname === "/") {
+          return new Response("<html>shell</html>", { status: 200, headers: shellHeaders });
+        }
+        return new Response("missing", { status: 404 });
+      },
+    };
+    for (const pathName of ["/guide-trial", "/guide-trial/"]) {
+      const getResponse = await onRequestGet({
+        request: new Request(`https://foinwi.com${pathName}`),
+        env: { ASSETS: assets },
+      });
+      const headResponse = await onRequestHead({
+        request: new Request(`https://foinwi.com${pathName}`, { method: "HEAD" }),
+        env: { ASSETS: assets },
+      });
+      assert(getResponse.status === 200, `Guide Trial GET ${pathName} must stay 200`);
+      assert(await getResponse.text() === "<html>shell</html>", `Guide Trial GET ${pathName} must keep the application shell body`);
+      assert(headResponse.status === 200, `Guide Trial HEAD ${pathName} must return 200`);
+      assert((await headResponse.text()) === "", `Guide Trial HEAD ${pathName} must omit the response body`);
+      assert(headResponse.headers.get("x-robots-tag") === "noindex, nofollow", `Guide Trial HEAD ${pathName} must stay noindex, nofollow`);
+      assert(getResponse.headers.get("x-robots-tag") === "noindex, nofollow", `Guide Trial GET ${pathName} must stay noindex, nofollow`);
+      for (const headerName of Object.keys(shellHeaders)) {
+        assert(headResponse.headers.get(headerName) === shellHeaders[headerName], `Guide Trial HEAD ${pathName} must preserve ${headerName}`);
+        assert(getResponse.headers.get(headerName) === shellHeaders[headerName], `Guide Trial GET ${pathName} must preserve ${headerName}`);
+      }
+    }
     assert(!/^\s*import\s/m.test(guideFunction), "Guide Trial Function must stay dependency-free");
     assert(guideFunction.includes("context.env.ASSETS.fetch"), "Guide Trial Function must fetch the asset binding");
     assert(guideFunction.includes('pathname = "/"'), "Guide Trial Function must fetch the root path");

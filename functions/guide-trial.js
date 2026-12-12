@@ -20,7 +20,7 @@ function shellUnavailable() {
   });
 }
 
-export async function onRequestGet(context) {
+async function serveGuideTrial(context, { includeBody }) {
   const requestUrl = new URL(context.request.url);
   if (requestUrl.pathname !== "/guide-trial" && requestUrl.pathname !== "/guide-trial/") {
     return context.env.ASSETS.fetch(context.request);
@@ -44,8 +44,16 @@ export async function onRequestGet(context) {
   headers.set("x-robots-tag", "noindex, nofollow");
   headers.delete("location");
 
-  return new Response(assetResponse.body, {
+  return new Response(includeBody ? assetResponse.body : null, {
     status: 200,
     headers,
   });
+}
+
+export async function onRequestGet(context) {
+  return serveGuideTrial(context, { includeBody: true });
+}
+
+export async function onRequestHead(context) {
+  return serveGuideTrial(context, { includeBody: false });
 }

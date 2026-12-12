@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 
+Disallow: /cdn-cgi/
 Disallow: /api/
 
 Sitemap: https://foinwi.com/sitemap.xml
