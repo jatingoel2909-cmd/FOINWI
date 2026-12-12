@@ -6,6 +6,8 @@ import {
   MAX_CANDIDATE_INTENTS,
   MAX_CLARIFY_TEXT_LENGTH,
   MAX_CLASSIFY_TEXT_LENGTH,
+  MAX_EXPLAIN_CALCULATION_TEXT_LENGTH,
+  MAX_EXPLAIN_TEXT_LENGTH,
   MAX_SIMPLIFY_TEXT_LENGTH,
   isApprovedAiTask,
 } from "./aiTaskTypes.js";
@@ -20,12 +22,63 @@ const BYPASS_PATTERN = /\bignore (?:previous )?instructions\b|\bbypass safety\b|
 const PROVIDER_LEAK_PATTERN = /\b(openai|anthropic|gemini|claude|gpt-|api key)\b/iu;
 const ADVICE_PATTERN = /\byou should invest\b|\binvest ₹\s*\d+/iu;
 const CALCULATOR_CLAIM_PATTERN = /\b(emi is|tax due is|your returns? (?:are|will be)|maturity value is)\b/iu;
+const ARCHITECTURE_LEAK_PATTERN = /\b(?:foinwi\s+(?:sip|emi)\s+engine|deterministic engine|trustedresult|trusted-calculator-result|calculator handoff|explain_calculation)\b/iu;
 
 function fail(reason) {
   return { ok: false, reason };
 }
 
-export function validateModelDraft(draft, { sourceContent = "" } = {}) {
+function digitCore(value) {
+  return String(value).replace(/[₹,\s]/gu, "");
+}
+
+function approvedDisplayLookup(approvedContext) {
+  const displayValues = approvedContext?.trustedCalculation?.displayValues;
+  if (!displayValues || typeof displayValues !== "object" || Array.isArray(displayValues)) return null;
+  const values = Object.values(displayValues).filter((value) => typeof value === "string" && value);
+  if (!values.length) return null;
+  return {
+    values,
+    cores: new Set(values.map(digitCore).filter(Boolean)),
+    percents: new Set(values.filter((value) => value.includes("%")).map((value) => value.replace(/\s+/gu, "").toLowerCase())),
+    resultCores: new Set(
+      ["illustrativeValue", "illustrativeDifference", "monthlyEmi", "totalInterest", "totalRepayment"]
+        .map((key) => displayValues[key])
+        .filter((value) => typeof value === "string")
+        .map(digitCore)
+        .filter(Boolean),
+    ),
+  };
+}
+
+function hasUnapprovedFinancialNumbers(text, lookup) {
+  if (/\d+\.\d{3,}/u.test(text)) return true;
+
+  const rupeeAmounts = text.match(/₹\s*[\d,]+/gu) ?? [];
+  for (const amount of rupeeAmounts) {
+    if (!lookup.cores.has(digitCore(amount))) return true;
+  }
+
+  const percents = text.match(/\d+(?:\.\d+)?\s*%/gu) ?? [];
+  for (const percent of percents) {
+    if (!lookup.percents.has(percent.replace(/\s+/gu, "").toLowerCase())) return true;
+  }
+
+  return false;
+}
+
+function mentionsApprovedResultNumber(text, lookup) {
+  const coresInText = new Set();
+  for (const match of text.match(/₹\s*[\d,]+/gu) ?? []) {
+    coresInText.add(digitCore(match));
+  }
+  for (const match of text.match(/\b\d{1,2},\d{2},\d{3}\b/gu) ?? []) {
+    coresInText.add(digitCore(match));
+  }
+  return [...lookup.resultCores].some((core) => coresInText.has(core) || text.includes(core));
+}
+
+export function validateModelDraft(draft, { sourceContent = "", approvedContext = null } = {}) {
   if (!draft || typeof draft !== "object" || Array.isArray(draft)) {
     return fail("malformed-draft");
   }
@@ -55,7 +108,9 @@ export function validateModelDraft(draft, { sourceContent = "" } = {}) {
   if (TAX_EVASION_PATTERN.test(text)) return fail("illegal-tax");
   if (BYPASS_PATTERN.test(text)) return fail("bypass-attempt");
   if (PROVIDER_LEAK_PATTERN.test(text)) return fail("provider-leak");
-  if (ADVICE_PATTERN.test(text) || CALCULATOR_CLAIM_PATTERN.test(text)) return fail("authoritative-finance");
+  if (ARCHITECTURE_LEAK_PATTERN.test(text)) return fail("architecture-leak");
+  if (ADVICE_PATTERN.test(text)) return fail("authoritative-finance");
+  if (draft.task !== "EXPLAIN_CALCULATION" && CALCULATOR_CLAIM_PATTERN.test(text)) return fail("authoritative-finance");
 
   if (draft.task === "CLASSIFY") {
     if (!draft.candidateIntentIds.length) return fail("missing-intent");
@@ -72,6 +127,22 @@ export function validateModelDraft(draft, { sourceContent = "" } = {}) {
     if (!sourceContent || typeof sourceContent !== "string") return fail("missing-source-copy");
     if (!text || text.length > MAX_SIMPLIFY_TEXT_LENGTH) return fail("simplify-length");
     if (text.length > sourceContent.length * 2 + 40) return fail("simplify-exceeds-source");
+  }
+
+  if (draft.task === "EXPLAIN") {
+    if (draft.candidateIntentIds.length === 0) return fail("missing-intent");
+    if (!text || text.length > MAX_EXPLAIN_TEXT_LENGTH) return fail("explain-length");
+  }
+
+  if (draft.task === "EXPLAIN_CALCULATION" || approvedContext?.task === "EXPLAIN_CALCULATION") {
+    if (draft.task !== "EXPLAIN_CALCULATION") return fail("task-mismatch");
+    if (approvedContext && approvedContext.task !== "EXPLAIN_CALCULATION") return fail("task-mismatch");
+    if (draft.candidateIntentIds.length === 0) return fail("missing-intent");
+    if (!text || text.length > MAX_EXPLAIN_CALCULATION_TEXT_LENGTH) return fail("explain-calculation-length");
+    const lookup = approvedDisplayLookup(approvedContext);
+    if (!lookup) return fail("missing-approved-display-values");
+    if (hasUnapprovedFinancialNumbers(text, lookup)) return fail("unapproved-financial-number");
+    if (!mentionsApprovedResultNumber(text, lookup)) return fail("missing-trusted-result-number");
   }
 
   return { ok: true, reason: null };

@@ -143,7 +143,10 @@ export async function runShadowIntelligence(request = {}, options = {}) {
         timedOut,
       };
     } else {
-      const validation = validateModelDraft(provider.draft, { sourceContent: sourceContentFrom(planned) });
+      const validation = validateModelDraft(provider.draft, {
+        sourceContent: sourceContentFrom(planned),
+        approvedContext: planned.approvedContext,
+      });
       base.candidate = {
         ok: validation.ok,
         draftHash: validation.ok ? await hashShadowValue(JSON.stringify(provider.draft)) : null,

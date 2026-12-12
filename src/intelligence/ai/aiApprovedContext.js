@@ -54,6 +54,7 @@ export function buildApprovedAiContext({
   conceptNames = [],
 } = {}) {
   if (!isApprovedAiTask(task)) return null;
+  if (task === "EXPLAIN_CALCULATION") return null;
 
   const approvedIds = new Set(getApprovedIntentIds());
   const intents = [...new Set(candidateIntentIds)]
@@ -63,11 +64,25 @@ export function buildApprovedAiContext({
   const approvedCopy = intents
     .map((id) => getApprovedIntent(id))
     .filter(Boolean)
-    .map((intent) => ({
-      intentId: intent.id,
-      simpleAnswer: intent.simpleAnswer,
-      deeperExplanation: intent.deeperExplanation,
-    }));
+    .map((intent) => (
+      task === "EXPLAIN"
+        ? {
+          intentId: intent.id,
+          topic: intent.topic,
+          simpleAnswer: intent.simpleAnswer,
+          deeperExplanation: intent.deeperExplanation,
+        }
+        : {
+          intentId: intent.id,
+          simpleAnswer: intent.simpleAnswer,
+          deeperExplanation: intent.deeperExplanation,
+        }
+    ));
+
+  const explainConcepts = task === "EXPLAIN"
+    ? [...new Set(approvedCopy.map((entry) => entry.topic).filter((name) => typeof name === "string"))]
+    : [];
+  const namedConcepts = conceptNames.filter((name) => typeof name === "string");
 
   return {
     schemaVersion: AI_DRAFT_SCHEMA_VERSION,
@@ -75,8 +90,8 @@ export function buildApprovedAiContext({
     userQuery: sanitizeQuery(userQuery),
     candidateIntentIds: intents,
     allowedIntentIds: task === "CLASSIFY" ? getApprovedIntentIds() : [],
-    approvedCopy: task === "SIMPLIFY" ? approvedCopy : [],
-    conceptNames: conceptNames.filter((name) => typeof name === "string").slice(0, 6),
+    approvedCopy: task === "SIMPLIFY" || task === "EXPLAIN" ? approvedCopy : [],
+    conceptNames: [...new Set([...namedConcepts, ...explainConcepts])].slice(0, 6),
     surface: surface === "guide" || surface === "command-center" || surface === "ai-tools" || surface === "api"
       ? surface
       : "api",

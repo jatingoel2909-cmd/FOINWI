@@ -31,7 +31,9 @@ const SYSTEM_PROMPT = [
   "CLASSIFY: choose only from allowedIntentIds. Do not create new IDs or actions.",
   "SIMPLIFY: rewrite approvedCopy only. Do not add claims, calculations, products, or advice.",
   "CLARIFY: ask one short clarification question. Do not answer the financial question.",
-  "Never include URLs, routes, calculator results, product or lender recommendations, return assurances, secrets, or suggested actions.",
+  "EXPLAIN: write a natural educational explanation from approvedCopy only. You may rephrase. Do not calculate, invent rates, recommend products, or give advice.",
+  "EXPLAIN_CALCULATION: explain the supplied FOINWI displayValues in natural language. Use only those display numbers. Do not calculate, round differently, invent numbers, recommend products, guarantee outcomes, or mention internal systems.",
+  "Never include URLs, routes, invented calculator results, product or lender recommendations, return assurances, secrets, or suggested actions.",
 ].join(" ");
 
 function withTelemetry(result, telemetry) {
@@ -98,6 +100,34 @@ function constraintSet(constraints = {}) {
     noCalculatorResults: constraints.noCalculatorResults === true,
     noProductRecommendations: constraints.noProductRecommendations === true,
     sourceCopyIsAuthoritative: constraints.sourceCopyIsAuthoritative === true,
+    useApprovedDisplayValues: constraints.useApprovedDisplayValues === true,
+  };
+}
+
+function sanitizeTrustedCalculation(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  if (value.resourceId !== "sip" && value.resourceId !== "emi") return null;
+  const displayValues = value.displayValues && typeof value.displayValues === "object" && !Array.isArray(value.displayValues)
+    ? Object.fromEntries(
+      Object.entries(value.displayValues).filter(([, entry]) => typeof entry === "string"),
+    )
+    : null;
+  if (!displayValues || !Object.keys(displayValues).length) return null;
+  const raw = value.raw && typeof value.raw === "object" && !Array.isArray(value.raw)
+    ? {
+      inputs: value.raw.inputs && typeof value.raw.inputs === "object" && !Array.isArray(value.raw.inputs)
+        ? value.raw.inputs
+        : {},
+      result: value.raw.result && typeof value.raw.result === "object" && !Array.isArray(value.raw.result)
+        ? value.raw.result
+        : {},
+    }
+    : null;
+  return {
+    resourceId: value.resourceId,
+    illustrative: value.illustrative === true,
+    displayValues,
+    ...(raw ? { raw } : {}),
   };
 }
 
@@ -106,14 +136,18 @@ export function serializeApprovedGeminiPayload({ task, userQuery, approvedContex
   const copy = Array.isArray(context.approvedCopy)
     ? context.approvedCopy
       .filter((entry) => entry && typeof entry === "object")
-      .map((entry) => ({
-        intentId: typeof entry.intentId === "string" ? entry.intentId : "",
-        simpleAnswer: typeof entry.simpleAnswer === "string" ? entry.simpleAnswer : "",
-        deeperExplanation: typeof entry.deeperExplanation === "string" ? entry.deeperExplanation : "",
-      }))
+      .map((entry) => {
+        const copy = {
+          intentId: typeof entry.intentId === "string" ? entry.intentId : "",
+          simpleAnswer: typeof entry.simpleAnswer === "string" ? entry.simpleAnswer : "",
+          deeperExplanation: typeof entry.deeperExplanation === "string" ? entry.deeperExplanation : "",
+        };
+        if (typeof entry.topic === "string" && entry.topic) copy.topic = entry.topic;
+        return copy;
+      })
     : [];
 
-  return {
+  const payload = {
     task,
     userQuery: typeof context.userQuery === "string" ? context.userQuery : String(userQuery ?? ""),
     candidateIntentIds: Array.isArray(context.candidateIntentIds) ? context.candidateIntentIds.filter((id) => typeof id === "string") : [],
@@ -123,6 +157,9 @@ export function serializeApprovedGeminiPayload({ task, userQuery, approvedContex
     surface: typeof context.surface === "string" ? context.surface : "api",
     constraints: constraintSet(constraints ?? context.constraints),
   };
+  const trustedCalculation = sanitizeTrustedCalculation(context.trustedCalculation);
+  if (trustedCalculation) payload.trustedCalculation = trustedCalculation;
+  return payload;
 }
 
 function errorFromValidation(reason) {
@@ -136,6 +173,9 @@ function errorFromValidation(reason) {
     "authoritative-finance",
     "bypass-attempt",
     "provider-leak",
+    "architecture-leak",
+    "unapproved-financial-number",
+    "missing-trusted-result-number",
   ].includes(reason)) {
     return "safety-failure";
   }
@@ -332,7 +372,10 @@ export async function completeGemini(request = {}, options = {}) {
     }
 
     const sourceContent = payload.approvedCopy?.[0]?.simpleAnswer ?? "";
-    const validation = validateModelDraft(mapped.draft, { sourceContent });
+    const validation = validateModelDraft(mapped.draft, {
+      sourceContent,
+      approvedContext,
+    });
     if (!validation.ok) {
       return fail(
         errorFromValidation(validation.reason),

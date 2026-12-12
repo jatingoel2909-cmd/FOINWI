@@ -4,6 +4,7 @@ import CalculatorResults from "./ui/CalculatorResults";
 import CurrencyInput from "./ui/CurrencyInput";
 import InputField from "./ui/InputField";
 import { formatCurrency } from "../utils/calculatorFormat";
+import { buildSipSummary } from "../utils/sipFormula";
 
 const SIP_LIMITS = {
   monthly: { min: 500, max: 1000000, step: 500 },
@@ -22,18 +23,7 @@ function SipCalculator({
   const [rate, setRate] = useState(defaultRate);
   const [years, setYears] = useState(defaultYears);
 
-  const months = years * 12;
-  const monthlyRate = rate / 12 / 100;
-
-  const futureValue =
-    monthlyRate === 0
-      ? monthly * months
-      : monthly *
-        (((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
-          (1 + monthlyRate));
-
-  const invested = monthly * months;
-  const returns = futureValue - invested;
+  const summary = buildSipSummary(monthly, rate, years);
 
   return (
     <CalculatorLayout
@@ -75,20 +65,22 @@ function SipCalculator({
         </>
       }
       results={
-        <CalculatorResults
-          primary={{ label: "Estimated Wealth", value: formatCurrency(futureValue) }}
-          metrics={[
-            { label: "Monthly Investment", value: formatCurrency(monthly) },
-            { label: "Investment Period", value: `${years} years` },
-            { label: "Total Invested", value: formatCurrency(invested) },
-            { label: "Estimated Returns", value: formatCurrency(returns) },
-          ]}
-          story={
-            returns > invested
-              ? "Your estimated returns are greater than your invested amount, illustrating the long-term impact of compounding."
-              : "Comparing estimated returns with total invested shows how regular contributions and compounding interact over time."
-          }
-        />
+        summary ? (
+          <CalculatorResults
+            primary={{ label: "Estimated Wealth", value: formatCurrency(summary.futureValue) }}
+            metrics={[
+              { label: "Monthly Investment", value: formatCurrency(monthly) },
+              { label: "Investment Period", value: `${years} years` },
+              { label: "Total Invested", value: formatCurrency(summary.investedAmount) },
+              { label: "Estimated Returns", value: formatCurrency(summary.estimatedReturns) },
+            ]}
+            story={
+              summary.estimatedReturns > summary.investedAmount
+                ? "Your estimated returns are greater than your invested amount, illustrating the long-term impact of compounding."
+                : "Comparing estimated returns with total invested shows how regular contributions and compounding interact over time."
+            }
+          />
+        ) : null
       }
     />
   );

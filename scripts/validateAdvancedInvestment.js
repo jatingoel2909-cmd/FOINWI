@@ -261,6 +261,7 @@ function assertReconciliation(result, label) {
 }
 
 const sipSource = readFileSync(join(root, "src/components/SipCalculator.jsx"), "utf8");
+const sipFormulaSource = readFileSync(join(root, "src/utils/sipFormula.js"), "utf8");
 const lumpsumSource = readFileSync(join(root, "src/components/LumpsumCalculator.jsx"), "utf8");
 const engineSource = readFileSync(
   join(root, "src/utils/advancedInvestment/advancedInvestmentEngine.js"),
@@ -273,6 +274,7 @@ const rulesSource = readFileSync(
 const packageJson = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
 const compactSip = sipSource.replace(/\s+/g, "");
+const compactSipFormula = sipFormulaSource.replace(/\s+/g, "");
 const compactLumpsum = lumpsumSource.replace(/\s+/g, "");
 const compactEngine = engineSource.replace(/\s+/g, "");
 
@@ -280,13 +282,14 @@ assert(
   packageJson.scripts["validate:advanced-investment"] === "node scripts/validateAdvancedInvestment.js",
   "package.json must expose validate:advanced-investment",
 );
-assert(compactSip.includes("monthlyRate=rate/12/100"), "SIP reference must use the nominal monthly rate");
+assert(compactSip.includes("buildSipSummary"), "SIP calculator must use the shared SIP summary helper");
+assert(compactSipFormula.includes("monthlyRate=rate/12/100"), "SIP reference must use the nominal monthly rate");
 assert(
-  compactSip.includes("monthlyRate===0?monthly*months"),
+  compactSipFormula.includes("monthlyRate===0?monthly*months"),
   "SIP reference must keep the zero-rate branch",
 );
 assert(
-  compactSip.includes("monthly*(((Math.pow(1+monthlyRate,months)-1)/monthlyRate)*(1+monthlyRate))"),
+  compactSipFormula.includes("monthly*(((Math.pow(1+monthlyRate,months)-1)/monthlyRate)*(1+monthlyRate))"),
   "SIP reference must keep the beginning-of-month formula",
 );
 assert(compactSip.includes("max:1000000"), "SIP reference maximum monthly amount is 1000000");

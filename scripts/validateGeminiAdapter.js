@@ -1,7 +1,9 @@
 /* global process */
 import { readFile } from "node:fs/promises";
 import { createModelDraft } from "../src/intelligence/ai/aiDraftTypes.js";
+import { AI_DRAFT_SCHEMA_VERSION } from "../src/intelligence/ai/aiTaskTypes.js";
 import { buildApprovedAiContext } from "../src/intelligence/ai/aiApprovedContext.js";
+import { planGuardedIntelligence } from "../src/intelligence/ai/guardedIntelligence.js";
 import { runIntelligence } from "../src/intelligence/engine/runIntelligence.js";
 import { onRequestPost } from "../functions/api/intelligence.js";
 import { runShadowIntelligence } from "../src/intelligence/shadow/shadowRuntime.js";
@@ -181,6 +183,58 @@ assert(serialized.userQuery === classifyContext.userQuery, "Approved payload may
 assert(!Object.hasOwn(serialized, "apiKey") && !Object.hasOwn(serialized, "env"), "Approved payload must not include secrets or env");
 assert(!JSON.stringify(serialized).includes("GEMINI_API_KEY"), "Approved payload must not include env var names");
 assert(serialized.constraints.noAdvice === true, "Approved payload must keep noAdvice");
+
+const explainQuery = "I am 18 and I keep hearing my parents talk about SIP. I don't understand investing at all. What actually is a SIP, and why would someone use one?";
+const explainContext = buildApprovedAiContext({
+  task: "EXPLAIN",
+  userQuery: explainQuery,
+  candidateIntentIds: ["invest-sip"],
+  surface: "api",
+});
+const explainRequest = {
+  task: "EXPLAIN",
+  userQuery: explainQuery,
+  approvedContext: explainContext,
+  constraints: explainContext.constraints,
+};
+const explainSerialized = serializeApprovedGeminiPayload(explainRequest);
+assert(explainSerialized.task === "EXPLAIN", "EXPLAIN payload must keep the EXPLAIN task");
+assert(explainSerialized.approvedCopy[0]?.simpleAnswer && explainSerialized.approvedCopy[0]?.deeperExplanation, "EXPLAIN payload must include FOINWI approved copy");
+assert(explainSerialized.approvedCopy[0]?.topic === "investing", "EXPLAIN payload may include allowlisted topic metadata");
+assert(explainSerialized.constraints.sourceCopyIsAuthoritative === false, "EXPLAIN payload must not treat source wording as the only allowed output");
+assert(explainSerialized.constraints.noCalculatorResults === true, "EXPLAIN payload must forbid invented calculator results");
+
+const sipExplainQuery = "Calculate SIP for ₹5,000 monthly for 10 years at 12% and explain it.";
+const sipExplainPlan = planGuardedIntelligence({ query: sipExplainQuery });
+const calculationSerialized = serializeApprovedGeminiPayload({
+  task: sipExplainPlan.aiPlan.task,
+  userQuery: sipExplainQuery,
+  approvedContext: sipExplainPlan.approvedContext,
+  constraints: sipExplainPlan.approvedContext?.constraints,
+});
+assert(calculationSerialized.task === "EXPLAIN_CALCULATION", "Calculator explanation payload must keep EXPLAIN_CALCULATION");
+assert(calculationSerialized.trustedCalculation?.resourceId === "sip", "Calculator explanation payload may include the SIP resource");
+assert(calculationSerialized.trustedCalculation?.displayValues?.illustrativeValue === "₹11,61,695", "Calculator explanation payload must include FOINWI display values");
+assert(calculationSerialized.trustedCalculation?.illustrative === true, "Calculator explanation payload must stay illustrative");
+assert(calculationSerialized.constraints.useApprovedDisplayValues === true, "Calculator explanation payload must require approved display values");
+assert(calculationSerialized.constraints.noCalculatorResults === true, "Calculator explanation payload must forbid invented calculator results");
+assert(!JSON.stringify(calculationSerialized).includes("foinwi-sip"), "Calculator explanation payload must omit engine names");
+assert(!JSON.stringify(calculationSerialized).includes("trusted-calculator-result"), "Calculator explanation payload must omit trustedResult kind");
+assert(!Object.hasOwn(calculationSerialized, "apiKey"), "Calculator explanation payload must not include secrets");
+
+const simplifySerialized = serializeApprovedGeminiPayload({
+  task: "SIMPLIFY",
+  userQuery: "Explain inflation simply",
+  approvedContext: buildApprovedAiContext({
+    task: "SIMPLIFY",
+    userQuery: "Explain inflation simply",
+    candidateIntentIds: ["explain-inflation"],
+  }),
+});
+assert(!Object.hasOwn(simplifySerialized.approvedCopy[0], "topic"), "SIMPLIFY payload shape must remain unchanged");
+assert(adapterSource.includes("EXPLAIN:"), "Adapter prompt must describe EXPLAIN without turning it into CHAT");
+assert(adapterSource.includes("EXPLAIN_CALCULATION:"), "Adapter prompt must describe EXPLAIN_CALCULATION");
+assert(!adapterSource.includes("CHAT"), "Adapter must not introduce a CHAT task");
 
 assert(extractGeminiModelOutputText(geminiPayload("FOINWI Gemini ready")).ok === true, "Completed model_output text must be extracted");
 assert(extractGeminiModelOutputText(geminiPayload("ready", { status: "in_progress" })).ok === false, "Non-completed interactions must fail closed");
@@ -378,6 +432,30 @@ assert(JSON.stringify(injected.response) === JSON.stringify(runIntelligence({ qu
 
 const fallback = await createShadowProvider({ env: { FOINWI_AI_PROVIDER_ENABLED: "true" } }).complete(classifyRequest);
 assert(fallback.ok === false && fallback.error.code === "provider-not-configured", "Vendor-neutral fail-closed behavior must remain when the key is missing");
+
+const validExplainDraft = {
+  schemaVersion: AI_DRAFT_SCHEMA_VERSION,
+  task: "EXPLAIN",
+  candidateIntentIds: ["invest-sip"],
+  text: "A SIP is a method of investing regularly, often monthly, commonly through mutual funds. It is a contribution habit, not a promise of a market outcome. Someone may use one to spread contributions over time while they learn.",
+  confidenceScore: 74,
+  flags: [],
+};
+const explainSpy = createFetchSpy(() => jsonResponse(geminiPayload(validExplainDraft)));
+const explainResult = await createGeminiAdapter({
+  env: enabledEnv(),
+  fetchImpl: explainSpy.fetchImpl,
+}).complete(explainRequest);
+assert(explainResult.ok === true, "A valid EXPLAIN draft may be captured internally");
+assert(explainResult.draft.task === "EXPLAIN", "Captured EXPLAIN draft must keep the EXPLAIN task");
+assert(explainSpy.calls.length === 1, "EXPLAIN must make one provider call");
+const explainPublic = await postQuery(explainQuery, {
+  env: enabledEnv(),
+  fetchImpl: createFetchSpy(() => jsonResponse(geminiPayload(validExplainDraft))).fetchImpl,
+});
+assert(JSON.stringify(explainPublic.payload) === JSON.stringify(runIntelligence({ query: explainQuery })), "EXPLAIN must not change public Intelligence JSON");
+assert(explainPublic.payload.usedModel === false, "EXPLAIN must keep public usedModel false");
+assert(!JSON.stringify(explainPublic.payload).includes("gemini"), "EXPLAIN must not expose Gemini publicly");
 
 if (failures.length) {
   console.error(`Gemini adapter validation failed: ${failures.length} of ${checks} checks`);

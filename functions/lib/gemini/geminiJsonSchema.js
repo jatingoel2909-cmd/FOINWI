@@ -4,6 +4,8 @@ import {
   MAX_CANDIDATE_INTENTS,
   MAX_CLARIFY_TEXT_LENGTH,
   MAX_CLASSIFY_TEXT_LENGTH,
+  MAX_EXPLAIN_CALCULATION_TEXT_LENGTH,
+  MAX_EXPLAIN_TEXT_LENGTH,
   MAX_SIMPLIFY_TEXT_LENGTH,
 } from "../../../src/intelligence/ai/aiTaskTypes.js";
 
@@ -21,7 +23,13 @@ export const GEMINI_DRAFT_JSON_SCHEMA = Object.freeze({
     },
     text: {
       type: "string",
-      maxLength: Math.max(MAX_CLARIFY_TEXT_LENGTH, MAX_CLASSIFY_TEXT_LENGTH, MAX_SIMPLIFY_TEXT_LENGTH),
+      maxLength: Math.max(
+        MAX_CLARIFY_TEXT_LENGTH,
+        MAX_CLASSIFY_TEXT_LENGTH,
+        MAX_SIMPLIFY_TEXT_LENGTH,
+        MAX_EXPLAIN_TEXT_LENGTH,
+        MAX_EXPLAIN_CALCULATION_TEXT_LENGTH,
+      ),
     },
     confidenceScore: { type: "number", minimum: 0, maximum: 100 },
     flags: {

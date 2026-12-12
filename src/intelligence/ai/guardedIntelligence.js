@@ -8,16 +8,33 @@ import { buildApprovedAiContext, getApprovedIntent } from "./aiApprovedContext.j
 import { complete } from "./aiProviderAdapter.js";
 import { resolveAiFailure } from "./aiFailureFallback.js";
 import { routeAiTask } from "./aiTaskRouter.js";
+import { executeTrustedCalculator } from "./trustedCalculatorExecutor.js";
 import { validateModelDraft } from "./aiOutputValidator.js";
+import {
+  buildApprovedCalculatorExplanationContext,
+  CALCULATOR_EXPLANATION_REASON,
+  CALCULATOR_EXPLANATION_TASK,
+  wantsTrustedCalculatorExplanation,
+} from "./calculatorExplanationContext.js";
 
-export function planGuardedIntelligence(request = {}) {
+export function planGuardedIntelligence(request = {}, options = {}) {
   const response = runIntelligence(request);
   const query = typeof request.query === "string" ? request.query : "";
   const plan = routeAiTask(query);
-  const candidateIntentIds = response.intent && response.intent !== "safety-boundary"
+  const plannedIntentIds = Array.isArray(plan.candidateIntentIds)
+    ? plan.candidateIntentIds.filter((id) => typeof id === "string")
+    : [];
+  const responseIntentIds = response.intent && response.intent !== "safety-boundary"
     ? [response.intent]
     : [];
-  const approvedContext = plan.useAi
+  const candidateIntentIds = plannedIntentIds.length ? plannedIntentIds : responseIntentIds;
+  const trustedResult = executeTrustedCalculator(plan.calculatorHandoff ?? null, {
+    buildEmiSummary: options.buildEmiSummary,
+    buildSipSummary: options.buildSipSummary,
+  });
+
+  let aiPlan = plan;
+  let approvedContext = plan.useAi
     ? buildApprovedAiContext({
       task: plan.task,
       userQuery: query,
@@ -26,11 +43,30 @@ export function planGuardedIntelligence(request = {}) {
     })
     : null;
 
-  return {
+  if (trustedResult && wantsTrustedCalculatorExplanation(query)) {
+    const explanationContext = buildApprovedCalculatorExplanationContext({
+      trustedResult,
+      userQuery: query,
+      surface: request.surface,
+    });
+    if (explanationContext) {
+      aiPlan = {
+        ...plan,
+        useAi: true,
+        task: CALCULATOR_EXPLANATION_TASK,
+        reason: CALCULATOR_EXPLANATION_REASON,
+      };
+      approvedContext = explanationContext;
+    }
+  }
+
+  const planned = {
     response,
-    aiPlan: plan,
+    aiPlan,
     approvedContext,
   };
+  if (trustedResult) planned.trustedResult = trustedResult;
+  return planned;
 }
 
 export async function previewGuardedAiInvocation(request = {}) {
@@ -59,6 +95,7 @@ export async function previewGuardedAiInvocation(request = {}) {
         sourceContent: planned.approvedContext?.approvedCopy?.[0]?.simpleAnswer
           ?? getApprovedIntent(planned.response.intent)?.simpleAnswer
           ?? "",
+        approvedContext: planned.approvedContext,
       }) : null,
     };
   }

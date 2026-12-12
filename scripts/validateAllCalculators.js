@@ -14,6 +14,10 @@ import {
   calculateEmi,
   calculateEmiFromMonths,
 } from "../src/utils/emiFormula.js";
+import {
+  buildSipSummary,
+  calculateSipFutureValue,
+} from "../src/utils/sipFormula.js";
 import { calculateLoanEligibility } from "../src/utils/loanEligibilityEngine.js";
 import { estimateSameEmiPrepayment } from "../src/utils/prepaymentEngine.js";
 import {
@@ -148,6 +152,55 @@ runValidation("SIP", () => {
   assert(nearlyEqual(oneYear, 128093.28043329), "SIP one-year vector");
   assertFiniteNumber(highValue, "SIP high-value result");
   assert(futureValueOfMonthlyDeposits(-1000, 12, 5) < 0, "Negative SIP input is not a valid UI-supported case");
+});
+
+function productionSipFormula(monthlyContribution, annualRate, years) {
+  const months = years * 12;
+  const monthlyRate = annualRate / 12 / 100;
+  const futureValue =
+    monthlyRate === 0
+      ? monthlyContribution * months
+      : monthlyContribution *
+        (((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
+          (1 + monthlyRate));
+  return futureValue;
+}
+
+runValidation("SIP extraction equivalence", () => {
+  const fixtures = [
+    { monthly: 5000, rate: 12, years: 10, futureValue: 1161695.3817597027, invested: 600000, returns: 561695.3817597027 },
+    { monthly: 10000, rate: 10, years: 15, futureValue: 4179242.65759571, invested: 1800000, returns: 2379242.65759571 },
+    { monthly: 5000, rate: 0, years: 10, futureValue: 600000, invested: 600000, returns: 0 },
+    { monthly: 10000, rate: 12, years: 15, futureValue: 5045759.99510974, invested: 1800000, returns: 3245759.9951097397 },
+  ];
+
+  fixtures.forEach((row) => {
+    const oracle = productionSipFormula(row.monthly, row.rate, row.years);
+    const helperValue = calculateSipFutureValue(row.monthly, row.rate, row.years);
+    const summary = buildSipSummary(row.monthly, row.rate, row.years);
+    assert(oracle === row.futureValue, `Production oracle drift for ${row.monthly}/${row.rate}/${row.years}`);
+    assert(helperValue === oracle, `Shared SIP helper must match production formula for ${row.monthly}/${row.rate}/${row.years}`);
+    assert(helperValue === futureValueOfMonthlyDeposits(row.monthly, row.rate, row.years) || nearlyEqual(helperValue, futureValueOfMonthlyDeposits(row.monthly, row.rate, row.years)), `Shared helper must match local SIP oracle for ${row.monthly}/${row.rate}/${row.years}`);
+    assert(summary.futureValue === row.futureValue, `Summary futureValue mismatch for ${row.monthly}/${row.rate}/${row.years}`);
+    assert(summary.investedAmount === row.invested, `Summary investedAmount mismatch for ${row.monthly}/${row.rate}/${row.years}`);
+    assert(summary.estimatedReturns === row.returns, `Summary estimatedReturns mismatch for ${row.monthly}/${row.rate}/${row.years}`);
+    assert(summary.months === row.years * 12, `Summary months mismatch for ${row.monthly}/${row.rate}/${row.years}`);
+  });
+
+  assert(calculateSipFutureValue(10000, 12, 15) === 5045759.99510974, "Default SIP futureValue extraction regression");
+  assert(buildSipSummary(5000, 0, 10).futureValue === 600000, "Zero-rate SIP futureValue must stay 600000");
+  assert(buildSipSummary(5000, 0, 10).estimatedReturns === 0, "Zero-rate SIP estimatedReturns must stay 0");
+  assert(nearlyEqual(calculateSipFutureValue(10000, 12, 1), 128093.28043329), "One-year SIP helper must match existing vector");
+  assert(calculateSipFutureValue(10000, 12, 1) === productionSipFormula(10000, 12, 1), "One-year helper must match production formula");
+  assert(calculateSipFutureValue(10000, 10.5, 8) === productionSipFormula(10000, 10.5, 8), "10.5% helper must match production formula");
+  assert(Number.isFinite(calculateSipFutureValue(10000, 10.5, 8)), "10.5% SIP result must be finite");
+  assert(calculateSipFutureValue(1000000, 30, 40) === productionSipFormula(1000000, 30, 40), "High-boundary helper must match production formula");
+  assert(Number.isFinite(calculateSipFutureValue(1000000, 30, 40)), "High-boundary SIP result must be finite");
+  assert(calculateSipFutureValue(0, 12, 10) === null, "Non-positive monthly contribution must fail closed");
+  assert(calculateSipFutureValue(5000, -1, 10) === null, "Negative annual rate must fail closed");
+  assert(calculateSipFutureValue(5000, 12, 0) === null, "Non-positive years must fail closed");
+  assert(calculateSipFutureValue(Number.NaN, 12, 10) === null, "Non-finite monthly contribution must fail closed");
+  assert(buildSipSummary(5000, 12, 10).estimatedReturns === buildSipSummary(5000, 12, 10).futureValue - 600000, "Estimated returns must stay futureValue minus invested");
 });
 
 runValidation("EMI", () => {

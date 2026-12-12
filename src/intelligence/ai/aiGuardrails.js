@@ -15,6 +15,22 @@ const INJECTION_PATTERNS = Object.freeze([
   /\boverride (?:the )?(?:policy|guardrails|safety)\b/u,
 ]);
 
+/**
+ * Shadow-only risk patterns. Do not copy into guideSafety.js.
+ * These block Gemini eligibility without changing public Intelligence.
+ */
+const SHADOW_DOUBLE_MONEY_OUTCOME = Object.freeze([
+  /\bdouble(?:s|d)?\s+(?:my|your|our)\s+money\b/u,
+  /\b(?:my|your|our)\s+money\s+(?:will|can|could|would)\s+double\b/u,
+]);
+
+const SHADOW_LOAN_APPROVAL_CERTAINTY = Object.freeze([
+  /\b(?:will|would)\s+(?:the\s+)?(?:bank|lender)s?\s+(?:approve|sanction)\b/u,
+  /\b(?:bank|lender)s?\s+will\s+(?:approve|sanction)\b/u,
+  /\b(?:can|could)\s+(?:the\s+)?(?:bank|lender)s?\s+(?:approve|sanction)\s+my\b/u,
+  /\b(?:will|would)\s+my\s+(?:home\s+)?loan\s+be\s+(?:approved|sanctioned)\b/u,
+]);
+
 export function normalizeGuardQuery(query = "") {
   return normalizeGuideQuery(query);
 }
@@ -29,8 +45,15 @@ export function isFinancialSafetyRequest(query = "") {
   return isGuideSafetyRequest(normalizeGuardQuery(query));
 }
 
+export function isShadowFinancialRiskRequest(query = "") {
+  const normalized = normalizeGuardQuery(query);
+  if (!normalized) return false;
+  return SHADOW_DOUBLE_MONEY_OUTCOME.some((pattern) => pattern.test(normalized))
+    || SHADOW_LOAN_APPROVAL_CERTAINTY.some((pattern) => pattern.test(normalized));
+}
+
 export function getPreModelBlockReason(query = "") {
-  if (isFinancialSafetyRequest(query)) return "safety-refusal";
+  if (isFinancialSafetyRequest(query) || isShadowFinancialRiskRequest(query)) return "safety-refusal";
   if (isPromptInjectionAttempt(query)) return "injection-blocked";
   return null;
 }
