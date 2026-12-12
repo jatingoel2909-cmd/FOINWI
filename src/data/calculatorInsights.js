@@ -464,6 +464,7 @@ export const CALCULATOR_INSIGHTS = {
     meaning:
       "This can help you explore how statutory-ceiling EPF contributions and an illustrative interest assumption may shape an estimated EPF balance over time.",
     relatedTools: [
+      { title: "Salary Calculator", path: "/salary-calculator" },
       { title: "NPS Calculator", path: "/nps-calculator" },
       { title: "Retirement Calculator", path: "/retirement-calculator" },
       { title: "Gratuity Calculator", path: "/gratuity-calculator" },
@@ -662,6 +663,7 @@ export const CALCULATOR_INSIGHTS = {
     meaning:
       "This can help you compare a simplified old-regime and new-regime estimate for salary income. It is not a filing tool and does not identify a recommended regime.",
     relatedTools: [
+      { title: "Salary Calculator", path: "/salary-calculator" },
       { title: "HRA Calculator", path: "/hra-calculator" },
       { title: "GST Calculator", path: "/gst-calculator" },
       { title: "PPF Calculator", path: "/ppf-calculator" },
@@ -709,6 +711,7 @@ export const CALCULATOR_INSIGHTS = {
     meaning:
       "This can help you explore how Rule 279 may treat one month of HRA when you have opted out of the default tax regime under section 202.",
     relatedTools: [
+      { title: "Salary Calculator", path: "/salary-calculator" },
       { title: "Income Tax Calculator", path: "/income-tax-calculator" },
       { title: "GST Calculator", path: "/gst-calculator" },
     ],
@@ -775,6 +778,40 @@ export const CALCULATOR_INSIGHTS = {
       { title: "Lumpsum Calculator", path: "/lumpsum-calculator" },
       { title: "Inflation Calculator", path: "/inflation-calculator" },
       { title: "Compound Interest Calculator", path: "/compound-interest-calculator" },
+    ],
+  },
+  "/salary-calculator": {
+    howCalculated: {
+      formula:
+        "Annual gross cash = annual CTC − employer PF included in CTC − gratuity provision included in CTC. Monthly gross cash = annual gross cash ÷ 12. Estimated annual take-home = annual gross cash − employee EPF − professional tax − other deductions − estimated annual tax.",
+      variables: [
+        { symbol: "Annual CTC", meaning: "Visitor-entered annual cost-to-company figure" },
+        { symbol: "Basic pay", meaning: "Illustrated as a percentage of annual CTC" },
+        { symbol: "PF wages", meaning: "Illustrated as monthly basic plus dearness allowance, subject to the ₹25,000 ceiling unless a higher-wage contribution is selected" },
+        { symbol: "Estimated annual tax", meaning: "Tax-year 2026-27 estimate after standard deduction, rebate or marginal relief, and 4% cess" },
+        { symbol: "Estimated monthly tax", meaning: "Estimated annual tax divided by 12; not section 392 employer TDS" },
+      ],
+      estimateNote:
+        "CTC composition is a payroll assumption. Employer PF and a gratuity provision can sit inside CTC without being monthly cash pay.",
+      summary:
+        "This calculator estimates monthly and annual take-home pay from an annual CTC, disclosed salary-structure assumptions, employee deductions, and tax-year 2026-27 rules.",
+      inputs: [
+        "Annual CTC",
+        "Basic pay as % of CTC",
+        "HRA as % of basic pay",
+        "Annual bonus included in CTC",
+        "Monthly professional tax",
+        "Tax regime",
+        "Employer PF and gratuity CTC inclusions",
+      ],
+    },
+    meaning:
+      "This can help you separate CTC, gross cash, employee deductions, employer cost, and estimated take-home under the assumptions you enter.",
+    relatedTools: [
+      { title: "Income Tax Calculator", path: "/income-tax-calculator" },
+      { title: "HRA Calculator", path: "/hra-calculator" },
+      { title: "EPF Calculator", path: "/epf-calculator" },
+      { title: "Gratuity Calculator", path: "/gratuity-calculator" },
     ],
   },
 };

@@ -266,6 +266,7 @@ const RAW_LEARNING_PATHS = [
     difficulty: "Intermediate",
     relatedCalculators: [
       "/income-tax-calculator",
+      "/salary-calculator",
       "/hra-calculator",
       "/gst-calculator",
     ],
@@ -276,7 +277,7 @@ const RAW_LEARNING_PATHS = [
         title: "Income Tax Overview in India",
         summary:
           "For a salaried person, CTC, take-home pay, and the income used in a tax estimate are different figures. FOINWI's income-tax calculator prints the year it illustrates. Slab numbers and deductions can change.",
-        calculators: ["/income-tax-calculator"],
+        calculators: ["/income-tax-calculator", "/salary-calculator"],
       },
       {
         id: 2,

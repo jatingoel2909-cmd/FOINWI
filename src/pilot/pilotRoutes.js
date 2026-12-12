@@ -47,6 +47,7 @@ const CALCULATOR_HEADINGS = {
   "/hra-calculator": "HRA exemption — opt-out regime estimate",
   "/compound-interest-calculator": "Watch your money grow with compounding",
   "/advanced-investment-calculator": "Illustrative advanced investment estimate",
+  "/salary-calculator": "India salary / CTC to in-hand illustration",
 };
 
 export const CALCULATOR_HTML_ROUTES = ALL_CALCULATORS

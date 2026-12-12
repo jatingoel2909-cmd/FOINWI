@@ -1,0 +1,47 @@
+.salary-calc__toggles {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.salary-calc__toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--fw-text-primary);
+}
+
+.salary-calc__toggle input {
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
+  accent-color: var(--fw-accent-bright);
+  flex: 0 0 auto;
+}
+
+.salary-calc__breakdown {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.salary-calc__breakdown th,
+.salary-calc__breakdown td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--fw-border);
+  color: var(--fw-text-primary);
+  vertical-align: top;
+}
+
+.salary-calc__breakdown th {
+  color: var(--fw-text-muted);
+  font-weight: 600;
+}
+
+.salary-calc__message {
+  margin: 12px 0 0;
+  color: var(--fw-text-muted);
+  line-height: 1.6;
+}

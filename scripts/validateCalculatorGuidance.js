@@ -44,6 +44,7 @@ import {
 import { calculateRetirementEstimate } from "../src/utils/retirement/retirementEngine.js";
 import { RETIREMENT_DEFAULTS } from "../src/utils/retirement/retirementRules.js";
 import { calculateAdvancedInvestmentEstimate } from "../src/utils/advancedInvestment/advancedInvestmentEngine.js";
+import { calculateSalaryCtcEstimate } from "../src/utils/salaryInHand/salaryCtcEngine.js";
 
 const sourceRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -173,6 +174,7 @@ const hra = calculateHraEstimate({
 });
 const compound = compoundValue(100000, 8, 10, 1);
 const advancedInvestment = calculateAdvancedInvestmentEstimate();
+const salary = calculateSalaryCtcEstimate();
 
 const requiredOutcomeText = {
   "/sip-calculator": [money(sipFuture), money(10000 * 15 * 12), money(sipFuture - 1800000)],
@@ -235,11 +237,18 @@ const requiredOutcomeText = {
     money(advancedInvestment.estimatedGain),
     money(advancedInvestment.inflationAdjustedValue),
   ],
+  "/salary-calculator": [
+    money(salary.estimatedMonthlyTakeHome),
+    money(salary.estimatedAnnualTakeHome),
+    money(salary.monthlyGrossCash),
+    money(salary.estimatedAnnualTax),
+  ],
 };
 
-assert(ALL_CALCULATORS.length === 21, "FOINWI should expose 21 public calculators");
-assert(Object.keys(CALCULATOR_GUIDANCE).length === 21, "Guidance must cover all 21 calculators");
+assert(ALL_CALCULATORS.length === 22, "FOINWI should expose 22 public calculators");
+assert(Object.keys(CALCULATOR_GUIDANCE).length === 22, "Guidance must cover all 22 calculators");
 assert(advancedInvestment.valid, "Advanced Investment default example must be a valid illustration");
+assert(salary.ok, "Salary default example must be a valid illustration");
 assert(!swp.depletedEarly && swp.monthsSustained === 180, "SWP default example must survive the full tenure");
 assert(goalGap > 0, "Goal planner default example must be a gap");
 assert(gratuity.qualifyingYears === 10, "Gratuity default example must use 10 qualifying years");
@@ -282,4 +291,4 @@ const layoutSource = readFileSync(join(sourceRoot, "src/components/ui/Calculator
 assert(layoutSource.includes("CalculatorGuidance"), "Calculator pages must render the visible guidance");
 assert(layoutSource.includes("CalculatorExplainEngine"), "Explain My Result must stay on the calculator pages");
 
-console.log("Calculator guidance validation passed (21 calculators)");
+console.log("Calculator guidance validation passed (22 calculators)");

@@ -1,5 +1,5 @@
 /**
- * Visible worked examples for the 21 public calculators.
+ * Visible worked examples for the 22 public calculators.
  *
  * Each example uses that calculator's existing starting inputs.
  * Displayed results are the same figures the page already shows for those
@@ -299,6 +299,21 @@ export const CALCULATOR_GUIDANCE = {
     lesson: {
       path: "/learn/mutual-funds-sip/lumpsum-vs-sip",
       title: "Lumpsum vs SIP",
+    },
+  },
+  "/salary-calculator": {
+    lines: [
+      "Annual CTC: ₹12,00,000",
+      "Basic pay as % of CTC: 40%",
+      "HRA as % of basic pay: 50%",
+      "Tax regime: Default regime",
+      "Employer PF and gratuity provision included in CTC",
+    ],
+    outcome:
+      "Estimated monthly take-home ₹92,077. Estimated annual take-home ₹11,04,923. Monthly gross salary ₹95,077. Estimated annual tax ₹0.",
+    lesson: {
+      path: "/learn/income-tax-basics/income-tax-overview-in-india",
+      title: "Income Tax Overview in India",
     },
   },
 };

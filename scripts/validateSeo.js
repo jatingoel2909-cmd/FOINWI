@@ -147,11 +147,12 @@ assert(
   "Initial HTML must retain the GST calculator",
 );
 assert(
-  CALCULATOR_HTML_ROUTES.length === 21
+  CALCULATOR_HTML_ROUTES.length === 22
   && CALCULATOR_HTML_ROUTES.includes("/emi-calculator")
   && CALCULATOR_HTML_ROUTES.includes("/gst-calculator")
+  && CALCULATOR_HTML_ROUTES.includes("/salary-calculator")
   && CALCULATOR_HTML_ROUTES.every((routePath) => publicPaths.includes(routePath)),
-  "Initial HTML must include all 21 public calculators",
+  "Initial HTML must include all 22 public calculators",
 );
 assert(
   EXCLUDED_CALCULATOR_ROUTES.length === 0
@@ -160,14 +161,14 @@ assert(
 );
 assert(new Set(PILOT_ROUTES).size === PILOT_ROUTES.length, "Initial HTML routes must be unique");
 assert(PILOT_ROUTES.length === publicPaths.length, "Initial HTML must cover every public sitemap route");
-assert(PILOT_ROUTES.length === 86, "Initial HTML must cover 86 public routes");
+assert(PILOT_ROUTES.length === 87, "Initial HTML must cover 87 public routes");
 assert(!PILOT_ROUTES.includes("/guide-trial"), "Guide Trial must stay outside initial HTML");
 assert(LEARN_LESSON_ROUTES.every((routePath) => publicPaths.includes(routePath)), "Every prerendered lesson must stay on the public sitemap");
 publicPaths.forEach((publicPath) => {
   assert(!publicPath.startsWith("/cdn-cgi"), `Public sitemap path ${publicPath} must stay outside /cdn-cgi/`);
   assert(!publicPath.startsWith("/api"), `Public sitemap path ${publicPath} must stay outside /api/`);
 });
-assert(publicPaths.length === 86, "Public sitemap path list must stay at 86 URLs");
+assert(publicPaths.length === 87, "Public sitemap path list must stay at 87 URLs");
 
 function robotsAllowsPublicPath(robotsText, urlPath) {
   const rules = [];

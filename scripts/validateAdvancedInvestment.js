@@ -1004,7 +1004,7 @@ const priorCalculatorPaths = [
   "/hra-calculator",
   "/compound-interest-calculator",
 ];
-assert(ALL_CALCULATORS.length === 21, "Inventory lists 21 calculators");
+assert(ALL_CALCULATORS.length === 22, "Inventory lists 22 calculators");
 assert(
   priorCalculatorPaths.every((path, index) => ALL_CALCULATORS[index]?.path === path),
   "The first 20 calculator paths stay in place",

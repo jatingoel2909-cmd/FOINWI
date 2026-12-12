@@ -62,13 +62,14 @@ export const JOURNEY_EDUCATION = {
   "save-tax": {
     purpose: [
       "A salary-tax estimate is a decision about which year, which regime, and which deductions to enter. Take-home pay, CTC, and the income used in the calculator are different numbers.",
-      "This mission does not choose a regime or file a return. It shows how to read the labels already printed on the income-tax, HRA, GST, and PPF calculators, including where those labels differ.",
+      "This mission does not choose a regime or file a return. It shows how to read the labels already printed on the salary, income-tax, HRA, GST, and PPF calculators, including where those labels differ.",
     ],
     assumptions: [
       "The income-tax illustration is the New Regime starting example for FY 2025-26 · AY 2026-27, with annual salary income ₹12,00,000 and other deductions entered as ₹0.",
       "Surcharge is not modelled in that example.",
       "The HRA illustration is a different tool. Its page period is FY / Tax year 2026-27. It is not added to the income-tax example.",
       "The GST illustration uses the calculator's starting value of 18% on a taxable value of ₹10,000.00 in add mode. That rate is a starting input, not a classification of a purchase.",
+      "The Salary Calculator starting illustration uses annual CTC ₹12,00,000, basic pay 40% of CTC, HRA 50% of basic, and the default tax regime. Those starting values are a place to begin, not a suggested salary structure.",
     ],
     limitations: [
       "Bonus, perquisites, and other income can change the figure that belongs in the calculator.",
@@ -86,6 +87,7 @@ export const JOURNEY_EDUCATION = {
       "Illustrative scenario from the Income Tax Calculator's New Regime starting inputs. Income considered ₹12,00,000. Salary standard deduction ₹75,000. Estimated taxable income ₹11,25,000. Slab tax ₹52,500. Section 87A rebate ₹52,500. Health & Education Cess ₹0. Estimated total tax ₹0. Surcharge is not modelled.",
       "Separately, the HRA Calculator's starting inputs are monthly basic salary ₹50,000, qualifying dearness allowance ₹0, monthly HRA received ₹20,000, monthly rent paid ₹18,000, and residence in the 50% cities. Rule 279 salary ₹50,000. Estimated monthly HRA exemption ₹13,000. Monthly taxable HRA ₹7,000.",
       "Separately, the GST Calculator's add-mode starting inputs show a GST component of ₹1,800.00 and a GST-inclusive invoice value of ₹11,800.00.",
+      "Separately, the Salary Calculator starting CTC illustration shows estimated monthly take-home ₹92,077, estimated annual take-home ₹11,04,923, monthly gross salary ₹95,077, and estimated annual tax ₹0. Estimated monthly tax is not the exact monthly employer TDS deduction.",
     ],
     nextLesson: {
       path: "/learn/income-tax-basics/old-vs-new-tax-regime",

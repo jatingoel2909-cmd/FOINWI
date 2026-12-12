@@ -96,7 +96,7 @@ validation("route, separation, trust copy, and failure states exist", () => {
   assert(app.includes('path="/exchange-rates"'), "Exchange Rates route is missing");
   assert(page.includes("ExchangeConverter"), "Exchange Rates page must use its isolated converter");
   assert(!calculatorData.includes("Exchange Rates"), "Exchange Rates must not enter ALL_CALCULATORS");
-  assert(ALL_CALCULATORS.length === 21, "Existing calculator count must remain 21");
+  assert(ALL_CALCULATORS.length === 22, "Existing calculator count must remain 22");
   assert(privacy.includes("Frankfurter"), "Privacy disclosure must name the rate provider");
   assert(disclaimer.includes("Exchange Rates"), "Disclaimer must cover reference rates");
   ["navigator.onLine", "timed out", "provider-unavailable", "invalid-response", "unsupported-currency", "stale", "Refresh"].forEach((term) => {

@@ -28,6 +28,7 @@ export const CALCULATOR_CONCEPT_MAP = {
   "/loan-prepayment-calculator": "debt",
   "/home-loan-eligibility-calculator": "debt",
   "/income-tax-calculator": "tax",
+  "/salary-calculator": "tax",
   "/hra-calculator": "tax",
   "/gst-calculator": "tax",
   "/gratuity-calculator": "retirement",

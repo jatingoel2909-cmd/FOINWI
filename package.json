@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "validate:calculators": "node scripts/validateAllCalculators.js",
     "validate:advanced-investment": "node scripts/validateAdvancedInvestment.js",
+    "validate:salary": "node scripts/validateSalaryInHand.js",
     "validate:calculator-guidance": "node scripts/validateCalculatorGuidance.js",
     "validate:journey-education": "node scripts/validateJourneyEducation.js",
     "validate:income-tax": "node scripts/validateIncomeTax.js",

@@ -30,6 +30,7 @@ import IncomeTaxCalculatorPage from "./pages/IncomeTaxCalculatorPage";
 import HraCalculatorPage from "./pages/HraCalculatorPage";
 import CompoundInterestCalculatorPage from "./pages/CompoundInterestCalculatorPage";
 import AdvancedInvestmentCalculatorPage from "./pages/AdvancedInvestmentCalculatorPage";
+import SalaryCalculatorPage from "./pages/SalaryCalculatorPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsAndConditionsPage from "./pages/TermsAndConditionsPage";
 import DisclaimerPage from "./pages/DisclaimerPage";
@@ -82,6 +83,7 @@ export function AppShell() {
         <Route path="/hra-calculator" element={<HraCalculatorPage />} />
         <Route path="/compound-interest-calculator" element={<CompoundInterestCalculatorPage />} />
         <Route path="/advanced-investment-calculator" element={<AdvancedInvestmentCalculatorPage />} />
+        <Route path="/salary-calculator" element={<SalaryCalculatorPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>

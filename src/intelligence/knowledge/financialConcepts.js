@@ -206,7 +206,7 @@ export const FINANCIAL_CONCEPTS = {
     category: "planning",
     tags: ["salary", "retirement", "employer-match", "provident-fund"],
     relatedConcepts: ["nps", "ppf", "retirement", "tax"],
-    relatedCalculators: ["/epf-calculator", "/retirement-calculator"],
+    relatedCalculators: ["/epf-calculator", "/salary-calculator", "/retirement-calculator"],
     relatedLessons: ["retirement-planning", "income-tax-basics"],
     relatedJourneys: ["retirement-planning", "save-tax"],
     relatedHealthTopics: ["investments", "planning"],
@@ -350,6 +350,7 @@ export const FINANCIAL_CONCEPTS = {
     relatedConcepts: ["ppf", "epf", "nps", "budgeting"],
     relatedCalculators: [
       "/income-tax-calculator",
+      "/salary-calculator",
       "/hra-calculator",
       "/gst-calculator",
       "/ppf-calculator",
