@@ -1,0 +1,145 @@
+.adv-invest-layout .calc-result-card__value {
+  overflow-wrap: anywhere;
+}
+
+.adv-invest {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 18px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.adv-invest__intro,
+.adv-invest__notes {
+  display: grid;
+  gap: 12px;
+}
+
+.adv-invest__points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 8px;
+  color: var(--fw-text-secondary);
+  line-height: 1.6;
+}
+
+.adv-invest__chart-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.adv-invest__chart {
+  width: 100%;
+  height: auto;
+  color: var(--fw-text-muted);
+}
+
+.adv-invest__line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.adv-invest__line--nominal {
+  stroke: var(--fw-accent);
+  stroke-width: 2.5;
+}
+
+.adv-invest__line--power {
+  stroke: var(--fw-text-primary);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.adv-invest__axis {
+  fill: currentColor;
+  font-size: 11px;
+}
+
+.adv-invest__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fw-text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.adv-invest__swatch {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-top: 3px solid var(--fw-accent);
+}
+
+.adv-invest__swatch--power {
+  border-top: 2px dashed var(--fw-text-primary);
+}
+
+.adv-invest__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.adv-invest__table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.adv-invest__table th,
+.adv-invest__table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fw-border);
+  text-align: right;
+  white-space: nowrap;
+  color: var(--fw-text-primary);
+}
+
+.adv-invest__table th {
+  color: var(--fw-accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.adv-invest__table th:first-child,
+.adv-invest__table td:first-child {
+  text-align: left;
+}
+
+.adv-invest__table caption {
+  caption-side: bottom;
+  padding-top: 10px;
+  text-align: left;
+  color: var(--fw-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.adv-invest__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 620px) {
+  .adv-invest__points {
+    padding-left: 1rem;
+  }
+}

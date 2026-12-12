@@ -46,6 +46,7 @@ const CALCULATOR_HEADINGS = {
   "/income-tax-calculator": "Educational tax estimate",
   "/hra-calculator": "HRA exemption — opt-out regime estimate",
   "/compound-interest-calculator": "Watch your money grow with compounding",
+  "/advanced-investment-calculator": "Illustrative advanced investment estimate",
 };
 
 export const CALCULATOR_HTML_ROUTES = ALL_CALCULATORS

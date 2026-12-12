@@ -28,6 +28,7 @@ export const CALCULATOR_INSIGHTS = {
       "This can help you understand how regular monthly investing may grow over time and how much of the final value comes from contributions versus estimated returns.",
     relatedTools: [
       { title: "Lumpsum Calculator", path: "/lumpsum-calculator" },
+      { title: "Advanced Investment Calculator", path: "/advanced-investment-calculator" },
       { title: "CAGR Calculator", path: "/cagr-calculator" },
       { title: "Goal Planner", path: "/goal-planner" },
       { title: "SWP Calculator", path: "/swp-calculator" },
@@ -267,6 +268,7 @@ export const CALCULATOR_INSIGHTS = {
       "This can help you understand how a single investment may compound over time under constant return assumptions.",
     relatedTools: [
       { title: "SIP Calculator", path: "/sip-calculator" },
+      { title: "Advanced Investment Calculator", path: "/advanced-investment-calculator" },
       { title: "CAGR Calculator", path: "/cagr-calculator" },
       { title: "Goal Planner", path: "/goal-planner" },
     ],
@@ -738,6 +740,41 @@ export const CALCULATOR_INSIGHTS = {
       { title: "FD Calculator", path: "/fd-calculator" },
       { title: "RD Calculator", path: "/rd-calculator" },
       { title: "Lumpsum Calculator", path: "/lumpsum-calculator" },
+      { title: "Advanced Investment Calculator", path: "/advanced-investment-calculator" },
+    ],
+  },
+  "/advanced-investment-calculator": {
+    howCalculated: {
+      formula:
+        "Lump-sum future value = Initial lump sum × (1 + annual return)^years. Level SIP future value = Monthly SIP × [((1 + r)^n − 1) / r] × (1 + r), where r = annual return / 12 / 100 and n = years × 12. After each completed 12 months, the monthly SIP may increase by the step-up rate. Purchasing power = illustrated future value / (1 + annual inflation)^years.",
+      variables: [
+        { symbol: "Initial lump sum", meaning: "Amount illustrated as invested once, at the start" },
+        { symbol: "Monthly SIP", meaning: "Amount added at the beginning of each month" },
+        { symbol: "r", meaning: "Nominal monthly rate (illustrative annual return ÷ 12 ÷ 100)" },
+        { symbol: "n", meaning: "Total number of monthly SIP contributions (years × 12)" },
+        { symbol: "Annual step-up", meaning: "Rate that may raise the monthly SIP after every completed 12 months" },
+        { symbol: "Annual inflation", meaning: "Rate used to restate the illustrated future value in today's purchasing power" },
+      ],
+      estimateNote:
+        "The lump sum compounds once a year. SIP contributions are illustrated at the beginning of each month. A step-up applies only after each completed 12 months. Inflation restates the terminal illustrated value in today's purchasing power.",
+      summary:
+        "This calculator illustrates how a lump sum and a monthly SIP may grow under the return, step-up, and inflation assumptions you enter. The lump sum compounds once a year. SIP contributions are illustrated at the beginning of each month.",
+      inputs: [
+        "Initial lump sum",
+        "Monthly SIP",
+        "Annual SIP step-up",
+        "Investment period in years",
+        "Illustrative annual return",
+        "Illustrative annual inflation",
+      ],
+    },
+    meaning:
+      "This can help you compare how a lump sum and a stepped monthly SIP may grow together, and how inflation may restate the illustrated future value in today's purchasing power.",
+    relatedTools: [
+      { title: "SIP Calculator", path: "/sip-calculator" },
+      { title: "Lumpsum Calculator", path: "/lumpsum-calculator" },
+      { title: "Inflation Calculator", path: "/inflation-calculator" },
+      { title: "Compound Interest Calculator", path: "/compound-interest-calculator" },
     ],
   },
 };

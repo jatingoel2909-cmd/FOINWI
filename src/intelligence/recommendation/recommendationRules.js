@@ -14,6 +14,7 @@ export const CALCULATOR_CONCEPT_MAP = {
   "/lumpsum-calculator": "mutual-funds",
   "/cagr-calculator": "compounding",
   "/compound-interest-calculator": "compounding",
+  "/advanced-investment-calculator": "compounding",
   "/goal-planner": "goal-planning",
   "/inflation-calculator": "inflation",
   "/fd-calculator": "fd",

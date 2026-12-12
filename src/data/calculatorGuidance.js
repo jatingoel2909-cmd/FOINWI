@@ -1,5 +1,5 @@
 /**
- * Visible worked examples for the 20 public calculators.
+ * Visible worked examples for the 21 public calculators.
  *
  * Each example uses that calculator's existing starting inputs.
  * Displayed results are the same figures the page already shows for those
@@ -283,6 +283,22 @@ export const CALCULATOR_GUIDANCE = {
     lesson: {
       path: "/learn/money-basics/compounding",
       title: "Compounding",
+    },
+  },
+  "/advanced-investment-calculator": {
+    lines: [
+      "Initial lump sum: ₹5,00,000",
+      "Monthly SIP: ₹10,000",
+      "Annual SIP step-up: 10%",
+      "Investment period: 10 years",
+      "Illustrative annual return: 12%",
+      "Illustrative annual inflation: 6%",
+    ],
+    outcome:
+      "Illustrative future value ₹49,27,250. Nominal contributions ₹24,12,491. Illustrative nominal gain ₹25,14,759. Terminal value in today's purchasing power ₹27,51,351.",
+    lesson: {
+      path: "/learn/mutual-funds-sip/lumpsum-vs-sip",
+      title: "Lumpsum vs SIP",
     },
   },
 };

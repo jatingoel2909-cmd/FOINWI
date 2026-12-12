@@ -165,6 +165,7 @@ const RAW_LEARNING_PATHS = [
       "/lumpsum-calculator",
       "/cagr-calculator",
       "/goal-planner",
+      "/advanced-investment-calculator",
     ],
     nextPath: "loans-emi",
     lessons: [
@@ -187,7 +188,7 @@ const RAW_LEARNING_PATHS = [
         title: "Lumpsum vs SIP",
         summary:
           "Lumpsum means investing a single amount at once; SIP spreads investments over time. Each approach has different timing and cash-flow implications worth modelling before deciding.",
-        calculators: ["/sip-calculator", "/lumpsum-calculator"],
+        calculators: ["/sip-calculator", "/lumpsum-calculator", "/advanced-investment-calculator"],
       },
       {
         id: 4,

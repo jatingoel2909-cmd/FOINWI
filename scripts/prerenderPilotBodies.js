@@ -73,18 +73,19 @@ export async function writePilotBodies({ distRoot = distDir } = {}) {
   ) {
     throw new Error("Static initial HTML must cover the proven public pages and omit Guide Trial");
   }
-  if (PILOT_ROUTES.length !== 85 || PILOT_ROUTES.includes("/guide-trial")) {
-    throw new Error(`Expected 85 initial HTML routes, found ${PILOT_ROUTES.length}`);
+  if (PILOT_ROUTES.length !== 86 || PILOT_ROUTES.includes("/guide-trial")) {
+    throw new Error(`Expected 86 initial HTML routes, found ${PILOT_ROUTES.length}`);
   }
   if (RETAINED_PILOT_ROUTES.length !== 1 || RETAINED_PILOT_ROUTES[0] !== "/gst-calculator") {
     throw new Error("The GST calculator must remain the retained calculator route");
   }
   if (
-    CALCULATOR_HTML_ROUTES.length !== 20
+    CALCULATOR_HTML_ROUTES.length !== 21
     || !CALCULATOR_HTML_ROUTES.includes("/gst-calculator")
     || !CALCULATOR_HTML_ROUTES.includes("/emi-calculator")
+    || !CALCULATOR_HTML_ROUTES.includes("/advanced-investment-calculator")
   ) {
-    throw new Error(`Expected 20 calculator routes including GST and EMI, found ${CALCULATOR_HTML_ROUTES.length}`);
+    throw new Error(`Expected 21 calculator routes including GST, EMI, and Advanced Investment, found ${CALCULATOR_HTML_ROUTES.length}`);
   }
   if (EXCLUDED_CALCULATOR_ROUTES.length !== 0) {
     throw new Error("Safe public calculators must stay in the initial HTML allowlist");

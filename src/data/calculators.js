@@ -19,6 +19,7 @@ export const ALL_CALCULATORS = [
   { icon: "📋", title: "Income Tax Calculator", desc: "Educational tax estimate for AY 2026-27.", path: "/income-tax-calculator" },
   { icon: "🏢", title: "HRA Calculator", desc: "Explore an educational monthly HRA exemption estimate for FY 2026-27.", path: "/hra-calculator" },
   { icon: "📐", title: "Compound Interest Calculator", desc: "Project growth with compounding frequency.", path: "/compound-interest-calculator" },
+  { icon: "🧮", title: "Advanced Investment Calculator", desc: "Illustrative estimate for a lump sum and monthly SIP under the assumptions you enter.", path: "/advanced-investment-calculator" },
 ];
 
 export const POPULAR_CALCULATOR_TITLES = [
