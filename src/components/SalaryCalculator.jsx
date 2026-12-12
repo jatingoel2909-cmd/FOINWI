@@ -8,6 +8,7 @@ import { formatCurrency, formatCurrencyPaise } from "../utils/calculatorFormat";
 import { calculateSalaryCtcEstimate } from "../utils/salaryInHand/salaryCtcEngine.js";
 import { SALARY_TAX_REGIMES } from "../utils/salaryInHand/salaryInHandRules.js";
 import {
+  SALARY_CTC_ANNUALISATION_NOTE,
   SALARY_CTC_ASSUMPTION_NOTE,
   SALARY_CTC_BONUS_NOTE,
   SALARY_CTC_DEFAULTS,
@@ -288,6 +289,7 @@ function SalaryCalculator() {
                 The entered professional tax was limited to the ₹2,500 annual constitutional cap.
               </p>
             ) : null}
+            <p className="salary-calc__message">{SALARY_CTC_ANNUALISATION_NOTE}</p>
             <p className="salary-calc__message">{SALARY_CTC_SCOPE_NOTE}</p>
           </>
         ) : (

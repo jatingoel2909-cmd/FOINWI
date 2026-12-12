@@ -16,11 +16,11 @@ export const ALL_CALCULATORS = [
   { icon: "🏠", title: "Home Loan Eligibility Calculator", desc: "Explore an illustrative home-loan affordability estimate.", path: "/home-loan-eligibility-calculator" },
   { icon: "💸", title: "Loan Prepayment Calculator", desc: "See interest saved from loan prepayment.", path: "/loan-prepayment-calculator" },
   { icon: "🧾", title: "GST Calculator", desc: "Estimate GST arithmetic for a visitor-entered applicable rate.", path: "/gst-calculator" },
-  { icon: "📋", title: "Income Tax Calculator", desc: "Educational tax estimate for AY 2026-27.", path: "/income-tax-calculator" },
+  { icon: "📋", title: "Income Tax Calculator", desc: "Educational tax estimate for FY 2025-26 (AY 2026-27).", path: "/income-tax-calculator" },
   { icon: "🏢", title: "HRA Calculator", desc: "Explore an educational monthly HRA exemption estimate for FY 2026-27.", path: "/hra-calculator" },
   { icon: "📐", title: "Compound Interest Calculator", desc: "Project growth with compounding frequency.", path: "/compound-interest-calculator" },
   { icon: "🧮", title: "Advanced Investment Calculator", desc: "Illustrative estimate for a lump sum and monthly SIP under the assumptions you enter.", path: "/advanced-investment-calculator" },
-  { icon: "💼", title: "Salary Calculator", desc: "Illustrative CTC to in-hand estimate under the payroll and tax assumptions you enter.", path: "/salary-calculator" },
+  { icon: "💼", title: "Salary Calculator", desc: "Illustrative CTC to in-hand estimate for tax year 2026-27 under the payroll and tax assumptions you enter.", path: "/salary-calculator" },
 ];
 
 export const POPULAR_CALCULATOR_TITLES = [

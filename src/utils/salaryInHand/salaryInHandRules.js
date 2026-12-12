@@ -6,7 +6,7 @@
  * This module documents statutory references for the estimator. It does
  * not calculate. The engine must not import the income-tax, EPF, or HRA
  * calculators: those modules are pinned to other labels or, for EPF, to
- * the superseded ₹15,000 ceiling.
+ * a separate accumulation scope.
  *
  * Statutory frame used here:
  * - Income-tax Act, 2025, section 202(1) default slabs and section 202(4)

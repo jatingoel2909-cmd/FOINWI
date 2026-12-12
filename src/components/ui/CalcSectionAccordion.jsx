@@ -1,10 +1,22 @@
-import { useId, useLayoutEffect, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 
 const MOBILE_MQ = "(max-width: 899px)";
 
 function getIsDesktopViewport() {
   if (typeof window === "undefined" || !window.matchMedia) return true;
   return !window.matchMedia(MOBILE_MQ).matches;
+}
+
+function subscribeDesktopViewport() {
+  return () => {};
+}
+
+function getDesktopViewportSnapshot() {
+  return getIsDesktopViewport();
+}
+
+function getServerDesktopViewportSnapshot() {
+  return false;
 }
 
 /**
@@ -24,13 +36,15 @@ function CalcSectionAccordion({
   const safeId = id || reactId.replace(/:/g, "");
   const triggerId = `calc-section-trigger-${safeId}`;
   const panelId = `calc-section-panel-${safeId}`;
-
-  const [open, setOpen] = useState(Boolean(defaultOpen));
-
-  useLayoutEffect(() => {
-    if (defaultOpen || !defaultOpenOnDesktop || !getIsDesktopViewport()) return;
-    setOpen(true);
-  }, [defaultOpen, defaultOpenOnDesktop]);
+  const isDesktopViewport = useSyncExternalStore(
+    subscribeDesktopViewport,
+    getDesktopViewportSnapshot,
+    getServerDesktopViewportSnapshot,
+  );
+  const [openOverride, setOpenOverride] = useState(null);
+  const open = openOverride ?? (
+    Boolean(defaultOpen) || (Boolean(defaultOpenOnDesktop) && isDesktopViewport)
+  );
 
   return (
     <section
@@ -45,7 +59,7 @@ function CalcSectionAccordion({
           className="calc-section-accordion__trigger"
           aria-expanded={open}
           aria-controls={panelId}
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={() => setOpenOverride(!open)}
         >
           <span className="calc-section-accordion__title-wrap">
             <span className="calc-section-accordion__title">{title}</span>

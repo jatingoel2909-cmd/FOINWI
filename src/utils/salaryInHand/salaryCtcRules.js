@@ -59,7 +59,7 @@ export const SALARY_CTC_ASSUMPTION_NOTE =
   "Basic pay is illustrated as a percentage of annual CTC. HRA is illustrated as a percentage of basic pay. Remaining gross cash is shown as other allowances. These are payroll assumptions, not a required salary structure.";
 
 export const SALARY_CTC_PF_NOTE =
-  "PF wages are illustrated as monthly basic plus dearness allowance. The statutory contribution wage is limited to ₹25,000 unless a higher-wage contribution is selected. This illustration does not reconstruct the section 2(88) wage definition.";
+  "The ₹25,000 contribution ceiling is the Chapter III wage ceiling notified by S.O. 5109(E) from 17 September 2026. PF wages in this illustration are a simplified assumption of monthly basic plus dearness allowance. The statutory contribution wage is limited to ₹25,000 unless a higher-wage contribution is selected. This illustration does not reconstruct the section 2(88) wage definition, and employer payroll can use a different wage or contribution practice.";
 
 export const SALARY_CTC_EMPLOYER_NOTE =
   "Employer EPF, EPS and any gratuity provision are employer cost. They can reduce gross cash when included in CTC. They are not deducted again from estimated take-home.";
@@ -75,6 +75,9 @@ export const SALARY_CTC_BONUS_NOTE =
 
 export const SALARY_CTC_GRATUITY_NOTE =
   "When a gratuity provision is included in CTC, this illustration uses 15/26 of monthly basic plus dearness allowance for one year, then divides that amount by 12. Gratuity is not deducted from monthly take-home.";
+
+export const SALARY_CTC_ANNUALISATION_NOTE =
+  "Estimated annual take-home is a 12-month projection of this October 2026 monthly illustration. It uses the ₹25,000 PF wage ceiling in force from 17 September 2026. It is not a reconstruction of April to mid-September 2026 payroll, when the Chapter III wage ceiling was ₹15,000 under S.O. 2702(E).";
 
 export const SALARY_CTC_SCOPE_NOTE =
   "Educational illustration for a resident individual below 60 in tax year 2026-27. Surcharge, senior-citizen slabs, ESI, EDLI, administrative charges, other income, and section 392 employer TDS are not modelled. Taxable income above ₹50,00,000 is outside this estimate.";

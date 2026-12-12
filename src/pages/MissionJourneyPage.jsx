@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Link, Navigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -8,8 +8,52 @@ import RecommendationPanel from "../components/intelligence/RecommendationPanel"
 import "../styles/global.css";
 import "../styles/journey.css";
 
+const EMPTY_MISSION_CHECKLIST = Object.freeze({});
+let missionChecklistSlug = null;
+let missionChecklistSnapshot = EMPTY_MISSION_CHECKLIST;
+
 function getChecklistStorageKey(slug) {
   return `foinwi-mission-checklist-${slug}`;
+}
+
+function readStoredMissionChecklist(slug) {
+  if (!slug) return EMPTY_MISSION_CHECKLIST;
+  try {
+    const stored = localStorage.getItem(getChecklistStorageKey(slug));
+    if (!stored) return EMPTY_MISSION_CHECKLIST;
+    const parsed = JSON.parse(stored);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return EMPTY_MISSION_CHECKLIST;
+    }
+    return parsed;
+  } catch {
+    return EMPTY_MISSION_CHECKLIST;
+  }
+}
+
+function sameChecklist(left, right) {
+  const leftKeys = Object.keys(left);
+  const rightKeys = Object.keys(right);
+  if (leftKeys.length !== rightKeys.length) return false;
+  return leftKeys.every((key) => left[key] === right[key]);
+}
+
+function subscribeMissionChecklist() {
+  return () => {};
+}
+
+function getMissionChecklistSnapshot(slug) {
+  const next = readStoredMissionChecklist(slug);
+  if (missionChecklistSlug === slug && sameChecklist(missionChecklistSnapshot, next)) {
+    return missionChecklistSnapshot;
+  }
+  missionChecklistSlug = slug;
+  missionChecklistSnapshot = next;
+  return missionChecklistSnapshot;
+}
+
+function getServerMissionChecklistSnapshot() {
+  return EMPTY_MISSION_CHECKLIST;
 }
 
 function EducationList({ items }) {
@@ -82,41 +126,36 @@ function MissionJourneyPage({ slug }) {
   const education = getJourneyEducation(slug);
   const progressRef = useRef(null);
 
-  const [checkedItems, setCheckedItems] = useState({});
-  const [checklistReady, setChecklistReady] = useState(false);
+  const storedItems = useSyncExternalStore(
+    subscribeMissionChecklist,
+    () => getMissionChecklistSnapshot(slug),
+    getServerMissionChecklistSnapshot,
+  );
+  const [checklistOverride, setChecklistOverride] = useState(null);
+  const [overrideSlug, setOverrideSlug] = useState(slug);
 
-  useLayoutEffect(() => {
-    if (!slug) {
-      setChecklistReady(true);
-      return undefined;
-    }
+  if (overrideSlug !== slug) {
+    setOverrideSlug(slug);
+    setChecklistOverride(null);
+  }
 
-    let restored = {};
-    try {
-      const stored = localStorage.getItem(getChecklistStorageKey(slug));
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-          restored = parsed;
-        }
-      }
-    } catch {
-      restored = {};
-    }
+  const checkedItems = checklistOverride ?? storedItems;
 
-    setCheckedItems(restored);
-    setChecklistReady(true);
-    return undefined;
-  }, [slug]);
+  const setCheckedItems = (next) => {
+    setChecklistOverride((current) => {
+      const base = current ?? storedItems;
+      return typeof next === "function" ? next(base) : next;
+    });
+  };
 
   useEffect(() => {
-    if (!slug || !checklistReady) return;
+    if (!slug) return;
     try {
       localStorage.setItem(getChecklistStorageKey(slug), JSON.stringify(checkedItems));
     } catch {
       // Persistence is best-effort when storage is blocked.
     }
-  }, [checkedItems, slug, checklistReady]);
+  }, [checkedItems, slug]);
 
   const completedCount = useMemo(() => {
     if (!mission) return 0;

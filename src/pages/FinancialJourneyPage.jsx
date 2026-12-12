@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import JourneyHeader from "../components/journey-engine/JourneyHeader";
@@ -24,35 +24,79 @@ import {
 import "../styles/global.css";
 import "../styles/journey-engine.css";
 
+const EMPTY_JOURNEY_PROGRESS = Object.freeze({});
+let journeyProgressSlug = null;
+let journeyProgressSnapshot = EMPTY_JOURNEY_PROGRESS;
+
 function readStoredJourneyProgress(slug) {
   try {
     const stored = localStorage.getItem(getJourneyProgressKey(slug));
-    if (!stored) return {};
+    if (!stored) return EMPTY_JOURNEY_PROGRESS;
     const parsed = JSON.parse(stored);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return EMPTY_JOURNEY_PROGRESS;
+    }
     return parsed;
   } catch {
-    return {};
+    return EMPTY_JOURNEY_PROGRESS;
   }
 }
 
-function FinancialJourneyPage({ journey }) {
-  const [checkedItems, setCheckedItems] = useState({});
-  const [progressReady, setProgressReady] = useState(false);
+function sameProgress(left, right) {
+  const leftKeys = Object.keys(left);
+  const rightKeys = Object.keys(right);
+  if (leftKeys.length !== rightKeys.length) return false;
+  return leftKeys.every((key) => left[key] === right[key]);
+}
 
-  useLayoutEffect(() => {
-    setCheckedItems(readStoredJourneyProgress(journey.slug));
-    setProgressReady(true);
-  }, [journey.slug]);
+function subscribeJourneyProgress() {
+  return () => {};
+}
+
+function getJourneyProgressSnapshot(slug) {
+  const next = readStoredJourneyProgress(slug);
+  if (journeyProgressSlug === slug && sameProgress(journeyProgressSnapshot, next)) {
+    return journeyProgressSnapshot;
+  }
+  journeyProgressSlug = slug;
+  journeyProgressSnapshot = next;
+  return journeyProgressSnapshot;
+}
+
+function getServerJourneyProgressSnapshot() {
+  return EMPTY_JOURNEY_PROGRESS;
+}
+
+function FinancialJourneyPage({ journey }) {
+  const storedItems = useSyncExternalStore(
+    subscribeJourneyProgress,
+    () => getJourneyProgressSnapshot(journey.slug),
+    getServerJourneyProgressSnapshot,
+  );
+  const [progressOverride, setProgressOverride] = useState(null);
+  const [overrideSlug, setOverrideSlug] = useState(journey.slug);
+
+  if (overrideSlug !== journey.slug) {
+    setOverrideSlug(journey.slug);
+    setProgressOverride(null);
+  }
+
+  const checkedItems = progressOverride ?? storedItems;
+
+  function setCheckedItems(next) {
+    setProgressOverride((current) => {
+      const base = current ?? storedItems;
+      return typeof next === "function" ? next(base) : next;
+    });
+  }
 
   useEffect(() => {
-    if (!progressReady) return;
     try {
       localStorage.setItem(getJourneyProgressKey(journey.slug), JSON.stringify(checkedItems));
     } catch {
       // Progress remains available for the current page when browser storage is unavailable.
     }
-  }, [checkedItems, journey.slug, progressReady]);
+  }, [checkedItems, journey.slug]);
 
   function toggleProgressStep(stepId) {
     setCheckedItems((current) => ({ ...current, [stepId]: !current[stepId] }));

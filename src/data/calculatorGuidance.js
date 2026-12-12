@@ -303,6 +303,7 @@ export const CALCULATOR_GUIDANCE = {
   },
   "/salary-calculator": {
     lines: [
+      "Period: Tax year 2026-27 · steady payroll from October 2026",
       "Annual CTC: ₹12,00,000",
       "Basic pay as % of CTC: 40%",
       "HRA as % of basic pay: 50%",

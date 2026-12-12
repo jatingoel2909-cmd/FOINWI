@@ -188,7 +188,6 @@ function AnalyticsConsentProvider({ children }) {
   }, [consent, settingsOpen, storageNote, bannerDismissed]);
 
   const choiceSaved = consent !== CONSENT_UNKNOWN || bannerDismissed;
-  const showLauncher = choiceSaved && !settingsOpen;
   const reserveLauncherSpace = choiceSaved;
 
   useLayoutEffect(() => {

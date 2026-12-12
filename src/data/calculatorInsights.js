@@ -792,7 +792,7 @@ export const CALCULATOR_INSIGHTS = {
         { symbol: "Estimated monthly tax", meaning: "Estimated annual tax divided by 12; not section 392 employer TDS" },
       ],
       estimateNote:
-        "CTC composition is a payroll assumption. Employer PF and a gratuity provision can sit inside CTC without being monthly cash pay.",
+        "CTC composition is a payroll assumption. Employer PF and a gratuity provision can sit inside CTC without being monthly cash pay. Estimated annual take-home is a 12-month projection of the October 2026 monthly illustration and is not a reconstruction of April to mid-September 2026 payroll.",
       summary:
         "This calculator estimates monthly and annual take-home pay from an annual CTC, disclosed salary-structure assumptions, employee deductions, and tax-year 2026-27 rules.",
       inputs: [

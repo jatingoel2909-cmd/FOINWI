@@ -3,7 +3,7 @@
  * Educational display only. No advice language. No persistence.
  */
 
-import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getDailyInsight } from "../../intelligence/insight/insightEngine.js";
 import { getDateKey } from "../../intelligence/insight/insightHelpers.js";
@@ -27,8 +27,7 @@ function DailyInsightCard({
   const stampedDate = pilot?.route && pathname === pilot.route ? pilot.insightDate : null;
   const [freshDate, setFreshDate] = useState(null);
   const activeDate = freshDate || stampedDate || null;
-  const renderedDateRef = useRef(activeDate);
-  renderedDateRef.current = activeDate || getDateKey(new Date());
+  const shownDate = activeDate || getDateKey(new Date());
 
   useEffect(() => {
     let timer = 0;
@@ -37,7 +36,7 @@ function DailyInsightCard({
     const reconcile = () => {
       if (stopped) return;
       const today = getDateKey(new Date());
-      if (renderedDateRef.current !== today) {
+      if (shownDate !== today) {
         setFreshDate(today);
       }
       timer = window.setTimeout(reconcile, msUntilNextUtcDate(new Date()));
@@ -48,7 +47,7 @@ function DailyInsightCard({
       stopped = true;
       window.clearTimeout(timer);
     };
-  }, [stampedDate]);
+  }, [shownDate, stampedDate]);
 
   const result = useMemo(
     () =>

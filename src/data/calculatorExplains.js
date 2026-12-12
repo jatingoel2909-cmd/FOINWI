@@ -527,6 +527,7 @@ export const CALCULATOR_EXPLAINS = {
       "Treating estimated monthly tax as the exact employer TDS deduction",
       "Assuming one professional-tax amount applies in every State",
       "Reading a CTC gratuity provision as cash paid this month",
+      "Treating the 12-month projection as an exact FY 2026-27 payroll reconstruction after the PF wage ceiling changed on 17 September 2026",
     ],
     relatedCalculators: ["/income-tax-calculator", "/hra-calculator", "/epf-calculator", "/gratuity-calculator"],
     relatedLessons: ["income-tax-basics", "retirement-planning"],
