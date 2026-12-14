@@ -175,6 +175,7 @@ export const CALCULATOR_GUIDANCE = {
       "Monthly PF wages entered: ₹30,000",
       "Current EPF balance: ₹2,00,000",
       "Illustrative annual rate: 8.25%",
+      "Historical notified year for that rate: FY 2024-25. The projection treats 8.25% as an illustrative assumption, not as a notified rate for a later year.",
       "Years remaining: 20",
     ],
     outcome:
@@ -248,6 +249,7 @@ export const CALCULATOR_GUIDANCE = {
       "Regime: New Regime",
       "Annual salary income: ₹12,00,000",
       "Other deductions entered: ₹0",
+      "Display: educational estimate to the nearest rupee. Statutory rounding of tax payable to the nearest ₹10 under section 288B is not modelled.",
     ],
     outcome:
       "Income considered ₹12,00,000. Salary standard deduction ₹75,000. Estimated taxable income ₹11,25,000. Slab tax ₹52,500. Section 87A rebate ₹52,500. Health & Education Cess ₹0. Estimated total tax ₹0. Surcharge is not modelled.",
@@ -309,6 +311,7 @@ export const CALCULATOR_GUIDANCE = {
       "HRA as % of basic pay: 50%",
       "Tax regime: Default regime",
       "Employer PF and gratuity provision included in CTC",
+      "Display: educational estimate. Statutory rounding of tax payable to the nearest ₹10 under section 516 is not modelled for tax year 2026-27.",
     ],
     outcome:
       "Estimated monthly take-home ₹92,077. Estimated annual take-home ₹11,04,923. Monthly gross salary ₹95,077. Estimated annual tax ₹0.",

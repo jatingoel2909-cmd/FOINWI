@@ -451,7 +451,7 @@ export const CALCULATOR_INSIGHTS = {
         },
       ],
       estimateNote:
-        "Educational EPF accumulation estimate for a standard already-enrolled EPF/EPS member under the Code on Social Security, 2020. The Employees' Provident Fund Scheme, 2026 has been issued under the current framework. This simplified calculator uses the standard contribution assumptions described here and does not model every membership or payroll case. 8.25% is the last Government-approved/notified rate verified for FY 2024-25 and is used only as an illustrative interest assumption. Specified 10% establishments, higher-wage contribution, voluntary provident-fund top-ups, and a new joiner above ₹25,000 who is not an EPS member are outside this default estimate.",
+        "Educational EPF accumulation estimate for a standard already-enrolled EPF/EPS member under the Code on Social Security, 2020. The Employees' Provident Fund Scheme, 2026 has been issued under the current framework. This simplified calculator uses the standard contribution assumptions described here and does not model every membership or payroll case. The last Government-approved/notified rate verified for FY 2024-25 is 8.25%. The projection uses 8.25% only as a separate illustrative interest assumption, not as a notification for a later year. A future EPF interest rate can differ. Specified 10% establishments, higher-wage contribution, voluntary provident-fund top-ups, and a new joiner above ₹25,000 who is not an EPS member are outside this default estimate.",
       summary:
         "This calculator uses a simplified projection using a monthly running-balance approximation and a constant illustrative annual interest assumption. EPS is not added to the projected EPF corpus.",
       inputs: [
@@ -651,7 +651,7 @@ export const CALCULATOR_INSIGHTS = {
         },
       ],
       estimateNote:
-        "This is a simplified FY 2025-26 (AY 2026-27) educational estimate for salary income under the Income-tax Act, 1961. Old-regime slabs are for an individual below 60 years. Surcharge is not modelled. Special-rate income such as capital gains is outside this calculator's scope. A salary standard deduction under section 16(ia) of up to ₹75,000, where tax is computed under section 115BAC(1A), or up to ₹50,000 otherwise, limited to salary, is applied. New-regime Section 87A rebate may apply up to ₹12,00,000 taxable income. Section 87A marginal relief may apply just above that threshold for eligible normal-rate income. The Income-tax Act, 2025 applies from 1 April 2026 to tax year 2026-27 and is not the statute for this estimate.",
+        "This is a simplified FY 2025-26 (AY 2026-27) educational estimate for salary income under the Income-tax Act, 1961. Old-regime slabs are for an individual below 60 years. Surcharge is not modelled. Special-rate income such as capital gains is outside this calculator's scope. A salary standard deduction under section 16(ia) of up to ₹75,000, where tax is computed under section 115BAC(1A), or up to ₹50,000 otherwise, limited to salary, is applied. New-regime Section 87A rebate may apply up to ₹12,00,000 taxable income. Section 87A marginal relief may apply just above that threshold for eligible normal-rate income. Results are educational estimates displayed to the nearest rupee. Statutory rounding of tax payable to the nearest ₹10 under section 288B, and of total income under section 288A, is not modelled. The Income-tax Act, 2025 applies from 1 April 2026 to tax year 2026-27 and is not the statute for this estimate. Actual tax liability and employer TDS may differ.",
       summary:
         "This calculator estimates income tax for FY 2025-26 (AY 2026-27) using supported salary deductions, progressive slabs, an educational 87A rebate or marginal-relief step, and 4% cess.",
       inputs: [
@@ -792,7 +792,7 @@ export const CALCULATOR_INSIGHTS = {
         { symbol: "Estimated monthly tax", meaning: "Estimated annual tax divided by 12; not section 392 employer TDS" },
       ],
       estimateNote:
-        "CTC composition is a payroll assumption. Employer PF and a gratuity provision can sit inside CTC without being monthly cash pay. Estimated annual take-home is a 12-month projection of the October 2026 monthly illustration and is not a reconstruction of April to mid-September 2026 payroll.",
+        "CTC composition is a payroll assumption. Employer PF and a gratuity provision can sit inside CTC without being monthly cash pay. Estimated annual take-home is a 12-month projection of the October 2026 monthly illustration and is not a reconstruction of April to mid-September 2026 payroll. These figures are educational estimates. Whole-rupee amounts are displayed to the nearest rupee, and some breakdown lines also show paise. Statutory rounding to the nearest ₹10 under section 516 of the Income-tax Act, 2025, which covers total income and the amount payable, is not modelled for tax year 2026-27. Actual tax liability and employer TDS may differ.",
       summary:
         "This calculator estimates monthly and annual take-home pay from an annual CTC, disclosed salary-structure assumptions, employee deductions, and tax-year 2026-27 rules.",
       inputs: [

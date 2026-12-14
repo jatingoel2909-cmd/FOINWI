@@ -110,6 +110,14 @@ export const SECTION_87A_MARGINAL_RELIEF_IMPLEMENTED = true;
 export const SECTION_87A_EDUCATIONAL_SCOPE_NOTE =
   "Section 87A rebate and Section 87A marginal relief in this estimate apply only to simplified normal-rate salary income for an eligible resident individual. Special-rate income such as capital gains is outside this calculator's scope.";
 
+/**
+ * Display disclosure only. FY 2025-26 tax payable is rounded to the nearest
+ * ₹10 under Income-tax Act, 1961, section 288B. Total income is rounded to
+ * the nearest ₹10 under section 288A. Neither step is applied by this estimator.
+ */
+export const INCOME_TAX_ROUNDING_NOTE =
+  "Results are educational estimates displayed to the nearest rupee. Statutory rounding of tax payable to the nearest ₹10 under section 288B of the Income-tax Act, 1961 is not modelled for FY 2025-26. Rounding of total income to the nearest ₹10 under section 288A is also not modelled. Actual tax liability and employer TDS may differ.";
+
 export function getSalaryStandardDeductionCap(regime) {
   return regime === INCOME_TAX_REGIMES.OLD
     ? OLD_STANDARD_DEDUCTION

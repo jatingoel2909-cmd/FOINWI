@@ -10,7 +10,7 @@ import {
   roundSalaryRupee,
 } from "../src/utils/salaryInHand/salaryInHandEngine.js";
 import { calculateSalaryCtcEstimate } from "../src/utils/salaryInHand/salaryCtcEngine.js";
-import { SALARY_PROFESSIONAL_TAX_ANNUAL_CAP } from "../src/utils/salaryInHand/salaryCtcRules.js";
+import { SALARY_PROFESSIONAL_TAX_ANNUAL_CAP, SALARY_CTC_TAX_ROUNDING_NOTE } from "../src/utils/salaryInHand/salaryCtcRules.js";
 import {
   SALARY_DEFAULT_REBATE,
   SALARY_DEFAULT_STANDARD_DEDUCTION,
@@ -100,7 +100,17 @@ assert(!/guaranteed|approved|\bbest\b|\blowest\b|\bcertain\b/iu.test([
   SALARY_PF_WAGE_NOTE,
   SALARY_EMPLOYER_COST_NOTE,
   SALARY_OUT_OF_SCOPE_NOTE,
+  SALARY_CTC_TAX_ROUNDING_NOTE,
 ].join(" ")), "Visitor-facing notes must use educational wording");
+assert(
+  SALARY_CTC_TAX_ROUNDING_NOTE.includes("nearest rupee")
+    && SALARY_CTC_TAX_ROUNDING_NOTE.includes("section 516")
+    && SALARY_CTC_TAX_ROUNDING_NOTE.includes("nearest ₹10")
+    && SALARY_CTC_TAX_ROUNDING_NOTE.includes("tax year 2026-27")
+    && SALARY_CTC_TAX_ROUNDING_NOTE.includes("paise")
+    && SALARY_CTC_TAX_ROUNDING_NOTE.includes("employer TDS may differ"),
+  "Tax year 2026-27 rounding note must disclose display rounding and unmodelled section 516 rounding",
+);
 
 assert(roundSalaryRupee(2082.5) === 2083, "₹2,082.50 must round upward");
 assert(roundSalaryRupee(917.5) === 918, "A separate 3.67% rounding would reach ₹918");
@@ -439,7 +449,10 @@ assert(otherDeduction.ok === true, "Other monthly deductions must remain a valid
 assert(nearlyEqual(otherDeduction.estimatedAnnualTakeHome, ctcDefault.estimatedAnnualTakeHome - 12000), "Other deductions must reduce annual take-home");
 
 const ctcSource = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/utils/salaryInHand/salaryCtcEngine.js"), "utf8");
+const salaryUiSource = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/components/SalaryCalculator.jsx"), "utf8");
 assert(!/fetch\(|localStorage|sessionStorage|gtag/u.test(ctcSource), "CTC engine must keep salary figures local");
+assert(!/section 516/.test(ctcSource), "Salary tax engine must not gain a statutory rounding step");
+assert(salaryUiSource.includes("SALARY_CTC_TAX_ROUNDING_NOTE"), "Salary calculator must show the tax-rounding disclosure");
 assert(!/guaranteed|approved|\bbest\b|\blowest\b|\bcertain\b/iu.test([
   "Estimated monthly take-home",
   "Estimated annual tax",

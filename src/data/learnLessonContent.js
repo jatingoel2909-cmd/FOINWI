@@ -1308,6 +1308,7 @@ export const FULL_LESSON_CONTENT = Object.freeze({
       "Eligibility and wage treatment are statutory questions. This lesson does not restate a contribution percentage or a wage ceiling.",
       "FOINWI's EPF calculator illustrates one standard, already-enrolled membership pattern. It is not your passbook.",
       "The interest assumption used on that calculator is disclosed on the calculator. It can differ from a later notified rate.",
+      "That page keeps the last verified notified year separate from the illustrative rate used in the projection. A later year is not described there as notified, and the illustration does not fix a future interest rate.",
       "Gratuity, when it applies, is a separate estimate with its own rules.",
     ],
     example: "An employer contribution inside CTC is not the same figure as the employee's passbook balance, and neither figure is a full retirement plan.",

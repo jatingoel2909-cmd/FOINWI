@@ -76,7 +76,7 @@ export const EPF_NEW_JOINER_SCOPE_NOTE =
   "A new joiner with PF wages above ₹25,000 who is not an EPS member is outside this default estimate.";
 
 export const EPF_INTEREST_HELPER_NOTE =
-  "8.25% is the last Government-approved/notified rate verified for FY 2024-25. This is an illustrative assumption, not a guaranteed or future EPF rate.";
+  "The last independently verified Government-approved/notified EPF interest rate is 8.25% for FY 2024-25. The projection uses 8.25% only as a separate illustrative interest assumption. That assumption is not a notification for a later year, and a future EPF interest rate can differ.";
 
 export const EPF_PROJECTION_METHOD_NOTE =
   "Simplified projection using a monthly running-balance approximation and a constant illustrative annual interest assumption.";

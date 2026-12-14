@@ -100,7 +100,7 @@ export const FINANCIAL_JOURNEYS = [
     overview:
       "A salaried tax estimate depends on the year, the regime, the income entered, and any deductions that regime allows. This mission walks through those inputs on the salary, income-tax, HRA, GST, and PPF calculators. It does not file a return or choose a regime for you.",
     calculators: [
-      { title: "Salary Calculator", path: "/salary-calculator", desc: "Illustrative CTC to in-hand estimate under the payroll and tax assumptions you enter." },
+      { title: "Salary Calculator", path: "/salary-calculator", desc: "Illustrative CTC to in-hand estimate for tax year 2026-27 under the payroll and tax assumptions you enter." },
       { title: "Income Tax Calculator", path: "/income-tax-calculator", desc: "Compare Old and New regime tax estimates." },
       { title: "HRA Calculator", path: "/hra-calculator", desc: "Explore an educational monthly HRA exemption estimate for FY 2026-27." },
       { title: "GST Calculator", path: "/gst-calculator", desc: "Estimate GST arithmetic for a visitor-entered applicable rate." },

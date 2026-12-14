@@ -70,6 +70,10 @@ assert(EPF_NEW_JOINER_SCOPE_NOTE.includes("₹25,000"), "New joiner note must us
 assert(EPF_NEW_JOINER_SCOPE_NOTE.includes("not an EPS member"), "New joiner above the ceiling / no-EPS must be outside default scope");
 assert(EPF_INTEREST_HELPER_NOTE.includes("FY 2024-25"), "Interest helper must identify FY 2024-25");
 assert(EPF_INTEREST_HELPER_NOTE.includes("Government-approved/notified"), "Interest helper must identify the last verified Government-approved rate");
+assert(EPF_INTEREST_HELPER_NOTE.includes("separate illustrative interest assumption"), "Interest helper must keep the projection assumption separate from the notified year");
+assert(EPF_INTEREST_HELPER_NOTE.includes("not a notification for a later year"), "Interest helper must not present the assumption as a later-year notification");
+assert(/future EPF interest rate can differ/u.test(EPF_INTEREST_HELPER_NOTE), "Interest helper must say a future rate can differ");
+assert(!/guaranteed/iu.test(EPF_INTEREST_HELPER_NOTE), "Interest helper must not use guaranteed wording");
 assert(EPF_PROJECTION_METHOD_NOTE.includes("monthly running-balance approximation"), "Projection method note must stay educational");
 assert(EPF_SCHEME_FRAMEWORK_NOTE.includes("Employees' Provident Fund Scheme, 2026"), "Framework note must mention Scheme 2026 without quoting unread clauses");
 assert(EPF_CEILING_NOTE.includes("₹25,000"), "Ceiling note must disclose ₹25,000");
@@ -283,6 +287,7 @@ assert(!calculatorSource.includes("EPFO compounds monthly"), "EPF UI must not cl
 assert(!/employer contribution = 3\.67%/i.test(calculatorSource), "EPF UI must not say employer contribution = 3.67%");
 assert(!/FY 2025-26[^.]*notified/i.test(publicCopy), "Copy must not describe FY 2025-26 as notified");
 assert(publicCopy.includes("FY 2024-25"), "Copy must identify FY 2024-25 as the last verified Government-approved 8.25% basis");
+assert(publicCopy.includes("separate illustrative interest assumption"), "Copy must distinguish the historical notified rate from the projection assumption");
 assert(!/PF wages always equal Basic/i.test(publicCopy), "Copy must not say PF wages always equal Basic salary");
 assert(publicCopy.includes("may differ from Basic salary"), "Copy must state that PF wages may differ from Basic salary");
 assert(publicCopy.includes("₹25,000"), "Copy must disclose the ₹25,000 ceiling");

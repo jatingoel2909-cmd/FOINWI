@@ -102,6 +102,14 @@ assert(
   journeys.get("build-wealth").overview.includes("consistent investing, realistic return assumptions"),
   "build-wealth overview must stay unchanged",
 );
+assert(
+  journeys.get("save-tax").calculators.find((item) => item.path === "/salary-calculator").desc.includes("tax year 2026-27"),
+  "Save Tax salary card must name tax year 2026-27",
+);
+assert(
+  journeys.get("save-tax").calculators.find((item) => item.path === "/income-tax-calculator").desc === "Compare Old and New regime tax estimates.",
+  "Save Tax income-tax card must keep its existing description",
+);
 
 for (const slug of EXPECTED_SLUGS) {
   const education = JOURNEY_EDUCATION[slug];

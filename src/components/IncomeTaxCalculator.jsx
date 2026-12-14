@@ -13,6 +13,7 @@ import {
   INCOME_TAX_REGIMES,
   NEW_STANDARD_DEDUCTION,
   OLD_STANDARD_DEDUCTION,
+  INCOME_TAX_ROUNDING_NOTE,
   SECTION_87A_EDUCATIONAL_SCOPE_NOTE,
 } from "../utils/incomeTax/incomeTaxRules.js";
 
@@ -71,6 +72,9 @@ function IncomeTaxCalculator({
             not modelled, so this estimator is scoped to income up to ₹50 lakh.
             {" "}
             {SECTION_87A_EDUCATIONAL_SCOPE_NOTE}
+          </p>
+          <p className="calc-field__helper" id="it-rounding">
+            {INCOME_TAX_ROUNDING_NOTE}
           </p>
           <CurrencyInput
             id="it-income"
@@ -172,7 +176,7 @@ function IncomeTaxCalculator({
               value: isNewRegime ? "New Regime" : "Old Regime · below 60",
             },
           ]}
-          story={`${regimeComparisonNote(comparison.lowerEstimatedRegime)} ${SECTION_87A_EDUCATIONAL_SCOPE_NOTE} Surcharge is not modelled.`}
+          story={`${regimeComparisonNote(comparison.lowerEstimatedRegime)} ${SECTION_87A_EDUCATIONAL_SCOPE_NOTE} ${INCOME_TAX_ROUNDING_NOTE} Surcharge is not modelled.`}
         />
       }
     />

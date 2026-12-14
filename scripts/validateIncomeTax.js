@@ -21,6 +21,7 @@ import {
   OLD_STANDARD_DEDUCTION,
   SALARY_STANDARD_DEDUCTION_CITATION,
   SECTION_87A,
+  INCOME_TAX_ROUNDING_NOTE,
   SECTION_87A_EDUCATIONAL_SCOPE_NOTE,
   SECTION_87A_MARGINAL_RELIEF_IMPLEMENTED,
 } from "../src/utils/incomeTax/incomeTaxRules.js";
@@ -507,6 +508,23 @@ assert(
 );
 assert(NEW_STANDARD_DEDUCTION === 75000, "Citation correction must not change the ₹75,000 new-regime cap");
 assert(OLD_STANDARD_DEDUCTION === 50000, "Citation correction must not change the ₹50,000 old-regime cap");
+assert(
+  INCOME_TAX_ROUNDING_NOTE.includes("nearest rupee")
+    && INCOME_TAX_ROUNDING_NOTE.includes("section 288B")
+    && INCOME_TAX_ROUNDING_NOTE.includes("nearest ₹10")
+    && INCOME_TAX_ROUNDING_NOTE.includes("FY 2025-26")
+    && INCOME_TAX_ROUNDING_NOTE.includes("section 288A")
+    && INCOME_TAX_ROUNDING_NOTE.includes("employer TDS may differ"),
+  "FY 2025-26 rounding note must disclose nearest-rupee display and unmodelled section 288A and 288B rounding",
+);
+assert(
+  calculatorSource.includes("INCOME_TAX_ROUNDING_NOTE")
+    && rulesSource.includes(INCOME_TAX_ROUNDING_NOTE)
+    && insightsSource.includes("section 288B")
+    && explainsSource.includes("nearest ₹10"),
+  "Income-tax calculator, rules, insights, and limitations must show the rounding disclosure",
+);
+assert(!/section 288B/.test(engineSource), "Income-tax engine must not gain a statutory rounding step");
 
 if (failures.length) {
   console.error(`Income tax validation failed: ${failures.length} of ${checks} checks`);

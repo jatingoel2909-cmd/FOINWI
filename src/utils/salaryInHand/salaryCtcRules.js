@@ -82,5 +82,13 @@ export const SALARY_CTC_ANNUALISATION_NOTE =
 export const SALARY_CTC_SCOPE_NOTE =
   "Educational illustration for a resident individual below 60 in tax year 2026-27. Surcharge, senior-citizen slabs, ESI, EDLI, administrative charges, other income, and section 392 employer TDS are not modelled. Taxable income above ₹50,00,000 is outside this estimate.";
 
+/**
+ * Display disclosure only. Tax year 2026-27 rounds total income and any
+ * amount payable or refundable to the nearest ₹10 under Income-tax Act, 2025,
+ * section 516. This illustration does not apply that step.
+ */
+export const SALARY_CTC_TAX_ROUNDING_NOTE =
+  "These figures are educational estimates. Whole-rupee amounts are displayed to the nearest rupee, and some breakdown lines also show paise. Statutory rounding to the nearest ₹10 under section 516 of the Income-tax Act, 2025, which covers total income and the amount payable, is not modelled for tax year 2026-27. Actual tax liability and employer TDS may differ.";
+
 export const SALARY_CTC_STARTING_NOTE =
   "Starting values are only a place to begin this illustration. They are not a suggested CTC, salary structure, or tax regime.";

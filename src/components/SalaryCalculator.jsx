@@ -22,6 +22,7 @@ import {
   SALARY_CTC_SCOPE_NOTE,
   SALARY_CTC_STARTING_NOTE,
   SALARY_CTC_TAX_NOTE,
+  SALARY_CTC_TAX_ROUNDING_NOTE,
   SALARY_CTC_TITLE,
 } from "../utils/salaryInHand/salaryCtcRules.js";
 import "./salary/salary-calculator.css";
@@ -117,6 +118,7 @@ function SalaryCalculator() {
         <>
           <p className="calc-field__helper">{SALARY_CTC_PERIOD_LABEL}</p>
           <p className="calc-field__helper">{SALARY_CTC_STARTING_NOTE}</p>
+          <p className="calc-field__helper">{SALARY_CTC_TAX_ROUNDING_NOTE}</p>
           <CurrencyInput
             id="salary-ctc"
             label="Annual CTC"
@@ -291,6 +293,7 @@ function SalaryCalculator() {
             ) : null}
             <p className="salary-calc__message">{SALARY_CTC_ANNUALISATION_NOTE}</p>
             <p className="salary-calc__message">{SALARY_CTC_SCOPE_NOTE}</p>
+            <p className="salary-calc__message">{SALARY_CTC_TAX_ROUNDING_NOTE}</p>
           </>
         ) : (
           <p className="salary-calc__message" role="status">

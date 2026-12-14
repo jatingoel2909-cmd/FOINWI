@@ -223,7 +223,7 @@ export const JOURNEY_EDUCATION = {
     assumptions: [
       "The retirement illustration uses that calculator's starting inputs: current age 30, retirement age 60, current monthly expense ₹50,000, illustrative inflation until retirement 6%, illustrative return until retirement 10%, current retirement savings ₹5,00,000, 25 illustrated years in retirement, illustrative inflation during retirement 5%, and illustrative return during retirement 7%.",
       "The 25× comparison on that page is not the primary corpus estimate.",
-      "The EPF illustration uses monthly PF wages entered as ₹30,000, current balance ₹2,00,000, an illustrative annual rate of 8.25%, and 20 years.",
+      "The EPF illustration uses monthly PF wages entered as ₹30,000, current balance ₹2,00,000, an illustrative annual rate of 8.25%, and 20 years. That 8.25% is only the illustrative projection assumption. FY 2024-25 is the last independently verified Government-notified year named on the calculator, and a later year can use a different rate.",
       "NPS and SWP have their own starting illustrations on those calculators. They are not added into the corpus figure below.",
     ],
     limitations: [
