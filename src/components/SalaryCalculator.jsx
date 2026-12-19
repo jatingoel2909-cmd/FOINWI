@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import CalculatorFormula from "./ui/CalculatorFormula";
 import CalculatorLayout from "./ui/CalculatorLayout";
 import CalculatorResults from "./ui/CalculatorResults";
@@ -117,6 +118,11 @@ function SalaryCalculator() {
       form={
         <>
           <p className="calc-field__helper">{SALARY_CTC_PERIOD_LABEL}</p>
+          <p className="calc-field__helper">
+            This tax year 2026-27 estimate is separate from the{" "}
+            <Link to="/income-tax-calculator">Income Tax Calculator</Link>, which
+            illustrates FY 2025-26. Each result stays with its own year.
+          </p>
           <p className="calc-field__helper">{SALARY_CTC_STARTING_NOTE}</p>
           <p className="calc-field__helper">{SALARY_CTC_TAX_ROUNDING_NOTE}</p>
           <CurrencyInput

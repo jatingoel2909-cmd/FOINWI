@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FINANCIAL_JOURNEYS } from "../src/data/journeys.js";
+import { FINANCIAL_JOURNEY_ENGINE } from "../src/data/financialJourneyEngine.js";
 import { JOURNEY_EDUCATION } from "../src/data/journeyEducation.js";
 import { getLessonByRoute } from "../src/data/learnAcademy.js";
 import { formatCurrency } from "../src/utils/calculatorFormat.js";
@@ -115,6 +116,9 @@ for (const slug of EXPECTED_SLUGS) {
   const education = JOURNEY_EDUCATION[slug];
   const journey = journeys.get(slug);
   assert(education.purpose.length >= 2, `${slug} needs a decision and a purpose`);
+  assert(typeof education.audience === "string" && education.audience.length > 40, `${slug} needs a named audience`);
+  assert(typeof education.tradeoff === "string" && education.tradeoff.length > 40, `${slug} needs a trade-off`);
+  assert(typeof education.outcome === "string" && education.outcome.length > 40, `${slug} needs a learning outcome`);
   assert(education.assumptions.length >= 3, `${slug} needs assumptions`);
   assert(education.limitations.length >= 3, `${slug} needs limitations`);
   assert(education.mistakes.length >= 3, `${slug} needs common mistakes`);
@@ -200,6 +204,20 @@ for (const [slug, tokens] of Object.entries(requiredText)) {
 const missionPage = readFileSync(join(sourceRoot, "src/pages/MissionJourneyPage.jsx"), "utf8");
 assert(missionPage.includes("getJourneyEducation"), "Mission pages must be able to render journey education");
 assert(missionPage.includes("Illustrative scenario"), "Illustrative scenarios must be visibly labeled");
+assert(missionPage.includes("Who this is for"), "Mission pages must show the audience");
+assert(missionPage.includes("The trade-off"), "Mission pages must show the trade-off");
+assert(missionPage.includes("What you can take away"), "Mission pages must show the learning outcome");
+
+const buildWealthGuide = FINANCIAL_JOURNEY_ENGINE["build-wealth"]?.guide;
+assert(buildWealthGuide?.scenario?.some((line) => line.includes("₹50,45,760")), "build-wealth must keep the SIP starting illustration");
+assert(buildWealthGuide?.scenario?.some((line) => line.includes("₹18,00,000")), "build-wealth must separate the invested amount");
+assert(
+  FINANCIAL_JOURNEY_ENGINE["build-wealth"].overview.includes("consistent investing, realistic return assumptions"),
+  "build-wealth overview must stay unchanged",
+);
+const financialPage = readFileSync(join(sourceRoot, "src/pages/FinancialJourneyPage.jsx"), "utf8");
+assert(financialPage.includes("How to read this journey"), "Build Wealth must render its journey guide");
+assert(financialPage.includes("Illustrative scenario"), "Build Wealth guide must label the scenario");
 
 const lender = readFileSync(join(sourceRoot, "src/components/emi/EmiLenderComparison.jsx"), "utf8");
 assert(lender.includes("ENABLE_LENDER_COMPARISON"), "Lender comparison flag must still gate the comparison");

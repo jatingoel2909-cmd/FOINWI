@@ -17,6 +17,17 @@ const RAW_LEARNING_PATHS = [
       "/goal-planner",
     ],
     nextPath: "saving-budgeting",
+    pathGuide: {
+      audience: "A student or first earner who can name a goal only as “save more”.",
+      problem: "A goal with no amount and no date cannot be compared with a monthly saving.",
+      decision: "Write the goal as today’s amount and the year you hope to pay it, then see what a typed inflation rate does to that amount.",
+      scenario:
+        "Illustrative scenario from the Inflation Calculator’s starting inputs. ₹1,00,000, an illustrative rate of 6%, and 10 years. Future cost ₹1,79,085. Increase ₹79,085. This is what that typed rate does in the calculator. It is not a forecast of a particular price.",
+      tradeoff:
+        "Using today’s price for a goal ten years away leaves the later cost unexamined. A higher inflation input raises the illustrated future cost. Neither figure is a personal budget.",
+      limit: "The 6% figure is a starting input. FOINWI does not publish a price forecast.",
+      outcome: "You can state a goal as an amount and a date, and you can see why a later rupee is not the same as today’s rupee.",
+    },
     lessons: [
       {
         id: 1,
@@ -64,6 +75,17 @@ const RAW_LEARNING_PATHS = [
     difficulty: "Beginner",
     relatedCalculators: ["/goal-planner", "/rd-calculator", "/fd-calculator"],
     nextPath: "investing-fundamentals",
+    pathGuide: {
+      audience: "A household that cannot see where the month went.",
+      problem: "Needs, wants, and an emergency reserve compete for the same income.",
+      decision: "Split one month into essentials, flexible spending, and a reserve before treating leftover cash as available for a long-term investment.",
+      scenario:
+        "The Emergency Funds lesson discusses a reserve of a few months of essential expenses. This path does not set a personal month-count. Separately, the FD Calculator’s starting inputs, ₹5,00,000 at 7% for 5 years with quarterly compounding, show an estimated maturity of ₹7,07,389. That maturity is a deposit illustration, not a required emergency fund.",
+      tradeoff:
+        "Money moved into a long deposit is less reachable than cash kept for a short shock. The illustrated maturity does not make that deposit the emergency reserve.",
+      limit: "The 50-30-20 split mentioned in a lesson is one educational framework. Personal ratios vary.",
+      outcome: "You have one monthly split to try, and you can keep the emergency reserve separate from a long-term investment.",
+    },
     lessons: [
       {
         id: 1,
@@ -115,6 +137,17 @@ const RAW_LEARNING_PATHS = [
       "/compound-interest-calculator",
     ],
     nextPath: "mutual-funds-sip",
+    pathGuide: {
+      audience: "Someone whose savings have mostly sat in a bank account.",
+      problem: "A nominal gain and the purchasing power of that gain are different questions.",
+      decision: "Read a typed return beside a typed inflation rate before treating the growth figure as extra spending power.",
+      scenario:
+        "Illustrative scenario from the Compound Interest Calculator’s starting inputs. Principal ₹1,00,000, annual rate 8%, 10 years, yearly compounding. Estimated maturity ₹2,15,892. Separately, the Inflation Calculator’s starting inputs turn ₹1,00,000 into a future cost of ₹1,79,085 at 6% over 10 years. These are two tools. They are not one real-return result.",
+      tradeoff:
+        "A higher return input raises the compound illustration. A higher inflation input raises the future-cost illustration. Neither input is a market result.",
+      limit: "Asset-class names in the lessons are education, not a selection.",
+      outcome: "You can tell a nominal growth illustration from a purchasing-power illustration.",
+    },
     lessons: [
       {
         id: 1,
@@ -168,6 +201,17 @@ const RAW_LEARNING_PATHS = [
       "/advanced-investment-calculator",
     ],
     nextPath: "loans-emi",
+    pathGuide: {
+      audience: "A SIP beginner who has seen an ending figure and wants to know what part of it is the contribution.",
+      problem: "The ending figure mixes money contributed with illustrated growth.",
+      decision: "Read the invested amount and the estimated returns as separate lines, and note the rate method printed on the SIP Calculator.",
+      scenario:
+        "Illustrative scenario from the SIP Calculator’s starting inputs. ₹10,000 a month, an assumed annual rate of 12%, and 15 years. Invested amount ₹18,00,000. Estimated future value ₹50,45,760. Estimated returns ₹32,45,760. The calculator divides the annual rate by 12 and treats contributions as made at the beginning of each month.",
+      tradeoff:
+        "The same ₹10,000 for 15 years at an 8% assumption shows an estimated future value of ₹34,83,451. The contribution does not change. The growth line does.",
+      limit: "This path does not select a fund. The result is not an assured return. A calculator that uses an effective monthly rate can show a different estimate.",
+      outcome: "You can explain which part of the SIP result is your contribution.",
+    },
     lessons: [
       {
         id: 1,
@@ -219,6 +263,17 @@ const RAW_LEARNING_PATHS = [
       "/home-loan-eligibility-calculator",
     ],
     nextPath: "income-tax-basics",
+    pathGuide: {
+      audience: "A new borrower comparing a smaller instalment with the full cost of the loan.",
+      problem: "A smaller EMI can come with more total interest.",
+      decision: "Compare tenure by the instalment and by the interest, and notice that a zero rate removes interest from the illustration.",
+      scenario:
+        "Illustrative scenario from the EMI Calculator’s starting inputs. Loan ₹50,00,000, annual rate 8.5%, and 20 years. Estimated EMI ₹43,391. Estimated total interest ₹54,13,879. Estimated total repayment ₹1,04,13,879. The lesson example of ₹10,00,000 at 9% for 240 months, estimated EMI ₹8,997.26, is that lesson’s own example, not this starting result.",
+      tradeoff:
+        "A longer tenure can lower the EMI and raise total interest. At a zero rate, the illustration shows no interest. Fees stay outside unless they are entered.",
+      limit: "The result is not a lender quote. A floating rate can change a later instalment.",
+      outcome: "You can see that the monthly figure and the total interest are two different readings of the same loan.",
+    },
     lessons: [
       {
         id: 1,
@@ -271,6 +326,17 @@ const RAW_LEARNING_PATHS = [
       "/gst-calculator",
     ],
     nextPath: "insurance-planning",
+    pathGuide: {
+      audience: "A salaried reader facing two year labels on the FOINWI tax tools.",
+      problem: "The income-tax calculator and the salary calculator illustrate different years.",
+      decision: "Match the tool to the year printed on it before comparing the two results.",
+      scenario:
+        "Illustrative scenario from the Income Tax Calculator’s New Regime starting inputs for FY 2025-26. Annual salary income ₹12,00,000. Estimated total tax ₹0 inside that tool’s stated rebate. Surcharge is not modelled. Separately, the Salary Calculator’s tax year 2026-27 starting illustration, annual CTC ₹12,00,000, shows estimated monthly take-home ₹92,077 and estimated annual tax ₹0. The two results are not one combined figure.",
+      tradeoff:
+        "Using the salary result as if it were the FY 2025-26 income-tax result mixes two periods. An HRA illustration uses its own FY 2026-27 label and is not added to either result.",
+      limit: "This path does not restate slab tables. Read the year printed on the tool. Neither result is a return.",
+      outcome: "You can pick the matching tool before comparing regimes.",
+    },
     lessons: [
       {
         id: 1,
@@ -318,6 +384,17 @@ const RAW_LEARNING_PATHS = [
     difficulty: "Beginner",
     relatedCalculators: ["/goal-planner"],
     nextPath: "retirement-planning",
+    pathGuide: {
+      audience: "A first-time reader of term cover or health cover.",
+      problem: "Cover, premium, and emergency cash are easy to treat as one protection decision.",
+      decision: "Keep the stated cover, the premium, and the cash kept for a short shock as separate questions.",
+      scenario:
+        "The Evaluating Coverage Needs lesson asks about dependents, liabilities, income, and existing assets. FOINWI does not turn those questions into a cover amount on this path, and it does not quote an insurer. A premium, once you have a figure from a policy document, can be entered as a monthly amount in the Goal Planner. That entry is a cash-flow illustration, not a recommended premium.",
+      tradeoff:
+        "A larger stated cover can mean a higher premium and less cash left for a reserve. A maturity value on another product is not the term benefit.",
+      limit: "Waiting periods, exclusions, and sub-limits sit in the policy. This path does not recommend a product.",
+      outcome: "You can see a premium as a cash-flow item, separate from the sum insured.",
+    },
     lessons: [
       {
         id: 1,
@@ -363,6 +440,17 @@ const RAW_LEARNING_PATHS = [
       "/swp-calculator",
     ],
     nextPath: "money-basics",
+    pathGuide: {
+      audience: "An EPF member who is also being shown an NPS figure or a retirement-corpus figure.",
+      problem: "Three retirement illustrations can look like one promised amount.",
+      decision: "Ask what each tool does not calculate before adding the results together.",
+      scenario:
+        "Illustrative scenario from the Retirement Calculator’s starting inputs. Illustrative retirement corpus ₹6,79,30,310. Illustrative funding gap ₹5,92,05,609. Illustrative monthly contribution ₹25,975. Separately, the EPF Calculator’s starting illustration shows a contribution wage of ₹25,000 and a projected EPF balance of ₹34,32,102. The 8.25% figure on that calculator is only the illustrative projection assumption. FY 2024-25 is the last independently verified Government-notified year named on the calculator. The two results are not added together.",
+      tradeoff:
+        "Treating the EPF projection as the whole retirement corpus ignores the spending illustration on the retirement calculator. Adding the figures can count the same savings twice.",
+      limit: "NPS exit tax is not computed here. The EPF illustration is not a passbook. A later interest year can use a different rate.",
+      outcome: "You can keep the retirement-corpus illustration and the EPF projection as separate estimates.",
+    },
     lessons: [
       {
         id: 1,

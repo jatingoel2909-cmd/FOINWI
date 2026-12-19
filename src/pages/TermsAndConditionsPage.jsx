@@ -19,6 +19,23 @@ function TermsAndConditionsPage() {
             By using FOINWI at foinwi.com, you agree to these Terms & Conditions.
             If you do not agree, please do not use the website.
           </p>
+          <p className="shrix-info-card__follow">
+            These terms are offered by FOINWI INDIA DIGITAL TOOLS LLP, the
+            publisher of FOINWI. The educational and financial limits on this
+            page remain in force.
+          </p>
+        </article>
+
+        <article className="shrix-info-card shrix-info-card--wide">
+          <h2>Reporting an error</h2>
+          <p>
+            If a calculator result or lesson appears wrong, write to{" "}
+            <a href="mailto:support@foinwi.com">support@foinwi.com</a> and name
+            the page. A confirmed error is corrected on that page in a later
+            update. A message to this address does not create a personal
+            advisory relationship, and it does not mean every page has already
+            had a separate independent review.
+          </p>
         </article>
 
         <article className="shrix-info-card shrix-info-card--wide">

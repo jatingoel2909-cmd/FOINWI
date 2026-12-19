@@ -31,6 +31,14 @@ function formatEmiCurrency(value) {
   }).format(value);
 }
 
+function emiInterestStory(totalInterest) {
+  const shownInterest = formatCurrency(totalInterest);
+  if (!(totalInterest > 0) || shownInterest === formatCurrency(0)) {
+    return "Estimated interest is zero. Applicable fees and lender charges are excluded from this estimate.";
+  }
+  return `Estimated interest on this illustration is ${shownInterest}. Paying extra toward principal can reduce total interest. Applicable fees and lender charges are excluded.`;
+}
+
 function EmiCalculator({
   defaultPrincipal = 5000000,
   defaultRate,
@@ -140,7 +148,7 @@ function EmiCalculator({
               { label: "Interest Paid", value: formatCurrency(totalInterest) },
               { label: "Total Repayment", value: formatCurrency(totalPayment) },
             ]}
-            story="A significant portion of long-term repayment is interest. Paying extra toward principal can reduce total interest."
+            story={emiInterestStory(totalInterest)}
           />
         ) : (
           <p className="calc-simplified-notice">

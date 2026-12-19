@@ -71,7 +71,7 @@ export const FINANCIAL_JOURNEYS = [
     checklist: [
       "Define a clear wealth target and time horizon",
       "Estimate monthly SIP needed for your goal",
-      "Understand expected CAGR vs guaranteed returns",
+      "Understand that an expected CAGR is an assumption, not a promised return",
       "Set up an emergency fund separate from investments",
       "Review asset allocation at least once a year",
     ],
@@ -123,7 +123,7 @@ export const FINANCIAL_JOURNEYS = [
     ],
     nextStep: {
       title: "Compare your tax regimes",
-      text: "Run the Income Tax Calculator with your salary and deductions to see which regime may save more.",
+      text: "Run the Income Tax Calculator with your salary and the deductions that regime allows, for the year printed on that page. Which regime may show a lower estimated tax depends on that financial period, those eligible deductions, and your individual circumstances.",
       path: "/income-tax-calculator",
       cta: "Open Tax Calculator →",
     },

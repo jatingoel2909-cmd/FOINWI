@@ -76,6 +76,26 @@ function LearnPathPage() {
         </section>
 
         <div className="la-main la-main--path">
+          {path.pathGuide ? (
+            <section className="la-section la-path-guide" aria-labelledby="la-path-guide-title">
+              <div className="la-section__head">
+                <h2 id="la-path-guide-title">How to use this path</h2>
+                <p>{path.pathGuide.audience}</p>
+              </div>
+              <p>{path.pathGuide.problem}</p>
+              <h3>The decision</h3>
+              <p>{path.pathGuide.decision}</p>
+              <h3>Illustrative scenario</h3>
+              <p>{path.pathGuide.scenario}</p>
+              <h3>The trade-off</h3>
+              <p>{path.pathGuide.tradeoff}</p>
+              <h3>Limit</h3>
+              <p>{path.pathGuide.limit}</p>
+              <h3>What you can take away</h3>
+              <p>{path.pathGuide.outcome}</p>
+            </section>
+          ) : null}
+
           <section className="la-section">
             <div className="la-section__head">
               <h2>Lessons in this path</h2>

@@ -75,6 +75,12 @@ function JourneyEducation({ mission, education }) {
       aria-labelledby="mission-education-title"
     >
       <h2 id="mission-education-title">How to read this mission</h2>
+      {education.audience ? (
+        <>
+          <h3>Who this is for</h3>
+          <p>{education.audience}</p>
+        </>
+      ) : null}
       {education.purpose.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
@@ -89,11 +95,25 @@ function JourneyEducation({ mission, education }) {
         ))}
       </div>
 
+      {education.tradeoff ? (
+        <>
+          <h3>The trade-off</h3>
+          <p>{education.tradeoff}</p>
+        </>
+      ) : null}
+
       <h3>Risks and limitations</h3>
       <EducationList items={education.limitations} />
 
       <h3>Common planning mistakes</h3>
       <EducationList items={education.mistakes} />
+
+      {education.outcome ? (
+        <>
+          <h3>What you can take away</h3>
+          <p>{education.outcome}</p>
+        </>
+      ) : null}
 
       <h3>Next learning step</h3>
       <p>{education.nextLesson.note}</p>

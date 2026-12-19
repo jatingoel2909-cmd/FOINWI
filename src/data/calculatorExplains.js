@@ -4,7 +4,7 @@ export const EXPLAIN_DISCLAIMER =
 export const CALCULATOR_EXPLAINS = {
   "/sip-calculator": {
     whyGenerated:
-      "This result shows the projected future value of investing a fixed amount at the beginning of every month at a steady annual return, compounded monthly. The formula treats each SIP instalment as a separate growing stream.",
+      "This result shows the projected future value of investing a fixed amount at the beginning of every month. The monthly rate is the annual assumed rate divided by 12, and returns compound monthly. The formula treats each SIP instalment as a separate growing stream. The result is an illustration, not an assured return. A calculator that uses an effective monthly rate can produce a different result.",
     keyInputs: [
       "Monthly investment amount — directly scales the final corpus",
       "Expected annual return — small changes compound significantly over long tenures",
@@ -426,6 +426,7 @@ export const CALCULATOR_EXPLAINS = {
       "Assuming this estimate covers capital gains or other special-rate income",
       "Assuming old-regime slabs cover senior citizens or non-residents",
       "Using this estimate above ₹50 lakh, where surcharge is not modelled",
+      "Reading this FY 2025-26 estimate as the tax year 2026-27 salary calculator result",
       "Reading the nearest-rupee display as statutory rounding of tax payable to the nearest ₹10",
     ],
     relatedCalculators: ["/salary-calculator", "/hra-calculator", "/ppf-calculator", "/nps-calculator"],
@@ -481,7 +482,7 @@ export const CALCULATOR_EXPLAINS = {
   },
   "/advanced-investment-calculator": {
     whyGenerated:
-      "This illustration combines one lump sum, compounded once each year, with monthly SIP contributions made at the beginning of each month. After every completed 12 months, the monthly SIP may increase by the step-up rate you enter. The purchasing-power figure restates only the terminal illustrated value.",
+      "This illustration combines one lump sum, compounded once each year, with monthly SIP contributions made at the beginning of each month. The SIP monthly rate is the illustrative annual return divided by 12. After every completed 12 months, the monthly SIP may increase by the step-up rate you enter. The purchasing-power figure restates only the terminal illustrated value. The return is an illustration, not an assured result. A calculator that uses an effective monthly rate can produce a different result.",
     keyInputs: [
       "Initial lump sum — compounds once a year and is independent of the SIP step-up",
       "Monthly SIP — added at the beginning of each month",
@@ -529,6 +530,7 @@ export const CALCULATOR_EXPLAINS = {
       "Assuming one professional-tax amount applies in every State",
       "Reading a CTC gratuity provision as cash paid this month",
       "Treating the 12-month projection as an exact FY 2026-27 payroll reconstruction after the PF wage ceiling changed on 17 September 2026",
+      "Reading this tax year 2026-27 estimate as the FY 2025-26 income-tax calculator result",
       "Reading a displayed tax figure as statutory rounding of tax payable to the nearest ₹10",
     ],
     relatedCalculators: ["/income-tax-calculator", "/hra-calculator", "/epf-calculator", "/gratuity-calculator"],

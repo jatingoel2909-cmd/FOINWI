@@ -29,7 +29,7 @@ function SipCalculator({
     <CalculatorLayout
       label="Systematic Investment Plan (SIP) Calculator"
       title="Plan your wealth with clarity"
-      description="Estimate Systematic Investment Plan (SIP) returns from monthly investment, expected annual return, and investment period."
+      description="This educational illustration uses the annual assumed rate divided by 12, with contributions at the beginning of each month. The result is an illustration, not an assured return. A calculator that uses an effective monthly rate can produce a different result."
       showHeader={showHeader}
       variant="default"
       className={className}

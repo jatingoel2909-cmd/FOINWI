@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import JourneyHeader from "../components/journey-engine/JourneyHeader";
@@ -134,6 +135,34 @@ function FinancialJourneyPage({ journey }) {
 
       <main className="fje-main">
         <JourneyTimeline timeline={journey.timeline} currentIndex={currentTimelineIndex} />
+        {journey.guide ? (
+          <section className="fje-block fje-guide" aria-labelledby="fje-guide-title">
+            <div className="fje-block__head">
+              <h2 id="fje-guide-title">How to read this journey</h2>
+              <p>{journey.guide.audience}</p>
+            </div>
+            <p>{journey.guide.problem}</p>
+            <h3>Illustrative scenario</h3>
+            {journey.guide.scenario.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <h3>The trade-off</h3>
+            <p>{journey.guide.tradeoff}</p>
+            <h3>Risks and limitations</h3>
+            <ul>
+              {journey.guide.limitations.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <h3>What you can take away</h3>
+            <p>{journey.guide.outcome}</p>
+            <p>
+              <Link to={journey.guide.nextLesson.path}>{journey.guide.nextLesson.title}</Link>
+              {" · "}
+              <Link to={journey.guide.calculatorPath}>{journey.guide.calculatorLabel}</Link>
+            </p>
+          </section>
+        ) : null}
         <JourneyProgress
           progressSteps={journey.progressSteps}
           checkedItems={checkedItems}

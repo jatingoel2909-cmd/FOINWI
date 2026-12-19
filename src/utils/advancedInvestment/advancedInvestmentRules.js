@@ -36,7 +36,7 @@ export const ADVANCED_INVESTMENT_LUMP_SUM_NOTE =
   "The initial lump sum is compounded once per year at the illustrative annual return you enter. It is not compounded monthly.";
 
 export const ADVANCED_INVESTMENT_SIP_NOTE =
-  "SIP contributions are illustrated at the beginning of each month. The monthly rate is the illustrative annual return divided by 12.";
+  "SIP contributions are illustrated at the beginning of each month. The monthly rate is the illustrative annual return divided by 12. The result is an illustration, not an assured return. A calculator that uses an effective monthly rate can produce a different result.";
 
 export const ADVANCED_INVESTMENT_STEP_UP_NOTE =
   "After each completed 12 months, the monthly SIP may increase by the step-up rate, applied to the previous monthly amount. The first 12 contributions stay at the starting monthly amount. A zero step-up leaves the monthly amount unchanged.";

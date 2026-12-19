@@ -14,6 +14,7 @@ export const CALCULATOR_GUIDANCE = {
       "Monthly investment: ₹10,000",
       "Expected annual return: 12%",
       "Time period: 15 years",
+      "Method: annual assumed rate divided by 12, with beginning-of-month contributions. The return is an illustration. An effective-monthly-rate calculator can differ.",
     ],
     outcome:
       "Estimated wealth ₹50,45,760. Total invested ₹18,00,000. Estimated returns ₹32,45,760.",
@@ -246,6 +247,7 @@ export const CALCULATOR_GUIDANCE = {
   "/income-tax-calculator": {
     lines: [
       "Period: FY 2025-26 · AY 2026-27",
+      "Separate estimate: the India Salary Calculator illustrates tax year 2026-27 and is not this result.",
       "Regime: New Regime",
       "Annual salary income: ₹12,00,000",
       "Other deductions entered: ₹0",
@@ -306,6 +308,7 @@ export const CALCULATOR_GUIDANCE = {
   "/salary-calculator": {
     lines: [
       "Period: Tax year 2026-27 · steady payroll from October 2026",
+      "Separate estimate: the Income Tax Calculator illustrates FY 2025-26 and is not this result.",
       "Annual CTC: ₹12,00,000",
       "Basic pay as % of CTC: 40%",
       "HRA as % of basic pay: 50%",

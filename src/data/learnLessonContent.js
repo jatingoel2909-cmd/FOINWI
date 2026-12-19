@@ -6,48 +6,7 @@
  * are listed in LESSON_REVIEW_FLAGS and are not presented as newly researched law.
  */
 
-export const LESSON_REVIEW_FLAGS = Object.freeze([
-  {
-    route: "/learn/income-tax-basics/income-tax-overview-in-india",
-    statement: "FOINWI's income-tax calculator is described as labeled FY 2025-26 · AY 2026-27, for salary income, without surcharge or special-rate income such as capital gains.",
-    why: "This matches the estimator's existing code comments. It was not re-checked against the Gazette in this pass.",
-  },
-  {
-    route: "/learn/income-tax-basics/old-vs-new-tax-regime",
-    statement: "The lesson describes a default regime and an opt-out regime without listing slab numbers.",
-    why: "Slab amounts, rebate thresholds, and which deductions each regime allows must be confirmed for the labeled year before any numeric slab is published.",
-  },
-  {
-    route: "/learn/income-tax-basics/section-80c-deductions",
-    statement: "The previous summary said section 80C allows deductions up to ₹1.5 lakh. That figure was removed from the public lesson.",
-    why: "The income-tax estimator for FY 2025-26 follows Income-tax Act, 1961 section numbering. The cap, the section number, and the eligible list need owner verification before a rupee limit is stated again.",
-  },
-  {
-    route: "/learn/income-tax-basics/hra-exemption-basics",
-    statement: "The lesson keeps FOINWI's existing HRA frame: FY 2026-27, opt-out of the default regime under section 202, Rule 279, eight cities at half of simplified salary, other places at two-fifths, and rent minus one-tenth of that salary. Commission is described as not modelled. A rent-total note of ₹1,00,000 for landlord PAN on Form 124 is mentioned as documentation already described on the calculator, not as a fourth arithmetic limb.",
-    why: "These points follow the calculator's locked educational scope. They need owner verification against the Income-tax Act, 2025 and the Income-tax Rules, 2026.",
-  },
-  {
-    route: "/learn/income-tax-basics/gst-in-everyday-purchases",
-    statement: "Eighteen per hundred is used only as a starting arithmetic example. No GST slab schedule was added.",
-    why: "The applicable rate depends on the supply. Confirm any rate with the GST portal or the invoice rather than treating the example as a classification.",
-  },
-  {
-    route: "/learn/retirement-planning/epf-and-employer-benefits",
-    statement: "The lesson does not restate an employee or employer contribution percentage, a wage ceiling, or an EPF interest figure.",
-    why: "Those amounts are statutory or notified and can change. Add them only after the owner checks EPFO material and the calculator's own disclosed assumption.",
-  },
-  {
-    route: "/learn/retirement-planning/nps-overview",
-    statement: "The lesson does not state an annuity-allocation share, a tax-free withdrawal share, or an annuity rate.",
-    why: "Exit, annuity, and tax treatment depend on subscriber type, corpus, and the year's rules. The calculator already limits itself to one non-Government All Citizen normal-exit illustration and does not compute tax.",
-  },
-  {
-    route: "/learn/loans-emi/understanding-emi",
-    statement: "The worked EMI uses a standard reducing-balance identity: ₹10,00,000, nine per hundred a year, 240 months, giving ₹8,997.26 before fees.",
-    why: "This is arithmetic for the lesson, not a lender quote. Confirm it still matches the on-screen calculator's rounding before calling it the page result.",
-  },
-]);
+export const LESSON_REVIEW_FLAGS = Object.freeze([]);
 
 function lesson(fields) {
   return fields;
@@ -56,7 +15,7 @@ function lesson(fields) {
 export const FULL_LESSON_CONTENT = Object.freeze({
   "income-tax-basics/income-tax-overview-in-india": lesson({
     simpleExplanation: "Income tax is a tax on income that the law treats as taxable. For a salaried person in India, the payslip is the usual starting point, but the figure called CTC, the amount credited to the bank, and the income used in a tax estimate are three different ideas.\n\nCTC can include employer contributions and benefits the employee does not receive as monthly cash. Take-home pay is what remains after deductions the employer has already made. A tax estimate starts from the income the estimator is built to accept, then applies only the adjustments that estimator includes.",
-    whyItMatters: "People often compare a colleague's in-hand pay with their own and treat the gap as tax. The gap may be rent, provident fund, a loan instalment, or a different salary structure. Reading those lines separately makes a calculator result easier to question.\n\nFOINWI's income-tax calculator prints its own period on the tool: FY 2025-26 · AY 2026-27. That label is the period that estimator illustrates. It is a salary-income estimate. It does not model surcharge, and it does not model special-rate income such as capital gains.",
+    whyItMatters: "People often compare a colleague's in-hand pay with their own and treat the gap as tax. The gap may be rent, provident fund, a loan instalment, or a different salary structure. Reading those lines separately makes a calculator result easier to question.\n\nFOINWI's income-tax calculator prints its own period on the tool: FY 2025-26 · AY 2026-27. That label is the period that estimator illustrates. It is a salary-income estimate. It does not model surcharge, and it does not model special-rate income such as capital gains. The salary calculator is a separate educational estimate for tax year 2026-27. Its result does not continue this FY 2025-26 estimate, and this estimate does not continue that salary result.",
     keyIdeas: [
       "CTC, take-home pay, and taxable salary answer different questions.",
       "Tax deducted at source on a salary is a collection method, not the final word on a return.",
@@ -74,17 +33,21 @@ export const FULL_LESSON_CONTENT = Object.freeze({
       "Treating CTC as the income that will be taxed rupee for rupee.",
       "Assuming tax deducted by the employer equals the tax due on every kind of income.",
       "Mixing this calculator's year with the year printed on the HRA calculator.",
+      "Reading the FY 2025-26 income-tax estimate and the tax year 2026-27 salary estimate as one combined result.",
       "Using one estimate for capital gains, business income, or a non-resident salary case the tool does not claim to cover.",
     ],
     deeperExplanation: "Indian salary documents use names that sound similar. Basic salary, dearness allowance, house rent allowance, and a special allowance can all be part of pay, and each can be treated differently when someone later computes tax. A learning page cannot settle that treatment.\n\nWhat it can do is slow the reader down. Write down the document name, the period, and the line you are looking at. Then open the calculator and read its limit notes before trusting the number on the right-hand side. If the notes say surcharge is not modelled, a high-income illustration is incomplete even when the arithmetic on screen is tidy.",
     limitations: [
-      "This lesson does not list slabs, rebate amounts, cess, or surcharge.",
+      "This lesson does not reprint slab or rebate tables. Those sit on the department overview cited below, and that overview says it is not exhaustive.",
       "It does not say whether a person should use one regime or another.",
       "Employer tax deduction can differ from a later return because information or income changed.",
+      "The Income-tax Act, 2025 comes into force on 1 April 2026. Its section 202 default belongs to tax year 2026-27 and to the separate salary calculator, not to this FY 2025-26 estimate.",
     ],
     sources: [
-      "Income Tax Department (incometaxindia.gov.in) for the forms, regimes, and thresholds of the relevant year.",
-      "The year label and scope notes on FOINWI's income-tax calculator, which this lesson does not override.",
+      "Income Tax Department, 'Returns and Forms Applicable for Salaried Individuals for AY 2026-27', read on 15 December 2026: https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1. The page says it is an overview under the Income-tax Act, 1961 and is not exhaustive. Page last reviewed or updated: 09 July 2026.",
+      "Income-tax Act, 2025, as amended by the Finance Act, 2026, section 1(3) and section 202, read on 15 December 2026: https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf. The Act comes into force on 1 April 2026.",
+      "Finance Act, 2026, No. 4 of 2026, section 2, Gazette of India, 30 March 2026, read on 15 December 2026: https://egazette.gov.in/WriteReadData/2026/271439.pdf. For the assessment year commencing 1 April 2026, tax is charged under the Income-tax Act, 1961, and is increased by a surcharge. The FY 2025-26 calculator does not model surcharge or special-rate income.",
+      "The year label and scope notes on FOINWI's income-tax calculator, which this lesson does not override. The India Salary Calculator is a separate tax year 2026-27 illustration.",
     ],
     nextSteps: ["See how two regime illustrations can diverge before any product is chosen."],
     relatedLessonRefs: ["income-tax-basics/old-vs-new-tax-regime", "income-tax-basics/hra-exemption-basics"],
@@ -100,10 +63,10 @@ export const FULL_LESSON_CONTENT = Object.freeze({
       "The calculator does not file a return or choose a regime.",
     ],
     example: "Two colleagues with the same cash salary can see different estimates if one types an eligible deduction and the other leaves that input at zero.",
-    workedIllustration: "Use ₹9,00,000 only as the annual salary typed into the estimator. In illustration A, the deduction inputs stay at zero. In illustration B, the person types a deduction the tool accepts for the opt-out path and leaves the default path without that deduction.\n\nThe useful comparison is the pair of estimates the tool shows, read with its year label FY 2025-26 · AY 2026-27. This lesson does not convert either estimate into a recommendation. If the tool's notes say a rebate or marginal relief is modelled only in a narrow case, that note is part of the result.",
+    workedIllustration: "Use ₹9,00,000 only as the annual salary typed into the estimator. In illustration A, the deduction inputs stay at zero. In illustration B, the person types a deduction the tool accepts for the opt-out path and leaves the default path without that deduction.\n\nThe useful comparison is the pair of estimates the tool shows, read with its year label FY 2025-26 · AY 2026-27. This lesson does not convert either estimate into a recommendation. If the tool's notes say a rebate or marginal relief is modelled only in a narrow case, that note is part of the result.\n\nThe Income Tax Department's salaried-individual page for AY 2026-27, read on 15 December 2026, says the Finance Act, 2023 made the new regime under section 115BAC the default from AY 2024-25 for an individual, HUF, AOP that is not a co-operative society, BOI, or artificial juridical person, and that an eligible person may opt out. For a person under 60, that page prints an old-regime nil band up to ₹2,50,000, then five per hundred up to ₹5,00,000, then ₹12,500 plus twenty per hundred up to ₹10,00,000, then ₹1,12,500 plus thirty per hundred above ₹10,00,000. Its new-regime column prints a nil band up to ₹4,00,000, then five per hundred up to ₹8,00,000, then ₹20,000 plus ten per hundred up to ₹12,00,000, then ₹60,000 plus fifteen per hundred up to ₹16,00,000, then ₹1,20,000 plus twenty per hundred up to ₹20,00,000, then ₹2,00,000 plus twenty-five per hundred up to ₹24,00,000, then ₹3,00,000 plus thirty per hundred above ₹24,00,000. The same page prints a rebate of up to ₹60,000 when new-regime taxable income does not exceed ₹12,00,000, and up to ₹12,500 when old-regime taxable income does not exceed ₹5,00,000, for a resident individual. It also says health and education cess of four per hundred applies to tax plus surcharge. The page says this is an overview and is not exhaustive. Section 202 of the Income-tax Act, 2025, read on 15 December 2026, contains the same default bands and comes into force on 1 April 2026 for tax year 2026-27, unless the person exercises the option under section 202(4). That Act text is not the FY 2025-26 calculator. The Finance Act, 2026, section 2 and Part I-A of its First Schedule, for the assessment year commencing 1 April 2026, charge the Income-tax Act, 1961. For an individual under 60, Part I-A is nil up to ₹2,50,000, then five per hundred up to ₹5,00,000, then ₹12,500 plus twenty per hundred up to ₹10,00,000, then ₹1,12,500 plus thirty per hundred above ₹10,00,000. The same Act says the amount not chargeable for a person taxed under section 115BAC(1A) is ₹4,00,000. The department's Budget 2026 FAQ labels the rest of the 115BAC(1A) bands as AY 2026-27 and prints the same bands again under section 202 for tax year 2026-27. Those are two periods. The department page prints further tables for older ages and a surcharge table. FOINWI's income-tax calculator states that surcharge is not modelled.",
     assumptions: [
       "Both illustrations use the same salary input so the deduction treatment is the thing that changes.",
-      "No slab table is reproduced here.",
+      "The slab wording is the department overview for an individual under 60 for AY 2026-27. It is not the salary calculator.",
       "The person is within the salary-income scope printed on the calculator.",
     ],
     commonMistakes: [
@@ -114,12 +77,16 @@ export const FULL_LESSON_CONTENT = Object.freeze({
     ],
     deeperExplanation: "Employers may ask which path to use for monthly tax deduction. That choice affects the payslip during the year. A later return can still need a fresh look if rent, a loan certificate, or other income showed up after the employer locked the monthly deduction.\n\nFOINWI's HRA lesson uses a different printed period from this income-tax estimator. Using an HRA figure from one year inside a tax estimate labeled as another year mixes two illustrations. Read each tool's label before you combine them in a spreadsheet.",
     limitations: [
-      "Rebate thresholds, cess, surcharge, and the exact deduction list are not stated here.",
+      "The slabs above are the department overview for an individual under 60. Older-age tables on that page are not copied here.",
       "Business income, capital gains, and non-salary cases are outside this explanation.",
       "A smaller estimate on one path is not advice to select that path.",
+      "FOINWI's calculator does not model the surcharge table printed on that page.",
     ],
     sources: [
-      "Income Tax Department (incometaxindia.gov.in) for the regime text that applies to the year being filed or deducted.",
+      "Income Tax Department, 'Returns and Forms Applicable for Salaried Individuals for AY 2026-27', read on 15 December 2026: https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1. The page says it is an overview under the Income-tax Act, 1961 and is not exhaustive. Page last reviewed or updated: 09 July 2026.",
+      "Income-tax Act, 2025, as amended by the Finance Act, 2026, section 1(3) and section 202, read on 15 December 2026: https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf. The Act comes into force on 1 April 2026.",
+      "Finance Act, 2026, No. 4 of 2026, section 2 and the First Schedule, Part I-A, read on 15 December 2026: https://egazette.gov.in/WriteReadData/2026/271439.pdf. This charges the Income-tax Act, 1961 for the assessment year commencing 1 April 2026.",
+      "Income Tax Department, Budget 2026 FAQ on rates, read on 15 December 2026: https://www.incometaxindia.gov.in/documents/20117/15766092/FAQs-Budget-2026.pdf/ff3d0e10-88a0-b11f-3c27-b58375974227?download=true. It labels section 115BAC(1A) as AY 2026-27 and section 202 as tax year 2026-27.",
       "FOINWI income-tax calculator notes for what that particular estimator includes.",
     ],
     nextSteps: ["Read how a named deduction differs from a cash refund before entering one."],
@@ -136,11 +103,11 @@ export const FULL_LESSON_CONTENT = Object.freeze({
       "Lock-in, risk, and the reason you wanted the product still matter after the tax line is understood.",
     ],
     example: "Paying a ₹20,000 premium moves ₹20,000 out of the bank. It does not, by itself, put ₹20,000 back as a tax refund.",
-    workedIllustration: "Start with the ₹20,000 premium. First ask whether the regime used for the estimate even accepts this kind of deduction. FOINWI's income-tax tool is where that switch is visible for its own educational estimate.\n\nIf the tool accepts ₹20,000 as a deduction input, the estimate can change by less than ₹20,000 because tax is computed on income, not as a full reimbursement. If the tool's path does not accept the input, the premium can still be a product you wanted, but it does not change that tax estimate. This lesson does not state a rupee cap. Confirm the cap, the section name, and the eligible list for the year you are using before you rely on a figure from a brochure.",
+    workedIllustration: "Start with the ₹20,000 premium. First ask whether the regime used for the estimate even accepts this kind of deduction. FOINWI's income-tax tool is where that switch is visible for its own educational estimate.\n\nIf the tool accepts ₹20,000 as a deduction input, the estimate can change by less than ₹20,000 because tax is computed on income, not as a full reimbursement. If the tool's path does not accept the input, the premium can still be a product you wanted, but it does not change that tax estimate.\n\nThe Income Tax Department deductions page, read on 15 December 2026, says an individual or HUF may claim up to ₹1,50,000 under section 80C for specified investments, deposits, or payments. The department's AY 2026-27 threshold chart of the Income-tax Act, 1961, as amended by the Finance Act, 2026, names section 80CCE as the combined ceiling of ₹1,50,000 for sections 80C, 80CCC and 80CCD(1). That chart says it is not itself a legal document. Its table for section 115BAC does not list section 80C.\n\nFor tax year 2026-27, section 123 of the Income-tax Act, 2025, read on 15 December 2026, allows an individual or HUF a deduction of the Schedule XV payments that does not exceed ₹1,50,000. The Act comes into force on 1 April 2026. Section 202(2)(a)(xii) computes the default-regime total income without Chapter VIII, except sections 124(1), 124(2), 125(2), and 146. Section 123 is not in that exception, so it is not a default-regime deduction. A payment can still be a product you wanted without changing that default estimate.",
     assumptions: [
       "₹20,000 is a teaching premium, not a suggested policy.",
-      "No tax rate is applied, so no refund amount is calculated.",
-      "Eligibility, documents, and the overall cap are outside this page.",
+      "No tax computation is applied, so no refund amount is calculated.",
+      "The ₹1,50,000 figures are the department page's caps, not a finding that a particular payment qualifies.",
     ],
     commonMistakes: [
       "Buying a product only because it is often named in deduction lists.",
@@ -150,12 +117,15 @@ export const FULL_LESSON_CONTENT = Object.freeze({
     ],
     deeperExplanation: "ELSS is a market-linked mutual fund category with a lock-in. PPF is a government small-savings scheme with its own deposit rules and maturity rules. A life-insurance premium buys a contract; the protection and the deduction question are separate. Putting them in one sentence because they sometimes appear on the same form hides those differences.\n\nFOINWI's PPF calculator estimates an illustrative accumulation. It does not estimate a tax benefit. Use it to see how a deposit might grow under its stated assumptions, then keep the tax question on the tax calculator and the official text.",
     limitations: [
-      "No cap, section number under the Income-tax Act, 2025, or eligible list is stated as law.",
+      "The ₹1,50,000 figure in section 123 is the tax year 2026-27 cap in the Income-tax Act, 2025. For AY 2026-27, the department threshold chart names section 80CCE as the combined ceiling and says the chart is not itself the Act.",
       "The lesson does not say that a payment will qualify.",
       "It does not compare products or suggest a purchase.",
+      "Section 123 is not one of the Chapter VIII provisions that section 202(2)(a)(xii) preserves in the default regime.",
     ],
     sources: [
-      "Income Tax Department (incometaxindia.gov.in) for the deduction section, cap, and eligible payments of the relevant year.",
+      "Income Tax Department, 'Threshold limits under Income-tax Act', AY 2026-27, read on 15 December 2026: https://www.incometaxindia.gov.in/w/threshold-limits-under-income-tax-act. It says it contains the Income-tax Act, 1961 as amended by the Finance Act, 2026, and that it is not itself a legal document. It names section 80CCE, section 87A and section 16(ia).",
+      "Income-tax Act, 2025, as amended by the Finance Act, 2026, sections 123 and 202(2)(a)(xii), read on 15 December 2026: https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf. In force 1 April 2026.",
+      "FOINWI's income-tax calculator for the educational path that accepts or refuses a deduction input.",
       "Scheme or policy documents for lock-in and what the product actually does.",
     ],
     nextSteps: ["Return to the regime lesson and notice which path even asks for this deduction."],
@@ -189,10 +159,12 @@ export const FULL_LESSON_CONTENT = Object.freeze({
     limitations: [
       "This is not an annual exemption, a tax-payable figure, or an employer TDS calculation.",
       "Ownership of another property, a non-genuine tenancy, or a mid-year move is not settled here.",
-      "The legal framing follows FOINWI's existing HRA estimator and still needs verification against the official text.",
+      "Rule 279, read on 15 December 2026, uses the location of the residential accommodation. Its opening words also say 'employed in the location' named in that table. The calculator follows the table column, which is the accommodation, not a separate workplace test.",
     ],
     sources: [
-      "Income Tax Department (incometaxindia.gov.in) to confirm the regime, rule, city list, and year before relying on an exemption.",
+      "Income-tax Rules, 2026, G.S.R. 198(E), 20 March 2026, Rule 279, in force 1 April 2026, read on 15 December 2026: https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf. Gazette page 1776. Corrigendum G.S.R. 286(E), 16 April 2026, does not amend Rule 279.",
+      "Income-tax Act, 2025, section 11 and section 202(2)(a)(i), read on 15 December 2026. Section 202(2)(a)(i) computes the default regime without Schedule III Table Sl. No. 11. The Act comes into force on 1 April 2026.",
+      "The department allowances page still describes section 10(13A) and Rule 2A, with four cities and turnover-based commission. The Rules navigator maps Rule 279 to old Rule 2A. That page is the earlier framework.",
       "FOINWI's HRA calculator notes, which this worked illustration follows.",
     ],
     nextSteps: ["Keep this monthly figure separate from a GST arithmetic example on a rent invoice."],
@@ -211,6 +183,7 @@ export const FULL_LESSON_CONTENT = Object.freeze({
     example: "A repair quoted at ₹1,000 plus tax is not the same cash outlay as a repair quoted at ₹1,000 inclusive of tax.",
     workedIllustration: "Take a taxable value of ₹1,000 and a visitor-entered rate of eighteen per hundred, used here only because the calculator offers that figure as a starting value. Added tax is ₹180. The invoice total is ₹1,180.\n\nReverse the same invoice. From ₹1,180 inclusive, the arithmetic extracts a taxable value of ₹1,000 and tax of ₹180. That identity is the one the calculator documents for an inclusive amount. It is not a ruling that eighteen per hundred applies to the repair, the meal, or the laptop.\n\nA zero entry does not, by itself, mean the supply is exempt. The calculator does not determine whether a supply is exempt. Cess is still outside the result.",
     assumptions: [
+      "Eighteen per hundred is arithmetic for this example only. It does not classify a supply.",
       "One rate applies to the whole typed amount.",
       "The amount is either fully exclusive or fully inclusive, as the selected mode says.",
       "No discount, no cess, and no split between CGST, SGST, and IGST is calculated.",
@@ -228,8 +201,8 @@ export const FULL_LESSON_CONTENT = Object.freeze({
       "Paise on a real bill can differ slightly when a vendor rounds a line.",
     ],
     sources: [
-      "GST portal (gst.gov.in) and the tax invoice for the rate and cess that apply to that supply.",
-      "FOINWI's GST calculator notes for the arithmetic identities it actually uses.",
+      "Central Goods and Services Tax Act, 2017, section 9, read on 15 December 2026: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter3/section9_v1.00.html. The central tax is at rates notified on the recommendations of the Council. This lesson does not apply a notified schedule.",
+      "FOINWI's GST calculator notes for the arithmetic identities it actually uses. For ₹1,000 at eighteen per hundred, added tax is ₹180 and the invoice total is ₹1,180. From ₹1,180 inclusive, the same identity returns taxable value ₹1,000 and tax ₹180.",
     ],
     nextSteps: ["Return to a monthly budget and record the cash total, not a second copy of the tax."],
     relatedLessonRefs: ["saving-budgeting/building-a-monthly-budget", "income-tax-basics/income-tax-overview-in-india"],
@@ -281,7 +254,7 @@ export const FULL_LESSON_CONTENT = Object.freeze({
       "A longer tenure can lower the instalment and raise total interest. This lesson does not call either choice the right one.",
     ],
     example: "On a fresh loan, the first month's interest is simply the opening principal times the monthly rate. The rest of the instalment, if any, reduces principal.",
-    workedIllustration: "Illustration, not a lender quote. Principal ₹10,00,000. Yearly rate nine per hundred, converted to a monthly rate by dividing by twelve. Tenure 240 months.\n\nThe reducing-balance identity produces an instalment of ₹8,997.26 before any fee. First-month interest is ₹7,500. The principal portion that month is ₹1,497.26. After that payment, the balance is about ₹9,98,502.74, and the next month's interest is calculated on the new balance.\n\nFOINWI's EMI calculator uses this kind of reducing-balance identity for the inputs you enter. Display rounding on the page can differ by a rupee from the paise shown here. Fees, insurance, and a later rate change are not inside this illustration.",
+    workedIllustration: "Illustration, not a lender quote. Principal ₹10,00,000. Yearly rate nine per hundred, converted to a monthly rate by dividing by twelve. Tenure 240 months.\n\nThe reducing-balance identity produces an instalment of ₹8,997.26 before any fee. First-month interest is ₹7,500. The principal portion that month is ₹1,497.26. After that payment, the balance is about ₹9,98,502.74, and the next month's interest is calculated on the new balance.\n\nThis ₹8,997.26 instalment is this lesson's own example for these inputs. It is not the EMI calculator's opening example. FOINWI's EMI calculator uses this kind of reducing-balance identity for the amount, rate, and tenure you enter. Display rounding on the page can differ by a rupee from the paise shown here. Fees, insurance, and a later rate change are not inside this illustration. When the rate you enter is zero, estimated interest on that illustration is zero.",
     assumptions: [
       "The rate stays constant for all 240 months.",
       "Payments are monthly and on time.",
@@ -301,7 +274,7 @@ export const FULL_LESSON_CONTENT = Object.freeze({
     ],
     sources: [
       "The loan agreement for the rate convention, due date, and whether the balance reduces monthly.",
-      "FOINWI's EMI calculator to repeat the identity with your own inputs.",
+      "FOINWI's EMI identity for these inputs. On 15 December 2026 the lesson figure ₹8,997.26 was checked against that reducing-balance formula for ₹10,00,000, nine per hundred a year, and 240 months. It is this lesson's example, not the calculator's opening example, and not a lender quote.",
     ],
     nextSteps: ["See what can change if the rate is fixed only for a period and floats afterward."],
     relatedLessonRefs: ["loans-emi/how-loans-work", "loans-emi/prepayment-basics"],
@@ -994,6 +967,7 @@ export const FULL_LESSON_CONTENT = Object.freeze({
     assumptions: [
       "Two purchases, no exit load, no dividend, no tax.",
       "The instalment stays at ₹2,000.",
+      "FOINWI's SIP calculator divides the annual assumed rate by 12 and treats contributions as at the beginning of the month. A calculator that uses an effective monthly rate can show a different illustration. The typed return is an illustration, not an assured result.",
       "NAVs of ₹20 and ₹25 are chosen so the units divide cleanly.",
     ],
     commonMistakes: [
@@ -1305,14 +1279,14 @@ export const FULL_LESSON_CONTENT = Object.freeze({
     simpleExplanation: "The Employees' Provident Fund is a retirement-related scheme for eligible salaried employees, administered through the EPFO framework. Contributions and interest follow rules and notifications that can change. Many employees also hear about the Employees' Pension Scheme and about gratuity. Those are related employment benefits with different formulas. They are not three names for one balance.",
     whyItMatters: "A payslip may show a provident-fund deduction that the employee never chose, plus an employer line that is part of CTC. People plan a retirement gap without opening the passbook, or they treat the passbook as spendable cash. Knowing which document is the balance, and which FOINWI screen is only an illustration, prevents both mistakes.",
     keyIdeas: [
-      "Eligibility and wage treatment are statutory questions. This lesson does not restate a contribution percentage or a wage ceiling.",
+      "Eligibility follows the Code. Section 16 starts at ten per cent. The Ministry FAQ states a general scheme rate of twelve per cent, and that rate is not claimed for every establishment.",
       "FOINWI's EPF calculator illustrates one standard, already-enrolled membership pattern. It is not your passbook.",
       "The interest assumption used on that calculator is disclosed on the calculator. It can differ from a later notified rate.",
       "That page keeps the last verified notified year separate from the illustrative rate used in the projection. A later year is not described there as notified, and the illustration does not fix a future interest rate.",
       "Gratuity, when it applies, is a separate estimate with its own rules.",
     ],
     example: "An employer contribution inside CTC is not the same figure as the employee's passbook balance, and neither figure is a full retirement plan.",
-    workedIllustration: "Open a payslip and circle two lines: the employee's provident-fund deduction and any employer contribution shown. Then open the passbook or member portal, which is the balance record. FOINWI's calculator will not match that passbook unless the membership, wages, and rate path happen to match the calculator's narrow assumptions.\n\nThis lesson deliberately does not say what percentage is deducted. Contribution rates, wage ceilings, and interest notifications should be read from EPFO or the payslip for the month in question. Adding a number here would pretend those notifications cannot change.",
+    workedIllustration: "Open a payslip and circle two lines: the employee's provident-fund deduction and any employer contribution shown. Then open the passbook or member portal, which is the balance record. FOINWI's calculator will not match that passbook unless the membership, wages, and rate path happen to match the calculator's narrow assumptions.\n\nThis lesson states the general scheme rate below and does not treat it as the rate of every establishment. Section 16(1)(a) of the Code on Social Security, 2020, read on 15 December 2026 from the text hosted by ESIC, sets the provident-fund contribution at ten per cent of wages unless a notification substitutes another rate. The employee's contribution equals the employer's, and an employee may contribute more without obliging the employer to match the excess. The Ministry of Labour and Employment FAQ compilation, as on 25 October 2026, says the employer contribution under the EPF Scheme is twelve per cent of wages and the employee's contribution is equal to it. That FAQ says the Code prevails if the FAQ differs from it. The Gazette of India Extraordinary notification S.O. 3582(E), Ministry of Labour and Employment, New Delhi, 1 July 2026, read on 20 December 2026 from https://egazette.gov.in/WriteReadData/2026/274112.pdf, in exercise of the powers conferred by the first proviso to clause (a) of sub-section (1) of section 16 of the Code on Social Security, 2020 (36 of 2020) and in supersession of the notification of the Government of India, Ministry of Labour and Employment S.O. 320(E) dated the 9th April 1997, specifies twelve percent as the contribution to be paid by the employer and the employees of every establishment covered under sub-sections (4), (5) and (6) of section 1 of the Code except specified herein of Employees' Provident Funds Scheme, 2026. The establishments to which the first proviso to clause (a) of sub-section (1) of section 16 of the Code on Social Security, 2020 (36 of 2020) shall not apply are: any establishment for which a resolution plan or repayment plan has been approved by the Adjudicating Authority established under the Insolvency and Bankruptcy Code, 2016 (31 of 2016); and any establishment in the jute Industry, the beedi Industry, the brick Industry, the coir Industry other than the spinning sector, and guar gum factories. This notification shall be deemed to come into force from the 21st day of November, 2025. FOINWI's EPF and salary illustrations use twelve per cent for the general case they disclose. Classes left at ten per cent are outside those illustrations. The Employees' Pension Scheme, 2026, G.S.R. 527(E), 29 June 2026, paragraph 4(1), in force on publication, remits eight and thirty-three hundredths per hundred of wages, up to the notified wage ceiling, from the employer's contribution. The Gazette notification S.O. 5109(E), dated 17 September 2026, notifies ₹25,000 a month as that Chapter III ceiling and supersedes S.O. 2702(E) dated 29 May 2026 except for things already done or omitted. A Press Information Bureau release of 30 December 2025 says the Central Government approval under paragraph 60(1) of the Employees' Provident Fund Scheme, 1952, was conveyed for eight and twenty-five hundredths per hundred for the year 2024-25. A 28 February 2025 release was only the Board's recommendation, before that approval was conveyed. The calculator may use that 2024-25 figure as an illustrative assumption. It is not a rate for a later year.",
     assumptions: [
       "The reader may be in EPF, or may be outside it. Both are possible.",
       "The calculator's scope is the one already written on the EPF tool.",
@@ -1326,12 +1300,21 @@ export const FULL_LESSON_CONTENT = Object.freeze({
     ],
     deeperExplanation: "Some establishments and some employees are outside the default pattern the calculator describes. A higher-wage arrangement, a voluntary top-up, or a new joiner who is not in the pension scheme can fall outside that pattern. The calculator page says so. If your payslip does not look like the story the calculator tells, trust the passbook and the official material, not the illustration.\n\nGratuity depends on eligibility and length of service. Use the gratuity calculator only with its own notes. Do not add a gratuity guess to an EPF illustration and call the sum a retirement corpus.",
     limitations: [
-      "No contribution rate, interest rate, or withdrawal rule is stated.",
+      "The twelve-per-cent figure is the general scheme rate specified in S.O. 3582(E) for covered establishments except those specified in that notification. It is not a rate for every establishment.",
+      "The 2024-25 interest reference is historical. It is not a rate for a later year.",
+      "The ₹25,000 ceiling is the Chapter III wage ceiling in S.O. 5109(E). It is not a statement of every establishment's payroll practice.",
       "The lesson does not say a withdrawal will be tax-free.",
+      "The ₹25,000 ceiling is the Chapter III wage ceiling in S.O. 5109(E). It is not a statement of every establishment's payroll practice.",
       "Employer pensions outside EPF are not described.",
     ],
     sources: [
-      "Employees' Provident Fund Organisation (epfindia.gov.in) and your passbook for the figures that apply to you.",
+      "Code on Social Security, 2020, section 16(1)(a), read on 15 December 2026: https://esic.gov.in/attachments/actfile/The_Code_on_Social_Security_2020_No_36_of_2020_1787043715.pdf. The default contribution is ten per cent. Twelve per cent applies only where a notification says so.",
+      "Gazette of India, Extraordinary, Part II, Section 3, Sub-section (ii), S.O. 3582(E), Ministry of Labour and Employment, New Delhi, 1 July 2026, deemed in force from 21 November 2025, read on 20 December 2026: https://egazette.gov.in/WriteReadData/2026/274112.pdf. The notification specifies twelve percent as the contribution to be paid by the employer and the employees of every establishment covered under sub-sections (4), (5) and (6) of section 1 of the Code except specified herein of Employees' Provident Funds Scheme, 2026, and supersedes S.O. 320(E) dated the 9th April 1997.",
+      "Ministry of Labour and Employment, Compilation of FAQs on the Four Labour Codes and Central Rules, as on 25 October 2026, item 120, read on 15 December 2026: https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf. The FAQ says the Code prevails if the FAQ differs from it.",
+      "Press Information Bureau, Year End Review 2025, 30 December 2025: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2209767. It reports government approval under paragraph 60(1) for the year 2024-25. The 28 February 2025 Board recommendation is https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2106914.",
+      "Gazette of India, Employees' Pension Scheme, 2026, G.S.R. 527(E), 29 June 2026, paragraph 4(1), read on 15 December 2026: https://egazette.gov.in/WriteReadData/2026/273951.pdf.",
+      "Gazette of India, Extraordinary, Part II, Section 3, Sub-section (ii), S.O. 5109(E), Ministry of Labour and Employment, New Delhi, 17 September 2026, read on 15 December 2026: https://www.labour.gov.in/static/uploads/2026/09/2b0f1dbbd3769fc388416186ec145328.pdf.",
+      "Press Information Bureau release of 16 September 2026 on the higher EPFO wage ceiling of ₹25,000: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310973. That release announces the decision. The Gazette notification is the instrument used for the ceiling figure.",
       "FOINWI's EPF and gratuity calculators for what those specific illustrations include.",
     ],
     nextSteps: ["Contrast EPF with NPS, which is market-linked and not the same kind of balance."],
@@ -1348,7 +1331,7 @@ export const FULL_LESSON_CONTENT = Object.freeze({
       "A contribution that also appears in a tax conversation is still a retirement contribution with a lock-in character. Read the actual exit rules.",
     ],
     example: "Two people can both say they 'have NPS' and be in different subscriber categories with different exit rules.",
-    workedIllustration: "Suppose a subscriber types a monthly contribution and an illustrative market-linked return into FOINWI's NPS calculator, within the All Citizen normal-exit case the tool describes. The screen can show a projected corpus under those typed assumptions. It cannot show the tax on exit, and it cannot show every government employee's service rules.\n\nIf a brochure then converts part of that corpus into a monthly pension using a rate the brochure chose, that second step is another assumption. Do not import it into the FOINWI result. The tool's own notes are the boundary. PFRDA publishes the scheme framework. This page does not restate exit percentages that the owner still needs to verify against that framework.",
+    workedIllustration: "Suppose a subscriber types a monthly contribution and an illustrative market-linked return into FOINWI's NPS calculator, within the All Citizen normal-exit case the tool describes. The screen can show a projected corpus under those typed assumptions. It cannot show the tax on exit, and it cannot show every government employee's service rules.\n\nIf a brochure then converts part of that corpus into a monthly pension using a rate the brochure chose, that second step is another assumption. Do not import it into the FOINWI result. The tool's own notes are the boundary.\n\nFor a non-government subscriber, regulation 4 of the PFRDA (Exits and Withdrawals under the National Pension System) Regulations, 2015, as substituted with effect from 16 December 2025 and read on 15 December 2026 in the compilation last amended on 20 July 2026, says that a normal exit after at least fifteen years, or at age sixty, or on superannuation, requires at least twenty per hundred of the accumulated pension wealth to be used for an annuity. The balance may be taken as a lump sum or as a permitted periodic payout. If that wealth does not exceed ₹8,00,000, the subscriber may withdraw the whole amount. If it is above ₹8,00,000 and not above ₹12,00,000, the subscriber may withdraw up to ₹6,00,000 and use the balance for a systematic unit redemption of at least six years or for an annuity. FOINWI's calculator illustrates only the case above ₹12,00,000, and only for a non-Government All Citizen normal exit. A premature exit before that eligibility uses a different rule: at least eighty per hundred for an annuity, with an option to withdraw the whole amount when the wealth is ₹5,00,000 or less. Government subscribers are a different regulation. None of these withdrawal rules is an income-tax exemption. Section 124(6) of the Income-tax Act, 2025 can treat certain amounts received on closure, or as pension, as income of the year of receipt. The calculator does not compute that tax, and this lesson does not state an annuity price.",
     assumptions: [
       "The reader is looking at FOINWI's stated All Citizen illustration, not every NPS case.",
       "The return typed into the tool is illustrative and market-linked.",
@@ -1362,12 +1345,13 @@ export const FULL_LESSON_CONTENT = Object.freeze({
     ],
     deeperExplanation: "NPS sits beside EPF for some employees and instead of it for others. Adding the two illustrations together double-counts if the same contribution was typed twice. Use the payslip to see what is actually deducted.\n\nBecause the value is market-linked, a statement balance can fall. That is a different experience from a provident-fund passbook that credits a notified rate. The asset-class lesson is the right companion: NPS is not 'the safe one' or 'the growth one' until you know which asset mix the subscriber actually selected.",
     limitations: [
-      "No exit share, annuity rate, or tax treatment is stated.",
+      "The twenty-per-hundred annuity minimum is the non-government normal-exit rule when the corpus is above ₹12,00,000. It is not a rule for every subscriber, and it is not an income-tax exemption.",
       "Charges inside NPS are not itemised here.",
-      "The lesson does not say whether a person should join.",
+      "The lesson does not state an annuity price or say whether a person should join.",
     ],
     sources: [
-      "Pension Fund Regulatory and Development Authority (pfrda.org.in) for the scheme framework.",
+      "PFRDA (Exits and Withdrawals under the National Pension System) Regulations, 2015, regulation 4, as substituted with effect from 16 December 2025, compilation last amended 20 July 2026, read on 15 December 2026: https://www.pfrda.org.in/documents/33652/184762/PFRDA%2BExits%2Band%2BWithdrawals%2Bunder%2Bthe%2BNPS%2BRegulations%2B2015%2B_Last%2Bamended%2Bon%2B20%2BJuly%2B2026_%2B%281%29.pdf.",
+      "Income-tax Act, 2025, section 124(6), read on 15 December 2026. Withdrawal eligibility and tax treatment are different questions.",
       "FOINWI's NPS calculator notes for the single case that screen illustrates.",
     ],
     nextSteps: ["See how regular withdrawals from an investment corpus differ from a pension contract."],

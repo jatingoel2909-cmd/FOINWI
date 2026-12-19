@@ -33,12 +33,19 @@ function AboutPage() {
         <article className="shrix-info-card shrix-info-card--wide">
           <h2>Who We Are</h2>
           <p>
-            FOINWI is a premium financial platform built for Indian users who want
-            clear, practical answers about money. We combine formula-based educational
-            calculators
-            with educational content so you can understand SIP, loans, deposits,
-            retirement, tax planning, and everyday financial decisions — without
-            wading through jargon or noise.
+            FOINWI is published by FOINWI INDIA DIGITAL TOOLS LLP, an educational
+            digital platform dedicated to making financial learning more
+            accessible, practical and understandable.
+          </p>
+          <p className="shrix-info-card__follow">
+            Through transparent calculation methodologies, educational resources
+            and guided financial journeys, FOINWI helps individuals explore
+            financial concepts, understand assumptions and make more informed
+            decisions.
+          </p>
+          <p className="shrix-info-card__follow">
+            FOINWI INDIA DIGITAL TOOLS LLP is responsible for the content and
+            educational tools published on this platform.
           </p>
         </article>
 
@@ -134,6 +141,41 @@ function AboutPage() {
             explanations, and guided discovery to help you explore concepts and
             tools. More advanced AI-enabled assistance may be introduced later
             after safety review and product readiness.
+          </p>
+        </article>
+
+        <article className="shrix-info-card shrix-info-card--wide">
+          <h2>Editorial accountability</h2>
+          <p>
+            <strong>Publisher accountability.</strong> FOINWI INDIA DIGITAL TOOLS
+            LLP publishes this platform and is responsible for the educational
+            content and tools on it.
+          </p>
+          <p className="shrix-info-card__follow">
+            <strong>Educational purpose.</strong> The calculators and lessons
+            explain how an estimate is built and which assumptions it uses. They
+            may help a reader compare a scenario. They are not a filing, a lender
+            decision, or a personal recommendation.
+          </p>
+          <p className="shrix-info-card__follow">
+            <strong>Transparent methodologies.</strong> Each calculator states
+            the formula, inputs, and assumptions used for that tool. The SIP
+            illustration uses the annual assumed rate divided by 12 and treats
+            contributions as made at the beginning of the month.
+          </p>
+          <p className="shrix-info-card__follow">
+            <strong>Financial information and periods.</strong> A statutory
+            figure stays tied to the financial period printed on the tool. The
+            income-tax calculator is labeled FY 2025–26. The salary calculator is
+            labeled tax year 2026–27. Those are separate educational estimates.
+            Where a lesson still needs a primary-source check, it does not
+            present an unverified rupee limit as settled law.
+          </p>
+          <p className="shrix-info-card__follow">
+            <strong>Corrections.</strong> Write to{" "}
+            <a href="mailto:support@foinwi.com">support@foinwi.com</a> and name
+            the page. That address is the publisher's correction contact. A
+            confirmed error is corrected on the affected page in a later update.
           </p>
         </article>
 

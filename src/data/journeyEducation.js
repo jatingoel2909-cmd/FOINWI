@@ -9,10 +9,16 @@
 
 export const JOURNEY_EDUCATION = {
   "buy-dream-home": {
+    audience:
+      "A household comparing a first home with continuing to rent, and trying to see the cash needed before a loan as well as the monthly instalment.",
     purpose: [
       "Buying with a home loan means taking a large balance now and repaying it in monthly instalments. The useful question is not only the EMI. It is how much cash you still need before borrowing, and how much interest the full tenure illustrates.",
       "This mission uses the eligibility, EMI, goal, and prepayment calculators already linked on the page. An eligibility figure is an educational estimate from the inputs you type. It is not a lender decision.",
     ],
+    tradeoff:
+      "A longer tenure can lower the illustrated EMI and leave more cash in the month. The same illustration then shows more total interest. A shorter tenure does the reverse. Neither choice is a lender decision, and registration, stamp duty, and interiors stay outside both figures.",
+    outcome:
+      "You can separate the eligible-loan illustration, the EMI, the total interest, and the cash still needed before borrowing, and you can see that those figures answer different questions.",
     assumptions: [
       "The eligibility illustration uses that calculator's starting inputs: monthly income ₹1,00,000, existing monthly EMI ₹10,000, annual rate 8.5%, tenure 20 years, and an affordability ratio of 50%.",
       "The EMI illustration uses that calculator's starting inputs: loan ₹50,00,000, annual rate 8.5%, and tenure 20 years.",
@@ -60,12 +66,18 @@ export const JOURNEY_EDUCATION = {
     },
   },
   "save-tax": {
+    audience:
+      "A salaried reader who has opened both FOINWI tax tools and needs to know which year each estimate uses.",
     purpose: [
       "A salary-tax estimate is a decision about which year, which regime, and which deductions to enter. Take-home pay, CTC, and the income used in the calculator are different numbers.",
       "This mission does not choose a regime or file a return. It shows how to read the labels already printed on the salary, income-tax, HRA, GST, and PPF calculators, including where those labels differ.",
     ],
+    tradeoff:
+      "A deduction entered on the FY 2025-26 income-tax illustration does not automatically belong in the tax year 2026-27 salary illustration. Keeping the two results apart is more useful than forcing them into one number. The HRA page uses its own FY 2026-27 label and is not added to either tax result.",
+    outcome:
+      "You can name the year on each tool, read the starting tax and take-home illustrations separately, and avoid treating an HRA or GST example as the income-tax result.",
     assumptions: [
-      "The income-tax illustration is the New Regime starting example for FY 2025-26 · AY 2026-27, with annual salary income ₹12,00,000 and other deductions entered as ₹0.",
+      "The income-tax illustration is the New Regime starting example for FY 2025-26 · AY 2026-27, with annual salary income ₹12,00,000 and other deductions entered as ₹0. The salary illustration is a separate tax year 2026-27 estimate. The two results are not one combined tax figure.",
       "Surcharge is not modelled in that example.",
       "The HRA illustration is a different tool. Its page period is FY / Tax year 2026-27. It is not added to the income-tax example.",
       "The GST illustration uses the calculator's starting value of 18% on a taxable value of ₹10,000.00 in add mode. That rate is a starting input, not a classification of a purchase.",
@@ -114,10 +126,16 @@ export const JOURNEY_EDUCATION = {
     },
   },
   "child-education": {
+    audience:
+      "A parent with a dated education cost who needs to see today's fee, a future-cost illustration, and the monthly amount that illustration still leaves open.",
     purpose: [
       "An education goal is a date, a target amount, and the monthly contribution you can keep aside. The decision is whether that contribution closes the illustrated gap, or whether the target, the date, or the return input needs another look.",
       "Fee inflation is something you type. FOINWI does not publish a school-fee forecast. The numbers below are the Inflation Calculator and Goal Planner starting illustrations, not a college bill.",
     ],
+    tradeoff:
+      "Raising the return input can close the gap on the screen without changing the cash you actually set aside. Extending the date or lowering the target changes a different part of the same illustration. A market-linked path can also finish below the typed return.",
+    outcome:
+      "You can write the goal as an amount and a date, read the inflation restatement separately from the Goal Planner gap, and see that a typed return is an assumption.",
     assumptions: [
       "The inflation illustration starts at ₹1,00,000, uses an illustrative inflation rate of 6%, and runs for 10 years.",
       "The goal illustration starts at a target of ₹50,00,000, current savings of ₹2,00,000, a monthly investment of ₹15,000, an expected annual return input of 12%, and 10 years.",
@@ -165,10 +183,16 @@ export const JOURNEY_EDUCATION = {
     },
   },
   "buy-your-car": {
+    audience:
+      "A buyer comparing a shorter car loan with a longer one, before treating the smaller instalment as the cheaper loan.",
     purpose: [
       "A car loan is a choice about the monthly instalment, the interest over the full tenure, and the cash you pay before the loan. The showroom figure is only one of those numbers.",
       "This mission does not compare lenders and does not price insurance, fuel, or registration. The illustration below uses the same EMI formula as the EMI Calculator, at a smaller loan than that page's home-sized starting example.",
     ],
+    tradeoff:
+      "In the ₹8,00,000 illustration, seven years lowers the EMI and raises total interest compared with five years. The monthly strain and the total cost move in opposite directions. Fuel, insurance, and registration continue beside either row.",
+    outcome:
+      "You can compare tenure by both the instalment and the interest, and you can see that insurance, fuel, and registration sit outside that EMI.",
     assumptions: [
       "The loan amount in this illustration is ₹8,00,000 and the annual rate is a constant 9%.",
       "Tenure is compared at 5 years and at 7 years. Nothing else changes between the two rows.",
@@ -216,10 +240,16 @@ export const JOURNEY_EDUCATION = {
     },
   },
   "retirement-planning": {
+    audience:
+      "A worker who already sees EPF deducted and is being shown an NPS or retirement-corpus figure as if the three results were one promised amount.",
     purpose: [
       "A retirement illustration asks what today's monthly spending could look like later, and what share of that picture is already saved. The result is a gap under the assumptions you leave in the calculator.",
       "EPF, NPS, and a mutual-fund withdrawal are different arrangements. This mission keeps the retirement-calculator illustration separate from the EPF calculator's starting illustration.",
     ],
+    tradeoff:
+      "A higher contribution can reduce the illustrated funding gap and also reduce cash available before retirement. Raising the return input can shrink the gap on the screen without adding savings. Adding the EPF projection to the corpus figure can count the same savings twice.",
+    outcome:
+      "You can keep the retirement-corpus illustration, the EPF projection, and any NPS illustration as separate estimates, and you can see that the 25× comparison is not the primary corpus.",
     assumptions: [
       "The retirement illustration uses that calculator's starting inputs: current age 30, retirement age 60, current monthly expense ₹50,000, illustrative inflation until retirement 6%, illustrative return until retirement 10%, current retirement savings ₹5,00,000, 25 illustrated years in retirement, illustrative inflation during retirement 5%, and illustrative return during retirement 7%.",
       "The 25× comparison on that page is not the primary corpus estimate.",
@@ -273,10 +303,16 @@ export const JOURNEY_EDUCATION = {
     },
   },
   "become-debt-free": {
+    audience:
+      "A borrower with one main loan who is deciding whether an extra payment is worth using cash that could stay as a reserve.",
     purpose: [
       "Becoming debt-free is a decision about which balance to reduce, and whether an extra payment changes interest or the time left. A lower EMI is not the same fact as lower total interest.",
       "FOINWI does not have a lesson that defines avalanche and snowball by those names. Managing Debt Wisely discusses keeping instalments within a comfortable share of income and choosing a repayment order. The numbers below are one prepayment illustration, not a plan for every loan you hold.",
     ],
+    tradeoff:
+      "The starting prepayment illustration keeps the EMI and shortens the time. That interest saving uses ₹2,00,000 that is then no longer an emergency reserve. A prepayment charge, if a lender applies one, is not in the figure.",
+    outcome:
+      "You can read interest saved and time saved as two results of one extra payment, and you can see why a second loan has to be listed separately.",
     assumptions: [
       "The illustration uses the Loan Prepayment Calculator's starting inputs: outstanding ₹30,00,000, annual rate 9%, remaining tenure 15 years, and a prepayment of ₹2,00,000.",
       "The EMI stays on the original schedule. The prepayment reduces the outstanding balance, and the calculator then estimates the shorter time at that same EMI.",
@@ -319,10 +355,16 @@ export const JOURNEY_EDUCATION = {
     },
   },
   "protect-your-family": {
+    audience:
+      "A household trying to tell term cover, a health-policy limit, and reachable cash apart before treating one product as the whole protection plan.",
     purpose: [
       "Protection is a set of separate questions: what a term policy pays if the insured person dies during the term, what a health policy may pay toward a medical bill, and what cash is kept where you can reach it. One product does not answer all three.",
       "This mission does not calculate a personal cover amount. Evaluating Coverage Needs explains that cover depends on dependents, liabilities, income, and existing assets. There is no FOINWI lesson that drafts a will or sets a cover multiple.",
     ],
+    tradeoff:
+      "A higher premium can buy a larger stated cover and still leave less cash for the emergency reserve. The FD maturity on this page is only a deposit illustration. It is not that reserve and not a premium.",
+    outcome:
+      "You can name cover, premium, and emergency cash as three separate items, and you can see that FOINWI does not turn the coverage questions into a personal cover amount.",
     assumptions: [
       "A term benefit is the amount stated in a policy, subject to that policy. The Term Life Insurance lesson describes it as cover, not as a maturity value.",
       "A health sum is a policy limit. The Health Insurance lesson says a headline sum is not a promise that every bill is paid.",

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import CalculatorLayout from "./ui/CalculatorLayout";
 import CalculatorResults from "./ui/CalculatorResults";
 import CurrencyInput from "./ui/CurrencyInput";
@@ -58,7 +59,7 @@ function IncomeTaxCalculator({
     <CalculatorLayout
       label="Income Tax Calculator"
       title="Educational tax estimate"
-      description="This calculator provides a simplified estimate for FY 2025-26 (AY 2026-27) under the Income-tax Act, 1961, including section 16(ia) and section 87A. The Income-tax Act, 2025 applies from 1 April 2026 to tax year 2026-27 and is not used here. Actual tax liability can differ based on residency, age, income type, exemptions, deductions, special-rate income, rebate eligibility, surcharge, marginal relief and other provisions."
+      description="This calculator provides a simplified estimate for FY 2025-26 (AY 2026-27) under the Income-tax Act, 1961, including section 16(ia) and section 87A. The Income-tax Act, 2025 applies from 1 April 2026 to tax year 2026-27 and is not used here. The India Salary Calculator is a separate educational estimate for tax year 2026-27. These two results are not one combined tax figure. Actual tax liability can differ based on residency, age, income type, exemptions, deductions, special-rate income, rebate eligibility, surcharge, marginal relief and other provisions."
       showHeader={showHeader}
       variant="alt"
       className={className}
@@ -75,6 +76,11 @@ function IncomeTaxCalculator({
           </p>
           <p className="calc-field__helper" id="it-rounding">
             {INCOME_TAX_ROUNDING_NOTE}
+          </p>
+          <p className="calc-field__helper" id="it-salary-year">
+            This FY 2025-26 estimate is separate from the{" "}
+            <Link to="/salary-calculator">India Salary Calculator</Link>, which
+            illustrates tax year 2026-27. Each result stays with its own year.
           </p>
           <CurrencyInput
             id="it-income"

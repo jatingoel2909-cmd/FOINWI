@@ -19,7 +19,7 @@
 export const SALARY_CTC_TITLE = "India salary / CTC to in-hand illustration";
 
 export const SALARY_CTC_DESCRIPTION =
-  "This illustration estimates monthly and annual take-home pay from an annual CTC and the payroll assumptions you enter. It is educational only.";
+  "This illustration estimates monthly and annual take-home pay from an annual CTC and the payroll assumptions you enter for tax year 2026-27. It is a separate educational estimate from the Income Tax Calculator, which illustrates FY 2025-26. It is educational only.";
 
 export const SALARY_CTC_PERIOD_LABEL = "Tax year 2026-27 · steady payroll from October 2026";
 
@@ -80,7 +80,7 @@ export const SALARY_CTC_ANNUALISATION_NOTE =
   "Estimated annual take-home is a 12-month projection of this October 2026 monthly illustration. It uses the ₹25,000 PF wage ceiling in force from 17 September 2026. It is not a reconstruction of April to mid-September 2026 payroll, when the Chapter III wage ceiling was ₹15,000 under S.O. 2702(E).";
 
 export const SALARY_CTC_SCOPE_NOTE =
-  "Educational illustration for a resident individual below 60 in tax year 2026-27. Surcharge, senior-citizen slabs, ESI, EDLI, administrative charges, other income, and section 392 employer TDS are not modelled. Taxable income above ₹50,00,000 is outside this estimate.";
+  "Educational illustration for a resident individual below 60 in tax year 2026-27. Surcharge, senior-citizen slabs, ESI, EDLI, administrative charges, other income, and section 392 employer TDS are not modelled. Taxable income above ₹50,00,000 is outside this estimate. The Income Tax Calculator is a separate FY 2025-26 educational estimate and does not use this result.";
 
 /**
  * Display disclosure only. Tax year 2026-27 rounds total income and any

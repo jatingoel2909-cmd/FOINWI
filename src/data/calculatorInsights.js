@@ -17,7 +17,7 @@ export const CALCULATOR_INSIGHTS = {
       estimateNote:
         "This formula estimates how a regular monthly investment may grow when contributions are made at the beginning of each month and returns compound monthly under a constant rate assumption.",
       summary:
-        "This calculator projects SIP maturity value using your monthly contribution, expected annual return, and investment period. Contributions are assumed at the beginning of each month and returns compound monthly.",
+        "This calculator projects SIP maturity value using your monthly contribution, expected annual return, and investment period. The monthly rate is the annual assumed rate divided by 12. Contributions are assumed at the beginning of each month and returns compound monthly. The result is an illustration, not an assured return. A calculator that uses an effective monthly rate can produce a different result.",
       inputs: [
         "Monthly investment amount",
         "Expected annual return (assumed constant)",
@@ -651,7 +651,7 @@ export const CALCULATOR_INSIGHTS = {
         },
       ],
       estimateNote:
-        "This is a simplified FY 2025-26 (AY 2026-27) educational estimate for salary income under the Income-tax Act, 1961. Old-regime slabs are for an individual below 60 years. Surcharge is not modelled. Special-rate income such as capital gains is outside this calculator's scope. A salary standard deduction under section 16(ia) of up to ₹75,000, where tax is computed under section 115BAC(1A), or up to ₹50,000 otherwise, limited to salary, is applied. New-regime Section 87A rebate may apply up to ₹12,00,000 taxable income. Section 87A marginal relief may apply just above that threshold for eligible normal-rate income. Results are educational estimates displayed to the nearest rupee. Statutory rounding of tax payable to the nearest ₹10 under section 288B, and of total income under section 288A, is not modelled. The Income-tax Act, 2025 applies from 1 April 2026 to tax year 2026-27 and is not the statute for this estimate. Actual tax liability and employer TDS may differ.",
+        "This is a simplified FY 2025-26 (AY 2026-27) educational estimate for salary income under the Income-tax Act, 1961. It is separate from the India Salary Calculator, which illustrates tax year 2026-27. Old-regime slabs are for an individual below 60 years. Surcharge is not modelled. Special-rate income such as capital gains is outside this calculator's scope. A salary standard deduction under section 16(ia) of up to ₹75,000, where tax is computed under section 115BAC(1A), or up to ₹50,000 otherwise, limited to salary, is applied. New-regime Section 87A rebate may apply up to ₹12,00,000 taxable income. Section 87A marginal relief may apply just above that threshold for eligible normal-rate income. Results are educational estimates displayed to the nearest rupee. Statutory rounding of tax payable to the nearest ₹10 under section 288B, and of total income under section 288A, is not modelled. The Income-tax Act, 2025 applies from 1 April 2026 to tax year 2026-27 and is not the statute for this estimate. Actual tax liability and employer TDS may differ.",
       summary:
         "This calculator estimates income tax for FY 2025-26 (AY 2026-27) using supported salary deductions, progressive slabs, an educational 87A rebate or marginal-relief step, and 4% cess.",
       inputs: [
@@ -761,7 +761,7 @@ export const CALCULATOR_INSIGHTS = {
       estimateNote:
         "The lump sum compounds once a year. SIP contributions are illustrated at the beginning of each month. A step-up applies only after each completed 12 months. Inflation restates the terminal illustrated value in today's purchasing power.",
       summary:
-        "This calculator illustrates how a lump sum and a monthly SIP may grow under the return, step-up, and inflation assumptions you enter. The lump sum compounds once a year. SIP contributions are illustrated at the beginning of each month.",
+        "This calculator illustrates how a lump sum and a monthly SIP may grow under the return, step-up, and inflation assumptions you enter. The lump sum compounds once a year. SIP contributions are illustrated at the beginning of each month. The SIP monthly rate is the illustrative annual return divided by 12. The return is an illustration, not an assured result. A calculator that uses an effective monthly rate can produce a different result.",
       inputs: [
         "Initial lump sum",
         "Monthly SIP",
@@ -792,7 +792,7 @@ export const CALCULATOR_INSIGHTS = {
         { symbol: "Estimated monthly tax", meaning: "Estimated annual tax divided by 12; not section 392 employer TDS" },
       ],
       estimateNote:
-        "CTC composition is a payroll assumption. Employer PF and a gratuity provision can sit inside CTC without being monthly cash pay. Estimated annual take-home is a 12-month projection of the October 2026 monthly illustration and is not a reconstruction of April to mid-September 2026 payroll. These figures are educational estimates. Whole-rupee amounts are displayed to the nearest rupee, and some breakdown lines also show paise. Statutory rounding to the nearest ₹10 under section 516 of the Income-tax Act, 2025, which covers total income and the amount payable, is not modelled for tax year 2026-27. Actual tax liability and employer TDS may differ.",
+        "This tax year 2026-27 illustration is separate from the Income Tax Calculator, which illustrates FY 2025-26. CTC composition is a payroll assumption. Employer PF and a gratuity provision can sit inside CTC without being monthly cash pay. Estimated annual take-home is a 12-month projection of the October 2026 monthly illustration and is not a reconstruction of April to mid-September 2026 payroll. These figures are educational estimates. Whole-rupee amounts are displayed to the nearest rupee, and some breakdown lines also show paise. Statutory rounding to the nearest ₹10 under section 516 of the Income-tax Act, 2025, which covers total income and the amount payable, is not modelled for tax year 2026-27. Actual tax liability and employer TDS may differ.",
       summary:
         "This calculator estimates monthly and annual take-home pay from an annual CTC, disclosed salary-structure assumptions, employee deductions, and tax-year 2026-27 rules.",
       inputs: [

@@ -203,10 +203,20 @@ LEARNING_PATHS.forEach((item) => {
   assert(Number.isFinite(item.durationMinutes) && item.durationMinutes > 0, `I: Path ${item.slug} duration must be finite and positive`);
   assert(item.durationMinutes === lessonMinutes, `H: Path ${item.slug} durationMinutes must equal the sum of lesson estimatedMinutes`);
   assert(item.duration === `${lessonMinutes} min`, `H: Path ${item.slug} displayed duration must equal the summed lesson minutes`);
+  const guide = item.pathGuide ?? {};
+  const guideText = [guide.audience, guide.problem, guide.decision, guide.scenario, guide.tradeoff, guide.limit, guide.outcome].join(" ");
+  assert(
+    ["audience", "problem", "decision", "scenario", "tradeoff", "limit", "outcome"].every((key) => typeof guide[key] === "string" && guide[key].length > 40),
+    `Path ${item.slug} needs a complete decision guide`,
+  );
+  assert(!prohibitedTrustLanguage.test(guideText), `Prohibited trust language found in ${item.slug} path guide`);
+  assert(!placeholderContent.test(guideText), `Placeholder content found in ${item.slug} path guide`);
 });
 
 assert(!/Curriculum Preview/u.test(pathPage), 'J: Path pages must not use "Curriculum Preview"');
 assert(/Lessons in this path/u.test(pathPage), "K: Path pages must use live curriculum heading");
+assert(/How to use this path/u.test(pathPage), "K: Path pages must show the path decision guide");
+assert(/Illustrative scenario/u.test(pathPage), "K: Path pages must label the illustrative scenario");
 assert(/preview-only/u.test(pathPage), "L: Completion indicators must remain preview-only");
 assert(/no account or progress tracking required/u.test(pathPage), "L: Path pages must disclose that progress is not persisted");
 

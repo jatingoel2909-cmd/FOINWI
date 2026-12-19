@@ -106,6 +106,19 @@
   margin-bottom: 48px;
 }
 
+.la-path-guide h3 {
+  margin: 18px 0 8px;
+  color: var(--fw-text-primary);
+  font-size: 16px;
+}
+
+.la-path-guide p {
+  margin: 0 0 12px;
+  color: var(--fw-text-primary);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
 .la-start {
   margin-bottom: 48px;
 }
